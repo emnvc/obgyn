@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Datiranje trudnoće</title>
+<meta name="claude:search" content="Kalkulator za datiranje trudnoće s tabovima za pet metoda: zadnja menstruacija, koncepcija ili IUI, IVF (embriotransfer), ultrazvuk u prvom tromjesečju (CRL) i u drugom (HC i FL). Ispod je jedan blok rezultata s terminom poroda i gestacijskom dobi, formulom i referencama. Bijela minimalistička stranica s piksel detaljima i blagim gradijentom prema dobu dana.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+/* Tabs: a second, inked copy of the list sits on top and is clipped to the active tab,
+   so text and background change colour in one motion (clip-path tab technique) */
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{position:relative;width:max-content;min-width:100%;border:1px solid var(--line-strong);background:var(--card)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex}
+.tabs li{flex:1 0 auto}
+.tab{display:block;width:100%;min-height:46px;padding:12px 18px;border:0;background:none;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}
+.tabs ul+ul .tab{color:var(--ink-2)}
+.tabs li+li .tab{border-left:1px solid var(--line)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ink{position:absolute;inset:0;pointer-events:none;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--ease-out)}
+.ink .tab{color:var(--paper);border-left-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel[hidden]{display:none}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.fields{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;min-height:46px;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+/* Date fields: a pixel calendar sits at the right; the browser's own picker button is stretched invisibly over it */
+.in.date{position:relative}
+.in.date input{padding-right:58px}
+.in.date input::-webkit-calendar-picker-indicator{position:absolute;top:0;right:0;bottom:0;width:46px;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+.in .cal{position:absolute;top:0;right:0;bottom:0;width:46px;justify-content:center;padding:0;pointer-events:none;color:var(--ink)}
+.in .cal svg{width:18px;height:18px;shape-rendering:crispEdges}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+#rangeNote{margin:14px 0 0}
+.hint.warn{color:var(--warn)}
+
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+/* Same height as text and date fields (48px with border), and the legend sits 6px above like a label */
+.f legend{margin-bottom:6px}
+.in{height:48px}
+.in input{height:100%;min-height:0}
+.seg{min-height:48px}
+.seg label{display:flex}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:10px;font-size:14px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Result */
+.result{position:sticky;top:20px}
+/* GA bar: 0 to 42+0 weeks, ticks at trimester borders (14+0, 28+0) and term (40+0) */
+.gbar{margin-top:14px}
+.gtrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field);overflow:hidden}
+.gfill{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--p));transition:transform 300ms var(--ease-in-out,cubic-bezier(.77,0,.175,1))}
+.gtrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong);mix-blend-mode:difference}
+.gtrack i.term{background:#fff;mix-blend-mode:difference;width:2px}
+.gscale{position:relative;height:18px;margin-top:6px;font-size:13px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.gscale span{position:absolute;top:0;transform:translateX(-50%)}
+.gscale span:first-child{left:0;transform:none}
+.gscale span:last-child{transform:translateX(-50%)}
+/* Result order: GA today first and largest, then due date, then GA on a chosen date */
+.now{display:grid;gap:4px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.now strong{font-size:clamp(44px,5.4vw,60px);line-height:1;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.now strong small,.on strong small{font-size:14px;font-weight:500;letter-spacing:0;color:var(--ink-2);margin-left:4px}
+.edd{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
+.edd b{font-size:clamp(26px,3vw,32px);line-height:1.1;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.edd small{font-size:14px;color:var(--ink-2)}
+.on{display:grid;gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.on-row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.on strong{font-size:24px;line-height:1.1;font-weight:600;font-variant-numeric:tabular-nums}
+.pick{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line-strong);background:var(--field);font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.pick svg{width:18px;height:18px;shape-rendering:crispEdges}
+@media (hover:hover) and (pointer:fine){.pickwrap:hover .pick{border-color:var(--ink)}}
+/* The real date input lies invisibly over the button, so a tap opens the native picker everywhere, also inside sandboxed frames */
+.pickwrap{position:relative;display:inline-flex}
+#on-date{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+#on-date::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
+.pickwrap:has(#on-date:focus-visible) .pick{outline:2px solid var(--ink);outline-offset:2px}
+.pickwrap:active .pick{transform:scale(.97)}
+.lbl{font-size:13px;color:var(--ink-2)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0 0;font-size:14px}
+dt{color:var(--ink-2)}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+.sample{margin:16px 0 0;font-size:13px;color:var(--ink-3)}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.twins{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.twins svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.twins p{margin:0}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new panel only fades, fast enough for repeated use */
+.panel:not([hidden]){animation:fade 140ms ease-out}
+/* Warnings slide in from where they are anchored */
+.hint.warn:not([hidden]){animation:drop 200ms var(--ease-out)}
+.hint{transition:color 200ms ease}
+/* Language swap and changed values: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#pickDate){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs),#pickDate.swapping{filter:blur(2px);opacity:.35}
+/* Press feedback */
+.check input{transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
+.check input:active{transform:scale(.9)}
+.seg span{transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+@media (prefers-reduced-motion:reduce){
+  .ink{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs),#pickDate.swapping{filter:none}
+  .check input:active{transform:none}
+  .gfill{transition:none}
+  .back svg,.thumb{transition:none}
+  .seg label:active span,.pickwrap:active .pick{transform:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+</style>
+</head>
+<body data-module="1">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Datiranje trudnoće</h1>
+
+    <div class="tabs-scroll enter d2" id="tabsScroll">
+      <div class="tabs" id="tabs">
+        <ul role="tablist" aria-label="Metoda" id="tablist"></ul>
+        <div class="ink" aria-hidden="true"><ul id="inklist"></ul></div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="enter d3">
+        <!-- 1. LMP -->
+        <section class="panel" role="tabpanel" id="p-lmp" aria-labelledby="t-lmp">
+          <h2 data-i="inputs">Unos</h2>
+          <div class="fields">
+            <div class="row2">
+              <label class="f"><span data-i="lmpDate">Prvi dan zadnje menstruacije</span><span class="in"><input type="date" id="lmp-date" value="2026-10-15"></span></label>
+              <label class="f"><span data-i="cycle">Dužina ciklusa</span><span class="in"><input type="number" id="lmp-cycle" inputmode="numeric" min="21" max="45" value="28"><i data-i="days">dana</i></span></label>
+            </div>
+            <p class="hint" data-i="cycleHint">Ciklus duži od 28 dana pomjera termin unaprijed, kraći unazad. Dozvoljeno 21–45 dana.</p>
+            <label class="check"><input type="checkbox" id="lmp-unsure"><span data-i="unsure">Ciklus neredovan, nesiguran datum ili hormonska kontracepcija u zadnja 3 mjeseca</span></label>
+            <p class="hint warn" id="unsureNote" hidden data-i="unsureNote">LMP nije pouzdan za datiranje. Preporučuje se ultrazvuk.</p>
+          </div>
+        </section>
+
+        <!-- 2. Conception / IUI -->
+        <section class="panel" role="tabpanel" id="p-conc" aria-labelledby="t-conc" hidden>
+          <h2 data-i="inputs">Unos</h2>
+          <div class="fields">
+            <fieldset class="f"><legend data-i="concType">Šta je poznato</legend>
+              <div class="seg">
+                <label><input type="radio" name="conc" id="conc-conc" checked><span data-i="concConc">Koncepcija</span></label>
+                <label><input type="radio" name="conc" id="conc-iui"><span>IUI</span></label>
+                <label><input type="radio" name="conc" id="conc-ov"><span data-i="concOv">Ovulacija</span></label>
+              </div>
+            </fieldset>
+            <label class="f"><span data-i="concDate">Datum</span><span class="in"><input type="date" id="conc-date" value="2026-10-29"></span></label>
+            <p class="hint" data-i="concHint">Isti račun za sve tri opcije. Datum ovulacije je precizan samo kad je potvrđena folikulometrijom, LH testom ili hCG trigerom.</p>
+          </div>
+        </section>
+
+        <!-- 3. Embryo transfer -->
+        <section class="panel" role="tabpanel" id="p-et" aria-labelledby="t-et" hidden>
+          <h2 data-i="inputs">Unos</h2>
+          <div class="fields">
+            <div class="row2">
+              <label class="f"><span data-i="etDate">Datum transfera</span><span class="in"><input type="date" id="et-date" value="2026-11-03"></span></label>
+              <fieldset class="f"><legend data-i="etAge">Starost embrija</legend>
+                <div class="seg">
+                  <label><input type="radio" name="etday" id="et-d3"><span data-i="d3">Dan 3</span></label>
+                  <label><input type="radio" name="etday" id="et-d5" checked><span data-i="d5">Dan 5</span></label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="hint" data-i="etHint">Ista formula za svježi i zamrznuti transfer. Termin se nakon transfera ne redatira ultrazvukom.</p>
+          </div>
+        </section>
+
+        <!-- 4. First-trimester US -->
+        <section class="panel" role="tabpanel" id="p-crl" aria-labelledby="t-crl" hidden>
+          <h2 data-i="inputs">Unos</h2>
+          <div class="fields">
+            <div class="row2">
+              <label class="f"><span data-i="usDate">Datum pregleda</span><span class="in"><input type="date" id="crl-date"></span></label>
+              <label class="f"><span>CRL</span><span class="in"><input type="number" id="crl-mm" inputmode="decimal" step="0.1" min="1" max="120" value="23.8"><i>mm</i></span></label>
+            </div>
+            <p class="hint" id="crlHint" data-i="crlHint">Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).</p>
+            <fieldset class="f"><legend data-i="formula">Formula</legend>
+              <div class="seg">
+                <label><input type="radio" name="crlf" id="crl-rob" checked><span>Robinson &amp; Fleming</span></label>
+                <label><input type="radio" name="crlf" id="crl-ig"><span>INTERGROWTH-21st</span></label>
+              </div>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- 5. Second-trimester US -->
+        <section class="panel" role="tabpanel" id="p-hc" aria-labelledby="t-hc" hidden>
+          <h2 data-i="inputs">Unos</h2>
+          <div class="fields">
+            <label class="f"><span data-i="usDate">Datum pregleda</span><span class="in"><input type="date" id="hc-date"></span></label>
+            <div class="row2">
+              <label class="f"><span>HC</span><span class="in"><input type="number" id="hc-mm" inputmode="decimal" step="0.1" placeholder="npr. 175"><i>mm</i></span></label>
+              <label class="f"><span data-i="fl">FL (opcionalno)</span><span class="in"><input type="number" id="fl-mm" inputmode="decimal" step="0.1" placeholder="npr. 34"><i>mm</i></span></label>
+            </div>
+            <fieldset class="f"><legend data-i="formula">Formula</legend>
+              <div class="seg">
+                <label><input type="radio" name="hcf" id="hc-ig" checked><span>INTERGROWTH-21st</span></label>
+                <label><input type="radio" name="hcf" id="hc-had"><span>Hadlock 1984</span></label>
+              </div>
+            </fieldset>
+            <p class="hint" id="hcHint" data-i="hcHint">Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <div class="now">
+            <span class="lbl" data-i="gaToday">Gestacijska dob danas</span>
+            <strong><span id="gaNow">9+0</span> <small data-i="wd">sedm.+dana</small></strong>
+            <div class="gbar" id="gbar" style="--p:0.2143" role="img" aria-label="9+0 / 42+0">
+              <div class="gtrack"><span class="gfill"></span><i style="left:33.333%"></i><i style="left:66.667%"></i><i class="term" style="left:95.238%"></i></div>
+              <div class="gscale" aria-hidden="true"><span>0</span><span style="left:33.333%">14+0</span><span style="left:66.667%">28+0</span><span style="left:95.238%">40+0</span></div>
+            </div>
+          </div>
+          <div class="edd">
+            <span class="lbl" data-i="edd">Termin poroda</span>
+            <b id="eddDate">22. 7. 2027.</b>
+            <small id="eddDay">četvrtak</small>
+          </div>
+          <div class="on">
+            <span class="lbl" data-i="gaOn">Gestacijska dob na dan</span>
+            <div class="on-row">
+              <strong><span id="gaOn">—</span> <small data-i="wd">sedm.+dana</small></strong>
+              <span class="pickwrap">
+                <span class="pick" aria-hidden="true"><span id="pickDate" data-i="pickLbl">Izaberi datum</span><svg viewBox="0 0 12 12" fill="currentColor" id="calIco"></svg></span>
+                <input type="date" id="on-date" aria-label="Izaberi datum">
+              </span>
+            </div>
+          </div>
+          <dl>
+            <dt data-i="eqLmp">Ekvivalentni LMP</dt><dd id="eqLmpV">—</dd>
+            <dt data-i="conc">Koncepcija (procjena)</dt><dd id="concV">—</dd>
+            <dt data-i="tri">Tromjesečje</dt><dd id="triV">—</dd>
+            <dt data-i="acc">Preciznost metode</dt><dd id="acc">najmanje precizna</dd>
+          </dl>
+          <p class="hint warn" id="rangeNote" hidden></p>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p id="emptyTxt"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <p id="fNote"></p>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note twins">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="twinIco"></svg>
+        <p data-i="twins">Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+const REF = {
+  acog: ['ACOG/AIUM/SMFM. Committee Opinion No. 700: Methods for Estimating the Due Date. Obstet Gynecol 2017.', 'https://doi.org/10.1097/AOG.0000000000002046'],
+  savitz: ['Savitz DA et al. Comparison of pregnancy dating by LMP, ultrasound scanning, and their combination. Am J Obstet Gynecol 2002.', 'https://doi.org/10.1067/mob.2002.127601'],
+  berg: ['Berg AT. Menstrual cycle length and the calculation of gestational age. Am J Epidemiol 1991.', 'https://doi.org/10.1093/oxfordjournals.aje.a115930'],
+  bull: ['Bull JR et al. Real-world menstrual cycle characteristics of more than 600,000 menstrual cycles. NPJ Digit Med 2019.', 'https://doi.org/10.1038/s41746-019-0152-7'],
+  jukic: ['Jukic AM et al. Length of human pregnancy and contributors to its natural variation. Hum Reprod 2013.', 'https://doi.org/10.1093/humrep/det297'],
+  rob: ['Robinson HP, Fleming JE. A critical evaluation of sonar “crown-rump length” measurements. Br J Obstet Gynaecol 1975.', 'https://doi.org/10.1111/j.1471-0528.1975.tb00710.x'],
+  ig14: ['Papageorghiou AT et al. International standards for early fetal size and pregnancy dating based on CRL (INTERGROWTH-21st). Ultrasound Obstet Gynecol 2014.', 'https://doi.org/10.1002/uog.13448'],
+  isuog: ['Salomon LJ et al. ISUOG Practice Guidelines: ultrasound assessment of fetal biometry and growth. Ultrasound Obstet Gynecol 2019.', 'https://doi.org/10.1002/uog.20272'],
+  napo: ['Napolitano R et al. Pregnancy dating by fetal crown-rump length: a systematic review of charts. BJOG 2014.', 'https://doi.org/10.1111/1471-0528.12478'],
+  ig16: ['Papageorghiou AT et al. Ultrasound-based gestational-age estimation in late pregnancy (INTERGROWTH-21st). Ultrasound Obstet Gynecol 2016.', 'https://doi.org/10.1002/uog.15894'],
+  had: ['Hadlock FP et al. Estimating fetal age: computer-assisted analysis of multiple fetal growth parameters. Radiology 1984.', 'https://doi.org/10.1148/radiology.152.2.6739822'],
+  cher: ['Chervenak FA et al. How accurate is fetal biometry in the assessment of fetal age? Am J Obstet Gynecol 1998.', 'https://doi.org/10.1016/s0002-9378(98)70477-6']
+};
+
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Datiranje trudnoće',
+    tabs: ['Menstruacija', 'Koncepcija / IUI', 'IVF', 'UZ I tromjesečje', 'UZ II tromjesečje'],
+    inputs: 'Unos', lmpDate: 'Prvi dan zadnje menstruacije', cycle: 'Dužina ciklusa', days: 'dana',
+    cycleHint: 'Ciklus duži od 28 dana pomjera termin unaprijed, kraći unazad. Dozvoljeno 21–45 dana.',
+    unsure: 'Ciklus neredovan, nesiguran datum ili hormonska kontracepcija u zadnja 3 mjeseca',
+    unsureNote: 'LMP nije pouzdan za datiranje. Preporučuje se ultrazvuk.',
+    concType: 'Šta je poznato', concConc: 'Koncepcija', concOv: 'Ovulacija', concDate: 'Datum',
+    concHint: 'Isti račun za sve tri opcije. Datum ovulacije je precizan samo kad je potvrđena folikulometrijom, LH testom ili hCG trigerom.',
+    etDate: 'Datum transfera', etAge: 'Starost embrija', d3: 'Dan 3', d5: 'Dan 5',
+    etHint: 'Ista formula za svježi i zamrznuti transfer. Termin se nakon transfera ne redatira ultrazvukom.',
+    usDate: 'Datum pregleda', formula: 'Formula',
+    crlHint: 'Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).',
+    crlWarn: 'CRL je iznad 84 mm. Za datiranje koristite HC (tab UZ II tromjesečje).',
+    fl: 'FL (opcionalno)', hcHint: 'Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.',
+    result: 'Rezultat', edd: 'Termin poroda', gaToday: 'Gestacijska dob danas', gaOn: 'Gestacijska dob na dan', pickLbl: 'Izaberi datum', wd: 'sedm.+dana',
+    eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
+    fTitle: 'Formula', rTitle: 'Reference',
+    twins: 'Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.',
+    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    wdN: ['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'], triN: ['prvo','drugo','treće'], emp: ['Unesite prvi dan zadnje menstruacije i dužinu ciklusa (21–45 dana).','Unesite datum.','Unesite datum transfera.','Unesite datum pregleda i CRL.','Unesite datum pregleda i HC.'],
+    fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm rezultat je manje pouzdan.',
+    hcPh: 'npr. 175', flPh: 'npr. 34',
+    acc_: ['najmanje precizna', 'precizna uz potvrđenu ovulaciju', 'najpreciznija', '±5–7 dana', '±7–10 dana'],
+    f: {
+      lmp: ['Termin = LMP + 280 + (ciklus − 28)', 'LMP u prosjeku daje oko 2,8 dana dužu trudnoću od ultrazvuka. Korekcija ciklusa pretpostavlja ovulaciju 14 dana prije sljedeće menstruacije.'],
+      conc: ['Termin = datum + 266;  LMP = datum − 14', 'Datum koncepcije, inseminacije ili ovulacije uzima se kao dan koncepcije.'],
+      et3: ['Termin = transfer + 263  (dan 3)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
+      et5: ['Termin = transfer + 261  (dan 5)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
+      rob: ['GA (dani) = 8,052 × √(1,037 × CRL) + 23,73', 'Korigirana verzija s faktorom 1,037 (bez faktora termin je oko 1 dan kasniji). Termin = datum pregleda + (280 − GA). CRL u mm, do 84 mm.'],
+      ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm.'],
+      hcig: ['ln GA = 0,03243 × (ln HC)² + 0,001644 × FL × ln HC + 3,813', 'GA u danima, HC i FL u mm. Bez FL: ln GA = 0,05970 × (ln HC)² + 0,000000006409 × HC³ + 3,3258.'],
+      had: ['MA (sedm.) = 11,19 + 0,070 × HC × FL + 0,263 × HC', 'HC i FL u cm (Tabela 1 originalnog rada). Bez FL: MA = 8,96 + 0,540 × HC + 0,0003 × HC³.']
+    }
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Pregnancy dating',
+    tabs: ['Last period', 'Conception / IUI', 'IVF', 'First-trimester US', 'Second-trimester US'],
+    inputs: 'Input', lmpDate: 'First day of last period', cycle: 'Cycle length', days: 'days',
+    cycleHint: 'A cycle longer than 28 days moves the due date later, a shorter one earlier. Allowed 21–45 days.',
+    unsure: 'Irregular cycle, uncertain date or hormonal contraception in the last 3 months',
+    unsureNote: 'LMP is not reliable for dating. Ultrasound is recommended.',
+    concType: 'What is known', concConc: 'Conception', concOv: 'Ovulation', concDate: 'Date',
+    concHint: 'The same calculation for all three. An ovulation date is precise only when confirmed by follicle scan, LH test or hCG trigger.',
+    etDate: 'Transfer date', etAge: 'Embryo age', d3: 'Day 3', d5: 'Day 5',
+    etHint: 'Fresh and frozen transfers use the same formula. After a transfer the due date is not changed by ultrasound.',
+    usDate: 'Scan date', formula: 'Formula',
+    crlHint: 'If CRL was measured more than once, enter the mean. Above 84 mm use HC (Second-trimester US tab).',
+    crlWarn: 'CRL is above 84 mm. Use HC for dating (Second-trimester US tab).',
+    fl: 'FL (optional)', hcHint: 'Use only when there is no first-trimester scan. Warns when the estimated age is above 24 weeks.',
+    result: 'Result', edd: 'Due date', gaToday: 'Gestational age today', gaOn: 'Gestational age on date', pickLbl: 'Choose date', wd: 'wk+days',
+    eqLmp: 'Equivalent LMP', conc: 'Conception (estimate)', tri: 'Trimester', acc: 'Method accuracy',
+    fTitle: 'Formula', rTitle: 'References',
+    twins: 'Twins: the same formulas apply. In spontaneous pregnancies date by the larger CRL, after IVF by the transfer date.',
+    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    wdN: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], triN: ['first','second','third'], emp: ['Enter the first day of the last period and the cycle length (21–45 days).','Enter the date.','Enter the transfer date.','Enter the scan date and CRL.','Enter the scan date and HC.'],
+    fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm the result is less reliable.',
+    hcPh: 'e.g. 175', flPh: 'e.g. 34',
+    acc_: ['least precise', 'precise with confirmed ovulation', 'most precise', '±5–7 days', '±7–10 days'],
+    f: {
+      lmp: ['Due date = LMP + 280 + (cycle − 28)', 'LMP gives on average about 2.8 days longer pregnancy than ultrasound. The cycle correction assumes ovulation 14 days before the next period.'],
+      conc: ['Due date = date + 266;  LMP = date − 14', 'The date of conception, insemination or ovulation is taken as the day of conception.'],
+      et3: ['Due date = transfer + 263  (day 3)', 'The most precise method: 266 days from conception minus the embryo age.'],
+      et5: ['Due date = transfer + 261  (day 5)', 'The most precise method: 266 days from conception minus the embryo age.'],
+      rob: ['GA (days) = 8.052 × √(1.037 × CRL) + 23.73', 'Corrected version with the 1.037 factor (without it the due date is about 1 day later). Due date = scan date + (280 − GA). CRL in mm, up to 84 mm.'],
+      ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm; ACOG recommends CRL dating up to 84 mm.'],
+      hcig: ['ln GA = 0.03243 × (ln HC)² + 0.001644 × FL × ln HC + 3.813', 'GA in days, HC and FL in mm. Without FL: ln GA = 0.05970 × (ln HC)² + 0.000000006409 × HC³ + 3.3258.'],
+      had: ['MA (wks) = 11.19 + 0.070 × HC × FL + 0.263 × HC', 'HC and FL in cm (Table 1 of the original paper). Without FL: MA = 8.96 + 0.540 × HC + 0.0003 × HC³.']
+    }
+  }
+};
+
+const TABS = [
+  { id: 'lmp', hash: 'menstruacija', refs: ['acog', 'savitz', 'berg', 'bull'], acc: 0 },
+  { id: 'conc', hash: 'koncepcija', refs: ['acog', 'jukic'], acc: 1 },
+  { id: 'et', hash: 'ivf', refs: ['acog'], acc: 2 },
+  { id: 'crl', hash: 'crl', refs: ['rob', 'ig14', 'acog', 'isuog', 'napo'], acc: 3 },
+  { id: 'hc', hash: 'hc-fl', refs: ['ig16', 'had', 'acog', 'cher'], acc: 4 }
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const px = (rows) => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+$('emptyIco').innerHTML = px(['................','................','..#...........#.','.#.#.........#..','.#..#.......#...','#....#.....#....','......#...#.....','.......#.#......','........#.......','................','################','................','..#...#...#...#.','................','................','................']);
+$('twinIco').innerHTML = px(['................','..###.....###...','.#...#...#...#..','.#.#.#...#.#.#..','.#...#...#...#..','..#.#.....#.#...','...#.......#....','..#.#.....#.#...','.#...#...#...#..','.#...#...#...#..','..###.....###...','................','#..............#','################','#..............#','................']);
+
+
+/* Date for "GA on date": the pixel calendar button opens the native picker */
+const CAL = px(['.#......#...','############','#..........#','############','#..........#','#.##.##.##.#','#..........#','#.##.##.##.#','#..........#','#.##.##....#','#..........#','############']);
+$('calIco').innerHTML = CAL;
+document.querySelectorAll('.in input[type=date]').forEach(inp => {
+  inp.parentElement.classList.add('date');
+  inp.insertAdjacentHTML('afterend', `<i class="cal" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor">${CAL}</svg></i>`);
+});
+const onDate = $('on-date');
+onDate.addEventListener('click', () => { try { onDate.showPicker(); } catch (e) {} });
+const fmt = v => { const [y, m, d] = v.split('-').map(Number); return y ? `${d}. ${m}. ${y}.` : '—'; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+/* Swap text with a 140 ms blurred crossfade; instant under reduced motion */
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+onDate.addEventListener('change', () => { const pd = $('pickDate'); crossfade(pd, () => { pd.textContent = onDate.value ? fmt(onDate.value) : T[lang].pickLbl; }); });
+let lang = 'bs', active = 0;
+
+const tablist = $('tablist'), inklist = $('inklist');
+const renderTabs = () => {
+  const L = T[lang].tabs;
+  tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
+  inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
+};
+
+const tabsEl = $('tabs'), ink = tabsEl.querySelector('.ink');
+const placeInk = (instant) => {
+  const b = tablist.children[active]?.firstElementChild; if (!b) return;
+  const W = tabsEl.clientWidth, l = b.offsetLeft, r = W - (l + b.offsetWidth);
+  if (instant) ink.style.transition = 'none';
+  ink.style.clipPath = `inset(0 ${r}px 0 ${l}px)`;
+  if (instant) { ink.offsetWidth; ink.style.transition = ''; }
+};
+
+const notes = () => {
+  const t = TABS[active], F = T[lang].f;
+  let key = t.id;
+  if (t.id === 'et') key = $('et-d3').checked ? 'et3' : 'et5';
+  if (t.id === 'crl') key = $('crl-ig').checked ? 'ig' : 'rob';
+  if (t.id === 'hc') key = $('hc-had').checked ? 'had' : 'hcig';
+  $('formula').textContent = F[key][0];
+  $('fNote').textContent = F[key][1];
+  $('refs').innerHTML = t.refs.map(k => `<li><a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(REF[k][0])}</a></li>`).join('');
+  $('acc').textContent = T[lang].acc_[t.acc];
+  calc();
+};
+/* ---------- Calculation ---------- */
+/* Dates are handled as whole days (UTC), so time zones and DST never shift a result */
+const DAY = 864e5;
+const toDay = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return y ? Date.UTC(y, m - 1, d) / DAY : null; };
+const todayDay = () => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / DAY; };
+const dateTxt = day => { const d = new Date(day * DAY); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`; };
+const wk = days => `${Math.floor(days / 7)}+${days - Math.floor(days / 7) * 7}`;
+const num = id => { const x = parseFloat(String($(id).value).replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
+/* Each method returns the equivalent first day of the last period (in days) or null; GA from a scan is rounded to whole days */
+const fromScan = (scan, ga) => scan === null || !isFinite(ga) ? null : scan - Math.round(ga);
+const METHOD = {
+  lmp: () => { const l = toDay($('lmp-date').value), c = num('lmp-cycle'); return l === null || !c || c < 21 || c > 45 ? null : l + (Math.round(c) - 28); },
+  conc: () => { const d = toDay($('conc-date').value); return d === null ? null : d - 14; },
+  et: () => { const d = toDay($('et-date').value); return d === null ? null : d - 14 - ($('et-d3').checked ? 3 : 5); },
+  crl: () => {
+    const crl = num('crl-mm'); if (!crl) return null;
+    /* Robinson & Fleming 1975, corrected form; INTERGROWTH-21st: Papageorghiou 2014 */
+    const ga = $('crl-ig').checked ? 40.9041 + 3.21585 * Math.sqrt(crl) + 0.348956 * crl : 8.052 * Math.sqrt(1.037 * crl) + 23.73;
+    return fromScan(toDay($('crl-date').value), ga);
+  },
+  hc: () => {
+    const hc = num('hc-mm'), fl = num('fl-mm'); if (!hc) return null;
+    let ga;
+    if ($('hc-had').checked) {
+      /* Hadlock 1984, Table 1: menstrual age in weeks, HC and FL in cm */
+      const H = hc / 10, F = fl / 10;
+      ga = 7 * (fl ? 11.19 + 0.070 * H * F + 0.263 * H : 8.96 + 0.540 * H + 0.0003 * H ** 3);
+    } else {
+      /* INTERGROWTH-21st, Papageorghiou 2016, Table 2: GA in days, HC and FL in mm */
+      const lh = Math.log(hc);
+      ga = Math.exp(fl ? 0.03243 * lh * lh + 0.001644 * fl * lh + 3.813 : 0.05970 * lh * lh + 0.000000006409 * hc ** 3 + 3.3258);
+    }
+    return fromScan(toDay($('hc-date').value), ga);
+  }
+};
+const calc = () => {
+  const t = TABS[active], tx = T[lang], lmp = METHOD[t.id]();
+  /* method-specific warnings */
+  const crl = num('crl-mm'), over = t.id === 'crl' && crl > 84, low = t.id === 'crl' && $('crl-ig').checked && crl && crl < 15;
+  $('crlHint').textContent = over ? tx.crlWarn : low ? tx.igLow : tx.crlHint;
+  $('crlHint').classList.toggle('warn', !!(over || low));
+  const ok = lmp !== null;
+  $('filled').hidden = !ok; $('emptyState').hidden = ok;
+  if (!ok) { $('emptyTxt').textContent = tx.emp[active]; return; }
+  const now = todayDay() - lmp, edd = lmp + 280;
+  $('gaNow').textContent = now < 0 ? '—' : wk(now);
+  $('gbar').style.setProperty('--p', Math.max(0, Math.min(1, now / 294)).toFixed(4));
+  $('gbar').setAttribute('aria-label', `${now < 0 ? 0 : wk(Math.min(now, 294))} / 42+0`);
+  $('eddDate').textContent = dateTxt(edd);
+  $('eddDay').textContent = tx.wdN[new Date(edd * DAY).getUTCDay()];
+  const od = toDay(onDate.value), on = od === null ? null : od - lmp;
+  $('gaOn').textContent = on === null || on < 0 ? '—' : wk(on);
+  $('eqLmpV').textContent = dateTxt(lmp);
+  $('concV').textContent = dateTxt(lmp + 14);
+  $('triV').textContent = now < 0 ? '—' : tx.triN[now < 98 ? 0 : now < 196 ? 1 : 2];
+  const rn = now < 0 ? tx.fut : now > 294 ? tx.post : '';
+  $('rangeNote').textContent = rn; $('rangeNote').hidden = !rn;
+  /* second-trimester: warn above 24 weeks at the time of the scan */
+  const hd = toDay($('hc-date').value), late = t.id === 'hc' && hd !== null && hd - lmp > 168;
+  $('hcHint').textContent = late ? tx.hcWarn : tx.hcHint;
+  $('hcHint').classList.toggle('warn', late);
+};
+document.querySelectorAll('.panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+onDate.addEventListener('change', calc);
+/* scan dates default to today */
+const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
+['crl-date', 'hc-date'].forEach(id => { if (!$(id).value) $(id).value = iso(todayDay()); });
+
+const select = (i, focus, instant) => {
+  active = i;
+  TABS.forEach((t, n) => { $('p-' + t.id).hidden = n !== i; });
+  [...tablist.querySelectorAll('.tab')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+  const b = tablist.children[i].firstElementChild;
+  if (focus) b.focus();
+  const sc = $('tabsScroll'), smooth = !instant && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2, behavior: smooth ? 'smooth' : 'auto' });
+  placeInk();
+  notes();
+  if (location.hash.slice(1) !== TABS[i].hash) history.replaceState(null, '', '#' + TABS[i].hash);
+};
+
+tablist.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.n); });
+tablist.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (k === undefined) return;
+  e.preventDefault();
+  select(Math.max(0, Math.min(TABS.length - 1, k === -99 ? 0 : k === 99 ? TABS.length - 1 : active + k)), true);
+});
+const fromHash = () => { const i = TABS.findIndex(t => t.hash === location.hash.slice(1)); if (i >= 0 && i !== active) select(i); };
+addEventListener('hashchange', fromHash);
+
+document.querySelectorAll('input[name=etday],input[name=crlf],input[name=hcf]').forEach(r => r.addEventListener('change', notes));
+$('lmp-unsure').addEventListener('change', e => { $('unsureNote').hidden = !e.target.checked; });
+
+/* Language: manual choice wins; else BH for BiH, HR, RS, ME by time zone or browser language */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+
+const sw = $('lang');
+const applyLang = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  onDate.setAttribute('aria-label', T[lang].pickLbl);
+  if (onDate.value) $('pickDate').textContent = fmt(onDate.value);
+  $('hc-mm').placeholder = T[lang].hcPh; $('fl-mm').placeholder = T[lang].flPh;
+  document.title = T[lang].h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  renderTabs(); placeInk(true); notes();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+
+applyLang();
+const start = TABS.findIndex(t => t.hash === location.hash.slice(1));
+select(start >= 0 ? start : 0, false, true);
+placeInk(true);
+const ro = new ResizeObserver(() => placeInk(true)); ro.observe(tabsEl);
+document.fonts?.ready.then(() => placeInk(true));
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto).
+   Set REPORT_TO to the address that should receive reports. */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
