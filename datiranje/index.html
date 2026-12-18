@@ -99,8 +99,11 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .in input{flex:1;width:100%;min-height:46px;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
 /* Date fields: a pixel calendar sits at the right; the browser's own picker button is stretched invisibly over it */
 .in.date{position:relative}
-.in.date input{padding-right:58px}
-.in.date input::-webkit-calendar-picker-indicator{position:absolute;top:0;right:0;bottom:0;width:46px;height:auto;margin:0;padding:0;opacity:0;cursor:pointer}
+/* Typed date (dd.mm.gggg), left-aligned and vertically centred on every browser; the native picker sits invisibly over the calendar icon */
+.in.date .dtxt{padding-right:58px;text-align:left;-webkit-appearance:none;appearance:none}
+.in.date .dtxt.bad{color:var(--warn)}
+.in.date input[type=date]{position:absolute;top:0;right:0;bottom:0;flex:none;width:46px;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;z-index:1}
+.in.date input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
 .in .cal{position:absolute;top:0;right:0;bottom:0;width:46px;justify-content:center;padding:0;pointer-events:none;color:var(--ink)}
 .in .cal svg{width:18px;height:18px;shape-rendering:crispEdges}
 .in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
@@ -552,9 +555,52 @@ $('twinIco').innerHTML = px(['................','..###.....###...','.#...#...#..
 /* Date for "GA on date": the pixel calendar button opens the native picker */
 const CAL = px(['.#......#...','############','#..........#','############','#..........#','#.##.##.##.#','#..........#','#.##.##.##.#','#..........#','#.##.##....#','#..........#','############']);
 $('calIco').innerHTML = CAL;
+/* Date fields: typed as dd.mm.gggg in a text field; the calendar icon opens the native picker. The hidden date input keeps the ISO value the calculation reads */
+const pad2 = n => String(n).padStart(2, '0');
+const isoToTxt = v => { const [y, m, d] = (v || '').split('-'); return y ? `${d}.${m}.${y}` : ''; };
+const maskDate = (raw, del) => {
+  const p = ['', '', '']; let i = 0;
+  for (const ch of raw.replace(/[\/\-\s,]/g, '.')) {
+    if (ch === '.') { if (p[i] && i < 2) i++; continue; }
+    if (!/\d/.test(ch)) continue;
+    if (i < 2 && p[i].length === 2) i++;
+    if (p[i].length < (i === 2 ? 4 : 2)) p[i] += ch;
+  }
+  let out = p[0];
+  if (i >= 1 || (!del && p[0].length === 2)) out += '.' + p[1];
+  if (i >= 2 || (!del && i >= 1 && p[1].length === 2)) out += '.' + p[2];
+  return out;
+};
+const txtToIso = t => {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})\.?$/.exec(t.trim()); if (!m) return '';
+  const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
+  return y >= 1900 && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? `${y}-${pad2(mo)}-${pad2(d)}` : '';
+};
+const dateFields = [];
 document.querySelectorAll('.in input[type=date]').forEach(inp => {
-  inp.parentElement.classList.add('date');
+  const box = inp.parentElement;
+  box.classList.add('date');
+  const txt = document.createElement('input');
+  Object.assign(txt, { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: 'dd.mm.gggg', maxLength: 11, className: 'dtxt', id: inp.id + '-txt' });
+  txt.setAttribute('enterkeyhint', 'done');
+  txt.setAttribute('aria-label', box.closest('label')?.querySelector('span')?.textContent || 'Datum');
+  inp.tabIndex = -1;
+  inp.setAttribute('aria-hidden', 'true');
+  box.insertBefore(txt, inp);
   inp.insertAdjacentHTML('afterend', `<i class="cal" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor">${CAL}</svg></i>`);
+  const push = v => { if (inp.value !== v) { inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } };
+  txt.addEventListener('input', e => {
+    const del = (e.inputType || '').startsWith('delete');
+    const m = maskDate(txt.value, del);
+    if (m !== txt.value) txt.value = m;
+    const v = txtToIso(m);
+    txt.classList.toggle('bad', m.length === 10 && !v);
+    push(v);
+  });
+  txt.addEventListener('blur', () => { const v = txtToIso(txt.value); if (v) txt.value = isoToTxt(v); });
+  inp.addEventListener('click', () => { try { inp.showPicker(); } catch (e) {} });
+  inp.addEventListener('change', () => { if (txtToIso(txt.value) !== inp.value) { txt.value = isoToTxt(inp.value); txt.classList.remove('bad'); } });
+  dateFields.push(() => { txt.value = isoToTxt(inp.value); });
 });
 const onDate = $('on-date');
 onDate.addEventListener('click', () => { try { onDate.showPicker(); } catch (e) {} });
@@ -665,6 +711,7 @@ onDate.addEventListener('change', calc);
 /* scan dates default to today */
 const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
 ['crl-date', 'hc-date'].forEach(id => { if (!$(id).value) $(id).value = iso(todayDay()); });
+dateFields.forEach(f => f());
 
 const select = (i, focus, instant) => {
   active = i;
