@@ -230,9 +230,9 @@ const svg = (rows, cls) => {
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" fill="currentColor" aria-hidden="true">${r}</svg>`;
 };
 
-/* Only the dating calculator exists so far; inside a Claude artifact it opens the calculator artifact */
+/* Dating and amniotic fluid calculators exist so far; inside a Claude artifact the dating card opens the calculator artifact */
 const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', '#doppler', '#amnion', '#rast'];
+const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', '#doppler', 'plodova-voda/index.html', '#rast'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `
