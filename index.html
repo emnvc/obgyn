@@ -197,7 +197,7 @@ const T = {
       ['Datiranje trudnoće', 'CRL, gestacijska dob i termin poroda.'],
       ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
       ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
-      ['Rast fetusa', 'SGA, FGR, LGA i fetus hypertrophicus.']
+      ['Rast fetusa', 'SGA, FGR i LGA.']
     ]
   },
   en: {
@@ -210,7 +210,7 @@ const T = {
       ['Pregnancy dating', 'CRL, gestational age and due date.'],
       ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
       ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
-      ['Fetal growth', 'SGA, FGR, LGA and fetus hypertrophicus.']
+      ['Fetal growth', 'SGA, FGR and LGA.']
     ]
   }
 };
@@ -230,9 +230,9 @@ const svg = (rows, cls) => {
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" fill="currentColor" aria-hidden="true">${r}</svg>`;
 };
 
-/* Dating and amniotic fluid calculators exist so far; inside a Claude artifact the dating card opens the calculator artifact */
+/* Dating, amniotic fluid and growth calculators exist so far; inside a Claude artifact the dating card opens the calculator artifact */
 const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', '#doppler', 'plodova-voda/index.html', '#rast'];
+const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', '#doppler', 'plodova-voda/index.html', 'rast/index.html'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `

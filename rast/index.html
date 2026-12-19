@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rast ploda</title>
+<meta name="claude:search" content="Kalkulator rasta ploda: procijenjena težina (EFW) i percentil po FMF 2018, Hadlock 1991, INTERGROWTH-21st ili WHO 2017, kategorija SGA, AGA ili LGA, procjena FGR po Delphi konsenzusu i serijski pregledi s percentilnom krivuljom. Ispod su formula i reference.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --warn-zone:rgb(138 75 15 / .16);
+  --warn-zone-2:rgb(138 75 15 / .07);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+/* Tabs: a second, inked copy of the list sits on top and is clipped to the active tab,
+   so text and background change colour in one motion (clip-path tab technique) */
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{position:relative;width:max-content;min-width:100%;border:1px solid var(--line-strong);background:var(--card)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex}
+.tabs li{flex:1 0 auto}
+.tab{display:block;width:100%;min-height:46px;padding:12px 18px;border:0;background:none;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}
+.tabs ul+ul .tab{color:var(--ink-2)}
+.tabs li+li .tab{border-left:1px solid var(--line)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ink{position:absolute;inset:0;pointer-events:none;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--ease-out)}
+.ink .tab{color:var(--paper);border-left-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sub[hidden]{display:none}
+.fields{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.hint.warn{color:var(--warn)}
+/* Gestational age: weeks and days always side by side */
+.ga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.f legend{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;min-height:48px;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;display:flex;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:4px;font-size:14px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer;transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check input:active{transform:scale(.9)}
+
+/* Result: category first and largest, then value and percentile, zone bar, percentile curve */
+.result{position:sticky;top:20px}
+.lbl{font-size:13px;color:var(--ink-2)}
+.top{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.cat.bad{color:var(--warn)}
+.val{margin:0;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.val b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* Zone bar: scale in cm, oligo and poly zones tinted, a pin marks the value; the pin moves with transform only */
+.zbar{margin-top:14px}
+.ztrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field)}
+.ztrack u{position:absolute;top:0;bottom:0;background:var(--warn-zone)}
+.ztrack u.soft{background:var(--warn-zone-2)}
+.ztrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.zpin-clip{position:absolute;inset:-6px -1px;overflow:hidden;pointer-events:none}
+.zpin{position:absolute;inset:0;transform:translateX(calc(var(--p,0) * (100% - 2px)));transition:transform 300ms var(--ease-in-out)}
+.zpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.zscale{position:relative;height:18px;margin-top:6px;font-size:12px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.zscale span{position:absolute;top:0;transform:translateX(-50%)}
+.zscale span:first-child{transform:none}
+.zscale span:last-child{transform:translateX(-100%)}
+.zbar[hidden],.zbar .zpin-clip[hidden]{display:none}
+/* Percentile curve */
+.curve{padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.curve[hidden]{display:none}
+.curve svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.curve .band{fill:var(--ink);opacity:.07}
+.curve .p50{fill:none;stroke:var(--ink);stroke-width:1.5}
+.curve .grid{stroke:var(--line);stroke-width:1}
+.curve text{font:10px system-ui,-apple-system,sans-serif;fill:var(--ink-3)}
+.curve .dot{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.curve .dot.bad{fill:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 10px;font-size:12px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:8px}
+.flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
+.flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
+.flag[hidden]{display:none}
+.rnotes{display:grid;gap:8px;margin-top:14px}
+.rnotes .hint[hidden]{display:none}
+.rnotes .hint{font-size:13.5px;color:var(--ink-2)}
+.rnotes .hint.warn{color:var(--warn)}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+#filled[hidden],.empty[hidden]{display:none}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.cats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.cats dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cats dd{margin:0;color:var(--ink-2)}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.wide{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.wide svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.wide p{margin:0}
+.how h3{margin:18px 0 0;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ctxl{margin:8px 0 0;padding-left:18px;display:grid;gap:10px;font-size:14px;color:var(--ink-2);max-width:78ch}
+.ctxl b{font-weight:600;color:var(--ink)}
+.ctxl a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+
+/* Growth calculator additions */
+.sel{width:100%;height:48px;padding:10px 36px 10px 12px;border:1px solid var(--line-strong);border-radius:0;background-color:var(--field);font-size:16px;line-height:1.4;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;transition:border-color 150ms ease}
+.sel:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in.date{position:relative}
+.in.date .dtxt{padding-right:46px;text-align:left;-webkit-appearance:none;appearance:none}
+.in.date .dtxt.bad{color:var(--warn)}
+.in.date input[type=date]{position:absolute;top:0;right:0;bottom:0;flex:none;width:46px;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;z-index:1}
+.in.date input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
+.in .cal{position:absolute;top:0;right:0;bottom:0;width:46px;justify-content:center;padding:0;pointer-events:none;color:var(--ink)}
+.in .cal svg{width:18px;height:18px;shape-rendering:crispEdges}
+.catsub{margin:0;font-size:14px;color:var(--ink-2)}
+.catsub:empty{display:none}
+.kv{display:grid;gap:8px;margin:8px 0 0}
+.kv>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.kv dt{font-size:14px;color:var(--ink-2)}
+.kv dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.kv dd b{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.znames{display:grid;margin-top:2px;font-size:12px;line-height:1.2;color:var(--ink-2);text-align:center}
+.zbar .lbl{display:block;margin-bottom:12px}
+.curve .p3{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.curve .p10{fill:none;stroke:var(--ink-2);stroke-width:1}
+.curve .link{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.box{display:grid;gap:6px;padding:12px 14px;border:1px dashed var(--line-strong);font-size:14px;color:var(--ink-2)}
+.box b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.box p{margin:0}
+.checks{display:grid;gap:2px}
+.crit{padding:16px 0 4px}
+.crit h3{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.crit ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.crit li>svg{width:18px;height:18px;margin-top:1px;shape-rendering:crispEdges;color:var(--ink-3)}
+.crit li.y{color:var(--warn);font-weight:600}
+.crit li.y>svg{color:var(--warn)}
+.scan{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.scan legend{float:left;width:100%;margin:0;font-size:13px;font-weight:600;color:var(--ink)}
+.scan .g{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.scan .g>.w2{grid-column:span 2}
+.scan .in i{padding:0 9px;font-size:13px}
+.btn{min-height:48px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field);font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acts{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;font-size:13px;color:var(--ink-2);text-align:left;padding:6px 8px 6px 0}
+.tbl td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}
+.tbl :is(th,td):not(:first-child){text-align:right}
+.tbl :is(th,td):last-child{padding-right:0}
+.tbl .bad{color:var(--warn);font-weight:600}
+.formula{white-space:pre}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new inputs only fade, fast enough for repeated use */
+.sub:not([hidden]){animation:fade 140ms ease-out}
+/* Notes and warnings slide in from where they are anchored (only when they appear, never on typing) */
+.hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:drop 200ms var(--ease-out)}
+/* Language swap: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:blur(2px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  .ink,.zpin{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:none}
+  .check input:active,.seg label:active span{transform:none}
+  .back svg,.thumb{transition:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+</style>
+</head>
+<body data-module="4">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Rast ploda</h1>
+
+    <div class="tabs-scroll enter d2" id="tabsScroll">
+      <div class="tabs" id="tabs">
+        <ul role="tablist" aria-label="Metoda" id="tablist"></ul>
+        <div class="ink" aria-hidden="true"><ul id="inklist"></ul></div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <section class="panel enter d3" role="tabpanel" id="panel">
+        <h2 data-i="inputs">Unos</h2>
+        <div class="fields">
+          <fieldset class="f" id="gaBox"><legend id="gaLeg" data-i="gaLbl">Gestacijska dob</legend>
+            <div class="ga">
+              <label class="in"><input type="text" id="ga-w" inputmode="numeric" maxlength="2" value="32" aria-label="Sedmice"><i data-i="wk">sedm.</i></label>
+              <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" value="0" aria-label="Dani"><i data-i="dd">dana</i></label>
+            </div>
+          </fieldset>
+          <label class="f"><span data-i="chart">Referentna krivulja</span><select class="sel" id="chart"></select></label>
+
+          <!-- Biometry -->
+          <div class="sub fields" id="s-bio">
+            <label class="check"><input type="checkbox" id="direct"><span data-i="direct">Unosim EFW direktno (g)</span></label>
+            <label class="f" id="efwBox" hidden><span>EFW</span><span class="in"><input type="text" id="efw" inputmode="numeric"><i>g</i></span></label>
+            <div class="quad">
+              <label class="f bio"><span>BPD</span><span class="in"><input type="text" id="bpd" inputmode="decimal" value="81"><i>mm</i></span></label>
+              <label class="f bio"><span>HC</span><span class="in"><input type="text" id="hc" inputmode="decimal" value="295"><i>mm</i></span></label>
+              <label class="f" id="acBox"><span id="acLbl">AC</span><span class="in"><input type="text" id="ac" inputmode="decimal" value="278"><i>mm</i></span></label>
+              <label class="f bio"><span>FL</span><span class="in"><input type="text" id="fl" inputmode="decimal" value="61"><i>mm</i></span></label>
+            </div>
+            <p class="hint" id="bioHint"></p>
+          </div>
+
+          <!-- FGR: size comes from the biometry tab, Doppler is entered by hand until the Doppler calculator exists -->
+          <div class="sub fields" id="s-fgr" hidden>
+            <div class="box"><span data-i="fromBio">Iz taba Biometrija</span><p id="fgrIn"></p></div>
+            <fieldset class="f"><legend data-i="dopLbl">Doppler (ručni unos)</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="d-uapi"><span data-i="dUapi">PI AU &gt; 95. p</span></label>
+                <label class="check"><input type="checkbox" id="d-aedf"><span data-i="dAedf">AEDF/REDF u AU</span></label>
+                <label class="check" id="utBox"><input type="checkbox" id="d-utpi"><span data-i="dUtpi">PI AUt &gt; 95. p</span></label>
+                <label class="check" id="cprBox"><input type="checkbox" id="d-cpr"><span data-i="dCpr">CPR &lt; 5. p</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="f" id="dropBox"><legend data-i="growLbl">Dinamika rasta</legend>
+              <label class="check"><input type="checkbox" id="d-drop"><span data-i="dDrop">Pad AC ili EFW &gt; 2 kvartile</span></label>
+              <p class="hint" id="dropHint"></p>
+            </fieldset>
+          </div>
+
+          <!-- Serial scans -->
+          <div class="sub fields" id="s-ser" hidden>
+            <fieldset class="f"><legend data-i="whenLbl">Vrijeme pregleda</legend>
+              <div class="seg">
+                <label><input type="radio" name="when" id="by-ga" checked><span data-i="gaLbl">Gestacijska dob</span></label>
+                <label><input type="radio" name="when" id="by-date"><span data-i="dateLbl">Datum</span></label>
+              </div>
+            </fieldset>
+            <label class="f" id="anchorBox" hidden><span data-i="anchorLbl">Datum za koji važi gestacijska dob gore</span><span class="in"><input type="date" id="anchor"></span></label>
+            <fieldset class="f"><legend data-i="whatLbl">Podaci</legend>
+              <div class="seg">
+                <label><input type="radio" name="what" id="by-efw" checked><span>EFW</span></label>
+                <label><input type="radio" name="what" id="by-bio"><span data-i="bioLbl">Biometrija</span></label>
+              </div>
+            </fieldset>
+            <div class="acts"><button type="button" class="btn" id="addCur" data-i="addCur">Dodaj pregled iz taba Biometrija</button><button type="button" class="btn" id="clr" data-i="clr">Obriši</button></div>
+            <div class="fields" id="scans"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <div class="top">
+            <span class="lbl" id="catLbl">Kategorija</span>
+            <p class="cat" id="cat">—</p>
+            <p class="catsub" id="catSub"></p>
+            <dl class="kv" id="kv"></dl>
+            <div class="zbar" id="zbar"></div>
+          </div>
+          <p class="flag" id="macro" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="macroTxt"></span></p>
+          <div class="crit" id="crit" hidden></div>
+          <table class="tbl" id="tbl" hidden></table>
+          <div class="curve" id="curve">
+            <span class="lbl" id="curveLbl"></span>
+            <div class="legend" aria-hidden="true">
+              <span><svg viewBox="0 0 18 8"><line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-width="2"/></svg><span data-i="l50">50. p</span></span>
+              <span><svg viewBox="0 0 18 8"><rect width="18" height="8" fill="currentColor" opacity=".15"/></svg><span data-i="lband">raspon 10–90. p</span></span>
+              <span><svg viewBox="0 0 18 8"><line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-dasharray="3 3"/></svg><span id="lExt"></span></span>
+            </div>
+            <svg id="curveSvg" viewBox="0 0 400 220" role="img"></svg>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p id="emptyTxt"></p>
+        </div>
+        <div class="rnotes">
+          <p class="hint warn" id="nUnit" hidden></p>
+          <p class="hint warn" id="nGa" hidden></p>
+          <p class="hint warn" id="nDop" hidden></p>
+          <p class="hint" id="nAc" hidden></p>
+          <p class="hint" id="nWho" hidden></p>
+          <p class="hint" id="nSrc" hidden></p>
+          <p class="hint" id="nDef" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <p id="fNote"></p>
+        <dl class="cats" id="cats"></dl>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note wide">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="howIco"></svg>
+        <div class="how">
+          <p data-i="how"></p>
+          <div id="ctx">
+            <h3 data-i="ctxLbl">Klinički kontekst</h3>
+            <ul class="ctxl" id="ctxList"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* Every constant below was read from the original paper, see podaci/provjera-formula.md.
+   TODO: fill the Doppler fields on the FGR tab from the Doppler calculator once it exists. */
+/* Hadlock 1985, Table II (HC, AC, FL). log10(EFW) = k + acfl·AC·FL + hc·HC + ac·AC + fl·FL, cm and g */
+const HADLOCK3 = { k: 1.326, acfl: -0.00326, hc: 0.0107, ac: 0.0438, fl: 0.158 };
+/* Nicolaides 2018: the paper prints no coefficients. These are a least-squares fit of the published model form
+   (cubic ln median, Gaussian ln EFW) to the EFW columns of Table 1, t = (days - 215) / 70. Every table value is reproduced within 1.3 g. */
+const FMF = { median: [7.402878, 1.185053, -0.367379, -0.047410], sd: [0.084645, 0.009065] };
+/* Hadlock 1991: ln(median) = 0.578 + 0.332·GA - 0.00354·GA². The text gives SD 12.7 %, but the percentiles in Table 1
+   (0.75 / 0.83 / 1.17 / 1.25 of the median) correspond to 13.3 %, and the table is what is used in practice. */
+const HADLOCK91 = { median: [0.578, 0.332, -0.00354], sdFraction: 0.133 };
+/* Chitty 1994, Appendix: AC in mm, directly measured ("plotted"), GA in exact weeks, 12-42 weeks.
+   The paper advises the "derived" chart when the machine computes AC from ellipse diameters; "plotted" was chosen
+   because it agrees with WHO 2017 Table 8 (see podaci/provjera-formula.md). */
+const chittyMean = ga => -87.05 + 12.28 * ga - 0.0008088 * ga ** 3, chittySd = ga => 0.4930 + 0.4576 * ga;
+
+/* ---------- Reference data ---------- */
+/* Kiserud T et al. PLoS Med 2017. Copied by script from podaci/who2017-*.csv.
+   Columns: week, p2.5, p5, p10, p25, p50, p75, p90, p95, p97.5 */
+const WHO_EFW = [
+  [14,70,73,78,83,90,98,104,109,113],[15,89,93,99,106,114,124,132,138,144],[16,113,117,124,133,144,155,166,174,181],
+  [17,141,146,155,166,179,193,207,217,225],[18,174,181,192,206,222,239,255,268,278],[19,214,223,235,252,272,292,313,328,340],
+  [20,260,271,286,307,330,355,380,399,413],[21,314,327,345,370,398,428,458,481,497],[22,375,392,412,443,476,512,548,575,595],
+  [23,445,465,489,525,565,608,650,682,705],[24,523,548,576,618,665,715,765,803,830],[25,611,641,673,723,778,836,894,938,970],
+  [26,707,743,780,838,902,971,1038,1087,1125],[27,813,855,898,964,1039,1118,1196,1251,1295],[28,929,977,1026,1102,1189,1279,1368,1429,1481],
+  [29,1053,1108,1165,1251,1350,1453,1554,1622,1682],[30,1185,1247,1313,1410,1523,1640,1753,1828,1897],[31,1326,1394,1470,1579,1707,1838,1964,2046,2126],
+  [32,1473,1548,1635,1757,1901,2047,2187,2276,2367],[33,1626,1708,1807,1942,2103,2266,2419,2516,2619],[34,1785,1872,1985,2134,2312,2492,2659,2764,2880],
+  [35,1948,2038,2167,2330,2527,2723,2904,3018,3148],[36,2113,2205,2352,2531,2745,2959,3153,3277,3422],[37,2280,2372,2537,2733,2966,3195,3403,3538,3697],
+  [38,2446,2536,2723,2935,3186,3432,3652,3799,3973],[39,2612,2696,2905,3135,3403,3664,3897,4058,4247],[40,2775,2849,3084,3333,3617,3892,4135,4312,4515]
+];
+const WHO_AC = [
+  [14,69,71,73,77,81,86,89,92,95],[15,79,81,83,87,92,96,100,103,106],[16,89,91,93,98,103,108,112,115,118],
+  [17,99,102,104,109,114,119,124,127,130],[18,110,113,116,121,126,131,136,139,142],[19,121,124,127,132,138,143,148,152,155],
+  [20,132,136,139,144,150,155,161,164,167],[21,143,147,150,156,162,168,173,177,180],[22,154,159,162,167,173,180,186,189,193],
+  [23,165,170,173,179,185,192,198,202,205],[24,176,181,184,190,197,203,210,214,217],[25,186,191,195,201,208,215,222,226,229],
+  [26,196,201,205,212,219,226,233,238,241],[27,206,211,215,222,230,237,245,249,253],[28,215,220,225,232,240,248,256,260,264],
+  [29,224,229,234,242,250,258,266,271,276],[30,233,238,243,251,260,269,277,282,287],[31,241,246,252,260,269,279,287,292,298],
+  [32,249,254,260,269,279,288,298,303,308],[33,257,262,269,278,288,298,308,313,319],[34,265,270,277,287,298,308,318,324,330],
+  [35,273,279,286,297,307,318,329,335,342],[36,282,287,294,306,317,329,340,346,353],[37,290,296,304,316,328,340,352,358,365],
+  [38,299,306,313,326,338,351,364,371,378],[39,309,316,324,337,350,363,377,384,392],[40,319,327,335,349,363,377,391,399,406]
+];
+
+const REF = {
+  gordijn: ['Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016.', 'https://doi.org/10.1002/uog.15884'],
+  isuog20: ['Lees CC et al. ISUOG Practice Guidelines: diagnosis and management of small-for-gestational-age fetus and fetal growth restriction. Ultrasound Obstet Gynecol 2020.', 'https://doi.org/10.1002/uog.22134'],
+  isuog19: ['Salomon LJ et al. ISUOG Practice Guidelines: ultrasound assessment of fetal biometry and growth. Ultrasound Obstet Gynecol 2019.', 'https://doi.org/10.1002/uog.20272'],
+  smfm52: ['SMFM, Martins JG et al. Consult Series #52: Diagnosis and management of fetal growth restriction. Am J Obstet Gynecol 2020.', 'https://doi.org/10.1016/j.ajog.2020.05.010'],
+  acog227: ['ACOG Practice Bulletin No. 227: Fetal Growth Restriction. Obstet Gynecol 2021.', 'https://doi.org/10.1097/AOG.0000000000004251'],
+  acog216: ['ACOG Practice Bulletin No. 216: Macrosomia. Obstet Gynecol 2020.', 'https://doi.org/10.1097/AOG.0000000000003606'],
+  ig: ['Stirnemann J et al. International estimated fetal weight standards of the INTERGROWTH-21st Project. Ultrasound Obstet Gynecol 2017.', 'https://doi.org/10.1002/uog.17347'],
+  who: ['Kiserud T et al. The World Health Organization Fetal Growth Charts: a multinational longitudinal study of ultrasound biometric measurements and estimated fetal weight. PLoS Med 2017.', 'https://doi.org/10.1371/journal.pmed.1002220'],
+  fmf: ['Nicolaides KH et al. Fetal Medicine Foundation fetal and neonatal population weight charts. Ultrasound Obstet Gynecol 2018.', 'https://doi.org/10.1002/uog.19073'],
+  had91: ['Hadlock FP et al. In utero analysis of fetal growth: a sonographic weight standard. Radiology 1991.', 'https://doi.org/10.1148/radiology.181.1.1887021'],
+  had85: ['Hadlock FP et al. Estimation of fetal weight with the use of head, body, and femur measurements: a prospective study. Am J Obstet Gynecol 1985.', 'https://doi.org/10.1016/0002-9378(85)90298-4'],
+  chitty: ['Chitty LS et al. Charts of fetal size: 3. Abdominal measurements. Br J Obstet Gynaecol 1994.', 'https://doi.org/10.1111/j.1471-0528.1994.tb13077.x'],
+  ewington: ['Ewington LJ et al. Accuracy of antenatal ultrasound in predicting large-for-gestational-age babies: population-based cohort study. Am J Obstet Gynecol 2024 (online).', 'https://doi.org/10.1016/j.ajog.2024.04.052'],
+  lopian: ['Lopian M et al. Screening for large-for-gestational-age neonates at term: evidence of a labeling effect and increased intervention without neonatal benefit. Am J Obstet Gynecol 2026.', 'https://doi.org/10.1016/j.ajog.2026.04.015'],
+  mcmurrugh: ['McMurrugh K et al. Fetal macrosomia and large for gestational age. Obstet Gynaecol Reprod Med 2024.', 'https://doi.org/10.1016/j.ogrm.2023.12.003']
+};
+
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Rast ploda',
+    tabs: ['Biometrija', 'FGR procjena', 'Serijski pregledi'],
+    inputs: 'Unos', gaLbl: 'Gestacijska dob', wk: 'sedm.', dd: 'dana', chart: 'Referentna krivulja',
+    direct: 'Unosim EFW direktno (g)', acOpt: 'AC (opciono)',
+    hintIg: 'Mjere u mm. INTERGROWTH-21st računa EFW iz HC i AC; BPD i FL ne utiču na rezultat.',
+    hintH3: 'Mjere u mm. EFW se računa iz HC, AC i FL (Hadlock 3); BPD ne utiče na rezultat.', hintDirect: 'EFW u gramima, npr. 1850.',
+    fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos)', dUapi: 'PI AU > 95. p', dAedf: 'AEDF/REDF u AU', dUtpi: 'PI AUt > 95. p', dCpr: 'CPR < 5. p',
+    growLbl: 'Dinamika rasta', dDrop: 'Pad AC ili EFW > 2 kvartile',
+    dropAuto: s => `Uračunat pad iz taba Serijski pregledi (${s}).`, dropNo: s => `Serijski pregledi: bez pada EFW > 2 kvartile (${s}).`, dropNone: 'Popunjava se samo kad su uneseni serijski pregledi.',
+    whenLbl: 'Vrijeme pregleda', dateLbl: 'Datum', anchorLbl: 'Datum za koji važi gestacijska dob gore', whatLbl: 'Podaci', bioLbl: 'Biometrija',
+    addCur: 'Dodaj pregled iz taba Biometrija', clr: 'Obriši', scan: n => `Pregled ${n}`,
+    result: 'Rezultat', catLbl: 'Kategorija', fgrLbl: 'Procjena po Delphi konsenzusu', serLbl: 'Promjena percentila EFW', l50: '50. p', lband: 'raspon 10–90. p', lext: (a, b) => `${a}. i ${b}. p`,
+    fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
+    how: 'Preduslov: gestacijska dob određena ranim ultrazvukom (CRL); ne redatirati kasnijom biometrijom (ISUOG 2019). Krivulje važe za jednoplodne trudnoće. Promjena krivulje mijenja percentil, pa kontrole pratiti na istoj krivulji.',
+    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    dec: ',', at: 'za', date: 'dd.mm.gggg',
+    cats: ['Teški SGA', 'SGA', 'AGA', 'LGA'], catSub: ['mali za gestacijsku dob, izrazito', 'mali za gestacijsku dob', 'primjeren gestacijskoj dobi', 'velik za gestacijsku dob'], noCat: 'Percentil nije dostupan',
+    zn: ['teški SGA', 'SGA', 'AGA', 'LGA'], zEfw: 'Položaj prema percentilu EFW', zAc: 'Položaj prema percentilu AC',
+    pE: 'EFW percentil', pA: 'AC percentil', na: '—', acOut: 'nije dostupan', typed: 'unesen direktno',
+    curve: s => `Percentilna krivulja EFW, ${s} (g prema sedmicama)`,
+    emp: ['Unesite gestacijsku dob i mjere (HC, AC i FL) ili EFW.', 'U tabu Biometrija unesite mjere ili EFW za koje postoji percentil.', 'Unesite najmanje dva pregleda.'],
+    macro4: 'EFW ≥ 4000 g u terminu: suspektna makrosomija; greška procjene EFW ± 10–15 % (ACOG PB 216).',
+    macro45: 'EFW ≥ 4500 g od 39+0: suspektna makrosomija; greška procjene EFW ± 10–15 % (ACOG PB 216).',
+    unit: s => `Provjerite unos: ${s}. Mjere se unose u mm, EFW u gramima.`,
+    gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.', gaOut: (n, r) => `Gestacijska dob je izvan raspona krivulje ${n} (${r}), pa nema percentila.`,
+    scanBad: s => `Pregled ${s}: provjerite vrijeme pregleda i vrijednosti; nije uračunat.`,
+    acOnly: 'Kategorija je određena samo prema AC.', byAc: 'Kategorija je određena prema AC; percentil EFW je u drugoj zoni.', fgrNoAc: 'AC percentil nije uračunat. Unesite AC u tabu Biometrija.', fgrNoEfw: 'EFW percentil nije uračunat.',
+    who3: 'WHO 2017 nema 3. i 97. percentil: zone su 2,5. i 97,5. percentil.', who3f: 'WHO 2017 nema 3. percentil: kriterij < 3. p procijenjen je interpolacijom između 2,5. i 5. percentila.',
+    smfm: 'SMFM #52 i ACOG PB 227 nazivaju FGR svaki EFW ili AC < 10. percentila.',
+    fgrC: ['Nije SGA', 'SGA bez kriterija FGR', 'Rani FGR', 'Kasni FGR'], early: 'rani oblik, < 32+0', late: 'kasni oblik, ≥ 32+0',
+    dopNoFgr: 'Označen je patološki Doppler, ali Delphi kriteriji nisu ispunjeni. Nalaz traži zasebnu kliničku procjenu.',
+    solo: 'Samostalni kriteriji (dovoljan je jedan)', comboE: 'Kombinovani kriteriji (dovoljan je jedan)', comboL: n => `Najmanje 2 od 3 (ispunjeno: ${n})`,
+    c: { e3: 'EFW < 3. p', a3: 'AC < 3. p', aedf: 'AEDF/REDF u AU', ua: 'AC ili EFW < 10. p uz PI AU > 95. p', ut: 'AC ili EFW < 10. p uz PI AUt > 95. p', lt10: 'AC ili EFW < 10. p', drop: 'Pad AC ili EFW > 2 kvartile', dop: 'CPR < 5. p ili PI AU > 95. p (AEDF/REDF se računa kao PI AU > 95. p)', unk: 'nema podatka' },
+    serC: ['Bez pada > 2 kvartile', 'Pad > 2 kvartile'], serSub: 'Označeni pad se prenosi u tab FGR procjena.', th: ['Dob', 'EFW', 'Percentil', 'Promjena'],
+    ctxL: [
+      ['SGA / FGR', 'nadzor Dopplerom umbilikalne arterije. Porod po SMFM #52: 38–39 sedmica kod EFW 3–10. p i urednog Dopplera; 37 sedmica kod EFW < 3. p ili PI AU > 95. p; 33–34 sedmice kod AEDF; 30–32 sedmice kod REDF.'],
+      ['LGA', 'o opcijama poroda se razgovara kod EFW > 95. p (NICE). Probir s EFW ≥ 90. p u kasnom trećem tromjesečju prepoznaje oko 35–65 % LGA novorođenčadi i može povećati broj intervencija bez koristi za novorođenče.']
+    ],
+    acSrc: 'AC percentil: Chitty 1994, krivulja za direktno mjeren obim. AC izračunat iz dva dijametra je u tom radu oko 3,5 % manji.',
+    f: {
+      fmf: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nZ = [ln(EFW) − ln(medijan)] / SD', 'EFW po Hadlock 3 (1985), mjere u cm. Medijan i SD za dan trudnoće izvedeni su iz Tabele 1 rada Nicolaides 2018, jer rad ne navodi koeficijente; odstupanje od tabele je do 1,3 g. Raspon 20+0 do 41+6.'],
+      had: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nln(medijan) = 0,578 + 0,332·GA\n  − 0,00354·GA²\nZ = (EFW/medijan − 1) / 0,133', 'EFW po Hadlock 3 (1985), mjere u cm, GA u sedmicama. SD od 13,3 % odgovara percentilima u Tabeli 1 rada Hadlock 1991; tekst rada navodi 12,7 %. Raspon 14+0 do 40+0.'],
+      ig: ['ln(EFW) = 5,084820 − 54,06633·(AC/100)³\n  − 95,80076·(AC/100)³·ln(AC/100)\n  + 3,136370·(HC/100)\nZ = [(ln(EFW)/μ)^λ − 1] / (σ·λ)', 'INTERGROWTH-21st: AC i HC u cm, EFW u g; λ, μ i σ zavise od gestacijske dobi (Stirnemann 2017, Tabela 2). Percentil se računa na dan, raspon 22+0 do 40+0.'],
+      who: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\npercentil = interpolacija\n  u tabeli WHO 2017', 'EFW po Hadlock 3 (1985), mjere u cm. EFW (Tabela 11) i AC (Tabela 8), oba spola zajedno: linearna interpolacija po sedmicama + dani/7, zatim između percentilnih kolona. Raspon 14+0 do 40+0. Tabele daju 2,5. do 97,5. percentil.'],
+      fgrE: ['Rani FGR (< 32+0): 1 samostalni\nili AC/EFW < 10. p + PI AU ili PI AUt > 95. p', 'Delphi konsenzus (Gordijn 2016), preuzeo ISUOG 2020. Važi kad nema kongenitalnih anomalija.'],
+      fgrL: ['Kasni FGR (≥ 32+0): 1 samostalni\nili najmanje 2 od 3 kombinovana', 'Delphi konsenzus (Gordijn 2016), preuzeo ISUOG 2020. Važi kad nema kongenitalnih anomalija.'],
+      ser: ['pad = najviši raniji percentil\n  − zadnji percentil', 'Pad > 2 kvartile znači pad veći od 50 percentilnih poena (npr. sa 70. na 15. percentil). Računa se iz percentila EFW na izabranoj krivulji.']
+    },
+    defs: (a, b) => [[`< ${a}. p`, 'teški SGA (EFW ili AC)'], ['< 10. p', 'SGA (EFW ili AC)'], ['10–90. p', 'AGA'], ['≥ 90. p', 'LGA (EFW ili AC)'], ['≥ 4000 g', 'od 37+0: poruka o makrosomiji'], ['≥ 4500 g', 'od 39+0: poruka o makrosomiji']]
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Fetal growth',
+    tabs: ['Biometry', 'FGR assessment', 'Serial scans'],
+    inputs: 'Input', gaLbl: 'Gestational age', wk: 'wk', dd: 'days', chart: 'Reference chart',
+    direct: 'I enter the EFW directly (g)', acOpt: 'AC (optional)',
+    hintIg: 'Measurements in mm. INTERGROWTH-21st computes EFW from HC and AC; BPD and FL do not affect the result.',
+    hintH3: 'Measurements in mm. EFW is computed from HC, AC and FL (Hadlock 3); BPD does not affect the result.', hintDirect: 'EFW in grams, e.g. 1850.',
+    fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry)', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
+    growLbl: 'Growth trend', dDrop: 'AC or EFW drop > 2 quartiles',
+    dropAuto: s => `Drop from the Serial scans tab is included (${s}).`, dropNo: s => `Serial scans: no EFW drop > 2 quartiles (${s}).`, dropNone: 'Filled in automatically only when serial scans are entered.',
+    whenLbl: 'Time of scan', dateLbl: 'Date', anchorLbl: 'Date on which the gestational age above applies', whatLbl: 'Data', bioLbl: 'Biometry',
+    addCur: 'Add the scan from the Biometry tab', clr: 'Clear', scan: n => `Scan ${n}`,
+    result: 'Result', catLbl: 'Category', fgrLbl: 'Assessment by the Delphi consensus', serLbl: 'Change in EFW percentile', l50: '50th p', lband: '10th–90th p range', lext: (a, b) => `${a === 3 ? '3rd' : a + 'th'} and ${b}th p`,
+    fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
+    how: 'Prerequisite: gestational age set by early ultrasound (CRL); do not redate by later biometry (ISUOG 2019). The charts apply to singleton pregnancies. Changing the chart changes the percentile, so follow up on the same chart.',
+    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    dec: '.', at: 'at', date: 'dd.mm.yyyy',
+    cats: ['Severe SGA', 'SGA', 'AGA', 'LGA'], catSub: ['severely small for gestational age', 'small for gestational age', 'appropriate for gestational age', 'large for gestational age'], noCat: 'No percentile available',
+    zn: ['severe SGA', 'SGA', 'AGA', 'LGA'], zEfw: 'Position by EFW percentile', zAc: 'Position by AC percentile',
+    pE: 'EFW percentile', pA: 'AC percentile', na: '—', acOut: 'not available', typed: 'entered directly',
+    curve: s => `EFW percentile curve, ${s} (g by week)`,
+    emp: ['Enter gestational age and measurements (HC, AC and FL) or the EFW.', 'On the Biometry tab enter measurements or an EFW that has a percentile.', 'Enter at least two scans.'],
+    macro4: 'EFW ≥ 4000 g at term: suspected macrosomia; EFW error ± 10–15% (ACOG PB 216).',
+    macro45: 'EFW ≥ 4500 g from 39+0: suspected macrosomia; EFW error ± 10–15% (ACOG PB 216).',
+    unit: s => `Check the input: ${s}. Measurements are in mm, EFW in grams.`,
+    gaBad: 'Gestational age: weeks 10–44, days 0–6.', gaNone: 'Enter the gestational age.', gaOut: (n, r) => `Gestational age is outside the range of the ${n} chart (${r}), so there is no percentile.`,
+    scanBad: s => `Scan ${s}: check the time of the scan and the values; not included.`,
+    acOnly: 'The category is based on AC only.', byAc: 'The category is based on AC; the EFW percentile is in another zone.', fgrNoAc: 'The AC percentile is not included. Enter the AC on the Biometry tab.', fgrNoEfw: 'The EFW percentile is not included.',
+    who3: 'WHO 2017 has no 3rd and 97th percentile: the zones use the 2.5th and 97.5th percentile.', who3f: 'WHO 2017 has no 3rd percentile: the < 3rd p criterion is estimated by interpolation between the 2.5th and 5th percentile.',
+    smfm: 'SMFM #52 and ACOG PB 227 call every EFW or AC < 10th percentile FGR.',
+    fgrC: ['Not SGA', 'SGA without FGR criteria', 'Early FGR', 'Late FGR'], early: 'early form, < 32+0', late: 'late form, ≥ 32+0',
+    dopNoFgr: 'An abnormal Doppler finding is marked, but the Delphi criteria are not met. The finding needs its own clinical assessment.',
+    solo: 'Solitary criteria (one is enough)', comboE: 'Combined criteria (one is enough)', comboL: n => `At least 2 of 3 (met: ${n})`,
+    c: { e3: 'EFW < 3rd p', a3: 'AC < 3rd p', aedf: 'AEDF/REDF in the UA', ua: 'AC or EFW < 10th p with UA PI > 95th p', ut: 'AC or EFW < 10th p with UtA PI > 95th p', lt10: 'AC or EFW < 10th p', drop: 'AC or EFW drop > 2 quartiles', dop: 'CPR < 5th p or UA PI > 95th p (AEDF/REDF counts as UA PI > 95th p)', unk: 'no data' },
+    serC: ['No drop > 2 quartiles', 'Drop > 2 quartiles'], serSub: 'A flagged drop is carried over to the FGR assessment tab.', th: ['GA', 'EFW', 'Percentile', 'Change'],
+    ctxL: [
+      ['SGA / FGR', 'umbilical artery Doppler surveillance. Delivery per SMFM #52: 38–39 weeks with EFW 3rd–10th p and normal Doppler; 37 weeks with EFW < 3rd p or UA PI > 95th p; 33–34 weeks with AEDF; 30–32 weeks with REDF.'],
+      ['LGA', 'birth options are discussed when EFW is > 95th p (NICE). Screening with EFW ≥ 90th p in the late third trimester identifies about 35–65% of LGA newborns and may increase interventions without neonatal benefit.']
+    ],
+    acSrc: 'AC percentile: Chitty 1994, chart for directly measured circumference. AC calculated from two diameters is about 3.5% smaller in that paper.',
+    f: {
+      fmf: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\nZ = [ln(EFW) − ln(median)] / SD', 'EFW by Hadlock 3 (1985), measurements in cm. The median and SD for each day are derived from Table 1 of Nicolaides 2018, because the paper gives no coefficients; the deviation from the table is at most 1.3 g. Range 20+0 to 41+6.'],
+      had: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\nln(median) = 0.578 + 0.332·GA\n  − 0.00354·GA²\nZ = (EFW/median − 1) / 0.133', 'EFW by Hadlock 3 (1985), measurements in cm, GA in weeks. An SD of 13.3% matches the percentiles in Table 1 of Hadlock 1991; the text of the paper states 12.7%. Range 14+0 to 40+0.'],
+      ig: ['ln(EFW) = 5.084820 − 54.06633·(AC/100)³\n  − 95.80076·(AC/100)³·ln(AC/100)\n  + 3.136370·(HC/100)\nZ = [(ln(EFW)/μ)^λ − 1] / (σ·λ)', 'INTERGROWTH-21st: AC and HC in cm, EFW in g; λ, μ and σ depend on gestational age (Stirnemann 2017, Table 2). The percentile is computed to the day, range 22+0 to 40+0.'],
+      who: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\npercentile = interpolation\n  in the WHO 2017 table', 'EFW by Hadlock 3 (1985), measurements in cm. EFW (Table 11) and AC (Table 8), both sexes combined: linear interpolation by weeks + days/7, then between percentile columns. Range 14+0 to 40+0. The tables give the 2.5th to 97.5th percentile.'],
+      fgrE: ['Early FGR (< 32+0): 1 solitary\nor AC/EFW < 10th p + UA PI or UtA PI > 95th p', 'Delphi consensus (Gordijn 2016), adopted by ISUOG 2020. Applies in the absence of congenital anomalies.'],
+      fgrL: ['Late FGR (≥ 32+0): 1 solitary\nor at least 2 of 3 combined', 'Delphi consensus (Gordijn 2016), adopted by ISUOG 2020. Applies in the absence of congenital anomalies.'],
+      ser: ['drop = highest earlier percentile\n  − last percentile', 'A drop > 2 quartiles means a fall of more than 50 percentile points (e.g. from the 70th to the 15th percentile). Based on EFW percentiles on the selected chart.']
+    },
+    defs: (a, b) => [[`< ${a === 3 ? '3rd' : a + 'th'} p`, 'severe SGA (EFW or AC)'], ['< 10th p', 'SGA (EFW or AC)'], ['10th–90th p', 'AGA'], ['≥ 90th p', 'LGA (EFW or AC)'], ['≥ 4000 g', 'from 37+0: macrosomia message'], ['≥ 4500 g', 'from 39+0: macrosomia message']]
+  }
+};
+
+const TABS = [{ id: 'bio', hash: 'biometrija' }, { id: 'fgr', hash: 'fgr' }, { id: 'ser', hash: 'serija' }];
+const CTX_REF = [[['smfm52', 'SMFM #52 2020'], ['isuog20', 'ISUOG 2020']], [['mcmurrugh', 'McMurrugh 2024'], ['ewington', 'Ewington 2024'], ['lopian', 'Lopian 2026']]];
+const CTX_KEYS = ['smfm52', 'isuog20', 'mcmurrugh', 'ewington', 'lopian'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const px = rows => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+const GROW = ['#...............', '#.............##', '#...........##..', '#.........##....', '#.......##....##', '#.....##....##..', '#....#....##....', '#...#...##....##', '#..#..##....##..', '#.#..#....##....', '##.#....##......', '#.#...##........', '##..##..........', '#.##............', '#...............', '################'];
+$('emptyIco').innerHTML = $('howIco').innerHTML = px(GROW);
+$('flagIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+const BOX = { y: px(['#########','#.......#','#......##','#.....##.','##...##.#','#.#.##..#','#..##...#','#.......#','#########']), n: px(['#########','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#########']), u: px(['#.#.#.#.#','.........','#.......#','.........','#.......#','.........','#.......#','.........','#.#.#.#.#']) };
+const CAL = px(['.#......#...','############','#..........#','############','#..........#','#.##.##.##.#','#..........#','#.##.##.##.#','#..........#','#.##.##....#','#..........#','############']);
+
+let lang = 'bs', active = 0;
+const tx = () => T[lang];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+
+/* ---------- Numbers ---------- */
+/* Accept decimal comma or point; empty = null; negative or text = NaN */
+const read = id => {
+  const s = String($(id).value).trim().replace(',', '.');
+  if (s === '') return null;
+  const x = Number(s);
+  return isFinite(x) && x >= 0 ? x : NaN;
+};
+/* GA in whole days; null = empty, NaN = not valid */
+const gaDays = (wId, dId) => {
+  const w = read(wId), d = read(dId);
+  if (w === null) return d === null ? null : NaN;
+  const dd = d === null ? 0 : d;
+  return !Number.isInteger(w) || !Number.isInteger(dd) || w < 10 || w > 44 || dd > 6 ? NaN : w * 7 + dd;
+};
+const gaTxt = days => `${Math.floor(days / 7)}+${days % 7}`;
+const grams = v => `${Math.round(v)} g`;
+
+/* Standard normal: cumulative (Abramowitz & Stegun 7.1.26, error < 2e-7) and the quantiles used here */
+const phi = z => {
+  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+  const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return z >= 0 ? (1 + e) / 2 : (1 - e) / 2;
+};
+/* Percentile from z, rounded to 0.001 so a value equal to a table entry lands exactly on that percentile */
+const pct = z => Math.round(1e5 * phi(z)) / 1e3;
+const ZQ = { 2.5: -1.959964, 3: -1.880794, 5: -1.644854, 10: -1.281552, 25: -0.67449, 50: 0, 75: 0.67449, 90: 1.281552, 95: 1.644854, 97: 1.880794, 97.5: 1.959964 };
+
+/* ---------- INTERGROWTH-21st (Stirnemann 2017) ---------- */
+const igEFW = (acCm, hcCm) => { const a = acCm / 100, a3 = a ** 3; return Math.exp(5.084820 - 54.06633 * a3 - 95.80076 * a3 * Math.log(a) + 3.136370 * (hcCm / 100)); };
+const igLMS = ga => {
+  const g3 = ga ** 3, lg = Math.log(ga);
+  return { l: -4.257629 - 2162.234 * ga ** -2 + 0.0002301829 * g3, m: 4.956737 + 0.0005019687 * g3 - 0.0001227065 * g3 * lg, s: 1e-4 * (-6.997171 + 0.057559 * g3 - 0.01493946 * g3 * lg) };
+};
+const igZ = (efw, ga) => { const { l, m, s } = igLMS(ga), y = Math.log(efw); return Math.abs(l) < 1e-9 ? Math.log(y / m) / s : ((y / m) ** l - 1) / (s * l); };
+const igCent = (z, ga) => { const { l, m, s } = igLMS(ga); return Math.exp(Math.abs(l) < 1e-9 ? m * Math.exp(z * s) : m * (z * s * l + 1) ** (1 / l)); };
+/* Unit check, worked example AC 26 cm, HC 29 cm, 30+0: 1499 g, 3rd centile 1106 g, Z 0.554 (the paper prints 0.5617, an arithmetic slip) */
+console.assert(Math.round(igEFW(26, 29)) === 1499 && Math.round(igCent(ZQ[3], 30)) === 1106 && Math.abs(igZ(igEFW(26, 29), 30) - 0.554) < 0.001, 'INTERGROWTH unit check failed');
+
+/* ---------- WHO 2017: interpolation in the published tables ---------- */
+const WHO_P = [2.5, 5, 10, 25, 50, 75, 90, 95, 97.5];
+const weekRow = (table, ga) => {
+  const i = Math.floor(ga) - table[0][0], a = table[i], b = table[i + 1], t = ga - Math.floor(ga);
+  return a.slice(1).map((v, k) => b ? v + (b[k + 1] - v) * t : v);
+};
+/* Linear in z between percentile columns; outside 2.5–97.5 the end segment is extended (shown only as "< 2.5" / "> 97.5") */
+const rowZ = (v, row) => {
+  let i = 0; while (i < row.length - 2 && v > row[i + 1]) i++;
+  const za = ZQ[WHO_P[i]], zb = ZQ[WHO_P[i + 1]];
+  return za + (zb - za) * (v - row[i]) / (row[i + 1] - row[i]);
+};
+
+/* ---------- Hadlock, FMF, Chitty ---------- */
+const hadlockEFW = (c, { hc, ac, fl }) => 10 ** (c.k + c.acfl * ac * fl + c.hc * hc + c.ac * ac + c.fl * fl);
+const poly = (c, x) => c.reduceRight((s, k) => s * x + k, 0);
+const fmfT = ga => (ga * 7 - 215) / 70;
+const chittyZ = (v, ga) => ga < 12 || ga > 42 ? null : (v - chittyMean(ga)) / chittySd(ga);
+
+/* range in days, inclusive; ps = the percentiles that bound the zones and are drawn on the curve */
+const CHARTS = {
+  fmf: { name: 'FMF 2018', range: [140, 293], efw: 'h3', ps: [3, 10, 50, 90, 97], ref: 'fmf', acRef: 'chitty', acZ: chittyZ,
+    z: (v, ga) => (Math.log(v) - poly(FMF.median, fmfT(ga))) / poly(FMF.sd, fmfT(ga)), cent: (p, ga) => Math.exp(poly(FMF.median, fmfT(ga)) + ZQ[p] * poly(FMF.sd, fmfT(ga))) },
+  had: { name: 'Hadlock 1991', range: [98, 280], efw: 'h3', ps: [3, 10, 50, 90, 97], ref: 'had91', acRef: 'chitty', acZ: chittyZ,
+    z: (v, ga) => (v / Math.exp(poly(HADLOCK91.median, ga)) - 1) / HADLOCK91.sdFraction, cent: (p, ga) => Math.exp(poly(HADLOCK91.median, ga)) * (1 + ZQ[p] * HADLOCK91.sdFraction) },
+  ig: { name: 'INTERGROWTH-21st', range: [154, 280], efw: 'ig', ps: [3, 10, 50, 90, 97], ref: 'ig', acRef: 'chitty', acZ: chittyZ, z: igZ, cent: (p, ga) => igCent(ZQ[p], ga) },
+  who: { name: 'WHO 2017', range: [98, 280], efw: 'h3', ps: [2.5, 10, 50, 90, 97.5], ref: 'who', z: (v, ga) => rowZ(v, weekRow(WHO_EFW, ga)), cent: (p, ga) => weekRow(WHO_EFW, ga)[WHO_P.indexOf(p)],
+    acZ: (v, ga) => rowZ(v, weekRow(WHO_AC, ga)) }
+};
+/* Checks against the printed tables: FMF 36+3 and 20+3, Hadlock 1991 40+0, Chitty 32+0 */
+console.assert(Math.abs(CHARTS.fmf.cent(10, 255 / 7) - 2531) < 1.3 && Math.abs(CHARTS.fmf.cent(97, 143 / 7) - 399) < 1.3 && Math.round(CHARTS.had.cent(50, 40)) === 3619 &&
+  Math.abs(CHARTS.had.cent(3, 40) - 2714) < 1 && Math.abs(chittyMean(32) + ZQ[10] * chittySd(32) - 260.1) < 0.1, 'Chart check failed');
+let chartId = 'fmf';
+const chart = () => CHARTS[chartId];
+const inRange = days => days >= chart().range[0] && days <= chart().range[1];
+
+/* Plausible input ranges in mm / g; outside them nothing is computed, so cm or kg typed by mistake never gives a result */
+const LIM = { BPD: [15, 130], HC: [60, 450], AC: [50, 500], FL: [7, 100], EFW: [50, 8000] };
+const badField = (k, v) => v !== null && (isNaN(v) || v < LIM[k][0] || v > LIM[k][1]);
+
+/* One scan: values in mm (or EFW in g) + GA in days → EFW, percentiles */
+const assess = (days, m) => {
+  const c = chart(), r = { days, efw: null, efwP: null, acP: null, ac: m.ac };
+  if (m.efw != null) r.efw = m.efw;
+  else if (c.efw === 'ig') { if (m.ac && m.hc) r.efw = igEFW(m.ac / 10, m.hc / 10); }
+  else if (m.ac && m.hc && m.fl) r.efw = hadlockEFW(HADLOCK3, { hc: m.hc / 10, ac: m.ac / 10, fl: m.fl / 10 });
+  if (days && inRange(days)) {
+    if (r.efw) r.efwP = pct(c.z(r.efw, days / 7));
+    const az = m.ac ? c.acZ(m.ac, days / 7) : null;
+    if (az !== null) r.acP = pct(az);
+  }
+  return r;
+};
+
+/* Percentile text: never rounds across a zone limit (9.96 stays 9.9, 89.7 stays 89) */
+const num = v => String(v).replace('.', tx().dec);
+const ordinal = s => {
+  if (lang !== 'en') return `${s}.`;
+  const n = Number(s); if (!Number.isInteger(n)) return `${s}th`;
+  const t = n % 100; return `${s}${t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th'}`;
+};
+const pTxt = p => {
+  const [lo, , , , hi] = chart().ps, who = chartId === 'who';
+  if (who && p < lo) return `< ${ordinal(num(lo))} p`;
+  if (who && p > hi) return `> ${ordinal(num(hi))} p`;
+  if (p < 1) return `< ${ordinal(1)} p`;
+  if (p > 99) return `> ${ordinal(99)} p`;
+  if (p >= 10 && p < 90) return `${ordinal(Math.min(89, Math.round(p)))} p`;
+  const x = p > hi ? Math.ceil(p * 10) / 10 : Math.floor(p * 10 + 1e-9) / 10;
+  return `${ordinal(num(x))} p`;
+};
+/* 0 severe SGA, 1 SGA, 2 AGA, 3 LGA */
+const zone = p => p === null ? null : p < chart().ps[0] ? 0 : p < 10 ? 1 : p < 90 ? 2 : 3;
+
+/* ---------- Zone bar: five zones, not to scale; the pin moves linearly inside its zone ---------- */
+const ZW = [20, 15, 31, 17, 17];
+const zoneBar = p => {
+  const el = $('zbar'), L = tx(), ps = chart().ps, cuts = [0, ps[0], 10, 90, ps[4], 100];
+  if (!el.firstChild) el.innerHTML = '<span class="lbl"></span><div class="ztrack"></div><div class="zscale" aria-hidden="true"></div><div class="znames" aria-hidden="true"></div>';
+  const key = lang + chartId, [lbl, track, scale, names] = el.children, at = [0]; ZW.forEach(w => at.push(at[at.length - 1] + w));
+  if (el._key !== key) {
+    el._key = key;
+    if (!track.firstChild) track.innerHTML = `<u style="left:0;width:${at[1]}%"></u><u class="soft" style="left:${at[1]}%;width:${ZW[1]}%"></u><u class="soft" style="left:${at[3]}%;width:${ZW[3]}%"></u><u style="left:${at[4]}%;width:${ZW[4]}%"></u>` +
+      at.slice(1, 5).map(x => `<i style="left:${x}%"></i>`).join('') + '<span class="zpin-clip"><span class="zpin"></span></span>';
+    scale.innerHTML = cuts.map((c, i) => `<span style="left:${at[i]}%">${num(c)}</span>`).join('');
+    names.style.gridTemplateColumns = `${ZW[0]}fr ${ZW[1]}fr ${ZW[2]}fr ${ZW[3] + ZW[4]}fr`;
+    names.innerHTML = L.zn.map(n => `<span>${esc(n)}</span>`).join('');
+  }
+  let i = 0; while (i < 4 && p >= cuts[i + 1]) i++;
+  const pos = at[i] + ZW[i] * Math.min(1, (p - cuts[i]) / (cuts[i + 1] - cuts[i]));
+  track.querySelector('.zpin').style.setProperty('--p', (pos / 100).toFixed(4));
+  track.setAttribute('role', 'img'); track.setAttribute('aria-label', pTxt(p));
+  return lbl;
+};
+
+/* ---------- Percentile curve (SVG) ---------- */
+const drawCurve = points => {
+  const L = tx(), c = chart(), W = 400, H = 220, Lm = 36, R = 8, Tp = 8, B = 22;
+  const x0 = c.range[0] / 7, x1 = c.range[1] / 7, xs = []; for (let x = x0; x < x1 - 1e-9; x += 0.5) xs.push(x);
+  xs.push(x1);
+  const pts = points.filter(p => p.days && p.efw && inRange(p.days));
+  const ymax = Math.ceil(Math.max(c.cent(c.ps[4], x1) * 1.03, ...pts.map(p => p.efw)) / 500) * 500;
+  const X = x => Lm + (x - x0) / (x1 - x0) * (W - Lm - R), Y = y => Tp + (1 - y / ymax) * (H - Tp - B);
+  const pt = (x, p) => `${X(x).toFixed(1)},${Y(c.cent(p, x)).toFixed(1)}`;
+  const line = p => 'M' + xs.map(x => pt(x, p)).join('L');
+  let g = '';
+  for (let y = 0; y <= ymax; y += 1000) g += `<line class="grid" x1="${Lm}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${Lm - 6}" y="${Y(y) + 3}" text-anchor="end">${y}</text>`;
+  for (let x = Math.ceil(x0 / 5) * 5; x <= x1; x += 5) g += `<text x="${X(x)}" y="${H - 6}" text-anchor="middle">${x}</text>`;
+  const xy = pts.map(p => [X(p.days / 7).toFixed(1), Y(p.efw).toFixed(1), p.bad]);
+  $('curveSvg').innerHTML = g + `<path class="band" d="${line(90)}L${xs.slice().reverse().map(x => pt(x, 10)).join('L')}Z"/>` +
+    `<path class="p3" d="${line(c.ps[0])}"/><path class="p10" d="${line(10)}"/><path class="p10" d="${line(90)}"/><path class="p3" d="${line(c.ps[4])}"/><path class="p50" d="${line(50)}"/>` +
+    (xy.length > 1 ? `<path class="link" d="M${xy.map(q => q[0] + ',' + q[1]).join('L')}"/>` : '') +
+    xy.map(q => `<circle class="dot${q[2] ? ' bad' : ''}" cx="${q[0]}" cy="${q[1]}" r="5"/>`).join('');
+  $('lExt').textContent = L.lext(num(c.ps[0]) === '3' ? 3 : num(c.ps[0]), num(c.ps[4]));
+  $('curveLbl').textContent = L.curve(c.name);
+  $('curveSvg').setAttribute('aria-label', $('curveLbl').textContent);
+};
+
+/* ---------- Current scan (biometry tab, shared by the other tabs) ---------- */
+const current = () => {
+  const days = gaDays('ga-w', 'ga-d'), dir = $('direct').checked, bad = [];
+  const get = (id, k) => { const v = read(id); if (badField(k, v)) { bad.push(k); return null; } return v; };
+  const m = dir ? { efw: get('efw', 'EFW'), ac: get('ac', 'AC') } : { hc: get('hc', 'HC'), ac: get('ac', 'AC'), fl: get('fl', 'FL') };
+  if (!dir) get('bpd', 'BPD');
+  return { ...assess(days || null, m), bad, gaErr: days !== null && isNaN(days), noGa: days === null, dir };
+};
+
+/* ---------- Serial scans ---------- */
+const N = 4, DAY = 864e5;
+const toDay = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Number); return y ? Date.UTC(y, m - 1, d) / DAY : null; };
+const todayIso = () => { const n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())).toISOString().slice(0, 10); };
+const uBox = (id, label, unit, cls, mode) => `<label class="f ${cls}"><span>${label}</span><span class="in"><input type="text" id="${id}" inputmode="${mode || 'decimal'}"><i>${unit}</i></span></label>`;
+$('scans').innerHTML = Array.from({ length: N }, (_, i) => `<fieldset class="scan"><legend data-scan="${i + 1}"></legend><div class="g">` +
+  `<label class="f v-ga"><span data-i="wk"></span><span class="in"><input type="text" id="sw${i}" inputmode="numeric" maxlength="2"></span></label><label class="f v-ga"><span data-i="dd"></span><span class="in"><input type="text" id="sd${i}" inputmode="numeric" maxlength="1"></span></label>` +
+  `<label class="f v-date w2"><span data-i="dateLbl"></span><span class="in"><input type="date" id="st${i}"></span></label>` +
+  uBox('se' + i, 'EFW', 'g', 'v-efw', 'numeric') + uBox('sh' + i, 'HC', 'mm', 'v-bio') + uBox('sa' + i, 'AC', 'mm', 'v-bio') + uBox('sf' + i, 'FL', 'mm', 'v-bio v-fl') + '</div></fieldset>').join('');
+
+const serial = () => {
+  const byDate = $('by-date').checked, byBio = $('by-bio').checked, scans = [], bad = []; let out = false;
+  const gaRef = gaDays('ga-w', 'ga-d'), ref = toDay($('anchor').value);
+  for (let i = 0; i < N; i++) {
+    const get = (id, k) => { const v = read(id + i); return badField(k, v) ? NaN : v; };
+    const m = byBio ? { hc: get('sh', 'HC'), ac: get('sa', 'AC'), fl: chart().efw === 'ig' ? null : get('sf', 'FL') } : { efw: get('se', 'EFW') };
+    const vals = Object.values(m), any = vals.some(v => v !== null);
+    let days;
+    if (byDate) { const d = toDay($('st' + i).value); days = d === null ? null : gaRef && ref !== null ? gaRef - (ref - d) : NaN; if (days !== null && !(days >= 70 && days <= 314)) days = NaN; }
+    else days = gaDays('sw' + i, 'sd' + i);
+    if (!any && (days === null || byDate)) { if (days !== null && isNaN(days)) bad.push(i + 1); continue; }
+    if (!any) continue;                                   /* time typed, value not yet */
+    if (days === null || isNaN(days) || vals.some(v => v !== null && isNaN(v))) { bad.push(i + 1); continue; }
+    const r = assess(days, m);
+    if (r.efw && r.efwP === null) out = true;
+    if (r.efw) scans.push(r);
+  }
+  scans.sort((a, b) => a.days - b.days);
+  const ok = scans.filter(s => s.efwP !== null);
+  let top = null; const last = ok[ok.length - 1];
+  ok.slice(0, -1).forEach(s => { if (!top || s.efwP > top.efwP) top = s; });
+  const enough = ok.length > 1 && ok[0].days < last.days;
+  return { scans, bad, out, enough, top, last, drop: enough && top.efwP - last.efwP > 50 };
+};
+const serTxt = s => `${pTxt(s.top.efwP)} → ${pTxt(s.last.efwP)}, ${gaTxt(s.top.days)} → ${gaTxt(s.last.days)}`;
+
+/* ---------- FGR, Delphi consensus (Gordijn 2016). true / false / null = unknown ---------- */
+const delphi = (r, d) => {
+  const lt = (p, n) => p === null ? null : p < n, or = (a, b) => a || b ? true : a === null && b === null ? null : false;
+  const e3 = lt(r.efwP, 3), a3 = lt(r.acP, 3), lt10 = or(lt(r.efwP, 10), lt(r.acP, 10)), early = r.days < 224;
+  let solo, combo, met;
+  if (early) {
+    solo = [['e3', e3], ['a3', a3], ['aedf', d.aedf]];
+    combo = [['ua', lt10 && d.uapi], ['ut', lt10 && d.utpi]];
+    met = solo.some(x => x[1]) || combo.some(x => x[1]);
+  } else {
+    solo = [['e3', e3], ['a3', a3]];
+    combo = [['lt10', lt10], ['drop', d.drop], ['dop', d.cpr || d.uapi || d.aedf]];
+    met = solo.some(x => x[1]) || combo.filter(x => x[1]).length >= 2;
+  }
+  return { early, solo, combo, met, cat: met ? (early ? 2 : 3) : lt10 ? 1 : 0 };
+};
+
+/* ---------- Notes ---------- */
+const setNote = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
+const setCat = (text, bad, sub) => { $('cat').textContent = text; $('cat').classList.toggle('bad', !!bad); $('catSub').textContent = sub || ''; };
+const kvRow = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
+
+/* ---------- Calculation ---------- */
+const calc = () => {
+  const id = TABS[active].id, L = tx(), c = chart(), r = current(), rng = `${gaTxt(c.range[0])}–${gaTxt(c.range[1])}`;
+  const n = { nUnit: '', nGa: '', nDop: '', nAc: '', nWho: '', nSrc: '', nDef: '' };
+  const acText = r.acP !== null ? `<b>${esc(pTxt(r.acP))}</b>` : esc(L.acOut);
+  const efwText = r.efwP !== null ? `<b>${esc(pTxt(r.efwP))}</b>` : esc(L.na);
+  const fName = r.dir ? L.typed : c.efw === 'ig' ? 'INTERGROWTH-21st, HC + AC' : 'Hadlock 3, HC + AC + FL';
+  if (id !== 'ser') {
+    if (r.bad.length) n.nUnit = L.unit(r.bad.join(', '));
+    n.nGa = r.gaErr ? L.gaBad : r.noGa ? L.gaNone : !inRange(r.days) ? L.gaOut(c.name, rng) : '';
+  }
+  $('kv').hidden = id === 'ser'; $('zbar').hidden = true; $('macro').hidden = true;
+  $('crit').hidden = id !== 'fgr'; $('tbl').hidden = id !== 'ser'; $('curve').hidden = true;
+  $('catLbl').textContent = id === 'bio' ? L.catLbl : id === 'fgr' ? L.fgrLbl : L.serLbl;
+  let ok = false;
+
+  if (id === 'bio') {
+    const ze = zone(r.efwP), za = zone(r.acP);
+    ok = !!r.efw || r.acP !== null;
+    if (ok) {
+      /* SGA by either measure comes before LGA */
+      const zs = [ze, za].filter(z => z !== null), lo = Math.min(...zs), z = !zs.length ? null : lo < 2 ? lo : Math.max(...zs);
+      if (z === null) setCat(L.noCat, false); else setCat(L.cats[z], z !== 2, L.catSub[z]);
+      $('kv').innerHTML = kvRow(r.efw ? `EFW (${fName})` : 'EFW', r.efw ? `<b>${grams(r.efw)}</b>` : L.na) +
+        kvRow(L.pE + (r.days && r.efwP !== null ? ` ${L.at} ${gaTxt(r.days)}` : ''), efwText) + kvRow(L.pA, acText);
+      const p = r.efwP !== null ? r.efwP : r.acP;
+      if (p !== null) { $('zbar').hidden = false; zoneBar(p).textContent = r.efwP !== null ? L.zEfw : L.zAc; }
+      if (r.efw && r.days) {
+        const m45 = r.efw >= 4500 && r.days >= 273, m4 = r.efw >= 4000 && r.days >= 259;
+        $('macro').hidden = !m4; if (m4) $('macroTxt').textContent = m45 ? L.macro45 : L.macro4;
+      }
+      if (r.acP !== null && c.acRef === 'chitty') n.nSrc = L.acSrc;
+      if (z !== null && ze === null) n.nAc = L.acOnly; else if (z !== null && ze !== z) n.nAc = L.byAc;
+      if (chartId === 'who') n.nWho = L.who3;
+      $('curve').hidden = false;
+      drawCurve([{ ...r, bad: ze !== null && ze !== 2 }]);
+    }
+  } else if (id === 'fgr') {
+    const s = serial(), early = r.days && r.days < 224;
+    $('utBox').hidden = !!r.days && !early; $('cprBox').hidden = $('dropBox').hidden = !!r.days && !!early;
+    $('d-drop').disabled = s.drop; $('d-drop').checked = s.drop || $('d-drop')._own === true;
+    $('dropHint').textContent = s.drop ? L.dropAuto(serTxt(s)) : s.enough ? L.dropNo(serTxt(s)) : L.dropNone;
+    $('fgrIn').innerHTML = `EFW: <b>${r.efw ? grams(r.efw) : L.na}</b>${r.efwP !== null ? `, <b>${esc(pTxt(r.efwP))}</b>` : ''}<br>AC: ${r.acP !== null ? `<b>${esc(pTxt(r.acP))}</b>` : esc(L.acOut)}`;
+    const d = { uapi: $('d-uapi').checked, aedf: $('d-aedf').checked, utpi: $('d-utpi').checked, cpr: $('d-cpr').checked, drop: $('d-drop').checked };
+    ok = !!r.days && (r.efwP !== null || r.acP !== null || (early && d.aedf));
+    if (ok) {
+      const g = delphi(r, d);
+      setCat(L.fgrC[g.cat], g.cat > 0, g.cat > 1 ? (g.early ? L.early : L.late) : '');
+      $('kv').innerHTML = kvRow(L.pE, efwText) + kvRow(L.pA, acText);
+      const li = ([k, v]) => `<li class="${v ? 'y' : ''}"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">${BOX[v === null ? 'u' : v ? 'y' : 'n']}</svg><span>${esc(L.c[k])}${v === null ? ` (${esc(L.c.unk)})` : ''}</span></li>`;
+      $('crit').innerHTML = `<h3>${esc(L.solo)}</h3><ul>${g.solo.map(li).join('')}</ul><h3>${esc(g.early ? L.comboE : L.comboL(g.combo.filter(x => x[1]).length))}</h3><ul>${g.combo.map(li).join('')}</ul>`;
+      if (!g.met && (d.uapi || d.aedf || (g.early ? d.utpi : d.cpr))) n.nDop = L.dopNoFgr;
+      n.nAc = r.acP === null ? L.fgrNoAc : r.efwP === null ? L.fgrNoEfw : '';
+      if (chartId === 'who') n.nWho = L.who3f;
+      if (r.acP !== null && c.acRef === 'chitty') n.nSrc = L.acSrc;
+      n.nDef = L.smfm;
+    }
+  } else {
+    const s = serial();
+    if (s.bad.length) n.nUnit = L.scanBad(s.bad.join(', '));
+    if (s.out) n.nGa = L.gaOut(c.name, rng);
+    if ($('by-date').checked && (r.gaErr || r.noGa)) n.nGa = r.gaErr ? L.gaBad : L.gaNone;
+    ok = s.enough;
+    if (ok) {
+      setCat(L.serC[s.drop ? 1 : 0], s.drop, L.serSub);
+      let prev = null;
+      $('tbl').innerHTML = `<thead><tr>${L.th.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>` + s.scans.map(x => {
+        const diff = prev !== null && x.efwP !== null ? Math.round(x.efwP) - Math.round(prev) : null;
+        const row = `<tr><td>${gaTxt(x.days)}</td><td>${grams(x.efw)}</td><td class="${x.efwP !== null && zone(x.efwP) !== 2 ? 'bad' : ''}">${x.efwP !== null ? esc(pTxt(x.efwP)) : L.na}</td><td>${diff === null ? L.na : diff > 0 ? '+' + diff : diff < 0 ? '−' + -diff : '0'}</td></tr>`;
+        if (x.efwP !== null) prev = x.efwP;
+        return row;
+      }).join('') + '</tbody>';
+      $('curve').hidden = false;
+      drawCurve(s.scans.map(x => ({ ...x, bad: x.efwP !== null && zone(x.efwP) !== 2 })));
+      if (chartId === 'who') n.nWho = L.who3;
+    }
+    $('addCur').disabled = !r.efw || !r.days;
+  }
+  $('filled').hidden = !ok; $('emptyState').hidden = ok;
+  if (!ok) $('emptyTxt').textContent = L.emp[active];
+  Object.entries(n).forEach(([k, v]) => setNote(k, v));
+};
+
+/* ---------- Formula and references ---------- */
+const notes = () => {
+  const L = tx(), id = TABS[active].id, c = chart(), d = gaDays('ga-w', 'ga-d');
+  $('ctxList').innerHTML = L.ctxL.map(([a, b], i) => `<li><b>${esc(a)}:</b> ${esc(b)} (${CTX_REF[i].map(([k, n]) => `<a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(n)}</a>`).join('; ')})</li>`).join('');
+  const f = L.f[id === 'fgr' ? (d && d < 224 ? 'fgrE' : 'fgrL') : id === 'ser' ? 'ser' : chartId] || [c.name, ''];
+  $('formula').textContent = f[0]; $('fNote').textContent = f[1];
+  const a = num(c.ps[0]);
+  $('cats').innerHTML = id === 'bio' ? L.defs(a === '3' ? 3 : a).map(([x, y]) => `<dt>${esc(x)}</dt><dd>${esc(y)}</dd>`).join('') : '';
+  const eq = [c.ref, ...(c.efw === 'h3' ? ['had85'] : []), ...(c.acRef && id !== 'ser' ? [c.acRef] : [])];
+  const keys = id === 'fgr' ? ['gordijn', 'isuog20', 'smfm52', 'acog227', ...eq, ...CTX_KEYS] : id === 'ser' ? [...eq, 'gordijn', 'isuog20', 'isuog19', ...CTX_KEYS] : [...eq, 'isuog19', 'isuog20', 'smfm52', 'acog227', 'acog216', ...CTX_KEYS];
+  $('refs').innerHTML = [...new Set([...keys, 'isuog19'])].map(k => `<li><a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(REF[k][0])}</a></li>`).join('');
+  calc();
+};
+
+/* ---------- Tabs ---------- */
+const tablist = $('tablist'), inklist = $('inklist');
+const renderTabs = () => {
+  const L = tx().tabs;
+  tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
+  inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
+};
+const tabsEl = $('tabs'), ink = tabsEl.querySelector('.ink');
+const placeInk = (instant) => {
+  const b = tablist.children[active]?.firstElementChild; if (!b) return;
+  const W = tabsEl.clientWidth, l = b.offsetLeft, r = W - (l + b.offsetWidth);
+  if (instant) ink.style.transition = 'none';
+  ink.style.clipPath = `inset(0 ${r}px 0 ${l}px)`;
+  if (instant) { ink.offsetWidth; ink.style.transition = ''; }
+};
+/* Hash: #biometrija, #fgr, #serija, optionally with &ga=34+2 (or #ga=34+2 alone) */
+const parseHash = () => {
+  const parts = decodeURIComponent(location.hash.slice(1)).split('&');
+  let tab = -1, ga = null;
+  parts.forEach(p => {
+    const i = TABS.findIndex(t => t.hash === p.toLowerCase()); if (i >= 0) tab = i;
+    const m = /^ga=(\d{1,2})(?:[+ ](\d))?$/i.exec(p); if (m) ga = [m[1], m[2] || '0'];
+  });
+  return { tab, ga };
+};
+/* Once a link carried a GA, the address keeps the GA that is currently in the fields */
+const writeHash = () => {
+  const d = gaDays('ga-w', 'ga-d'), h = TABS[active].hash + (parseHash().ga && d ? `&ga=${gaTxt(d)}` : '');
+  if (decodeURIComponent(location.hash.slice(1)) !== h) history.replaceState(null, '', '#' + h);
+};
+const layout = () => {
+  const dir = $('direct').checked, byDate = $('by-date').checked, byBio = $('by-bio').checked, ser = TABS[active].id === 'ser', L = tx();
+  $('efwBox').hidden = !dir;
+  document.querySelectorAll('.bio').forEach(e => { e.hidden = dir; });
+  $('acLbl').textContent = dir ? L.acOpt : 'AC';
+  $('bioHint').textContent = dir ? L.hintDirect : chart().efw === 'ig' ? L.hintIg : L.hintH3;
+  $('gaBox').hidden = ser && !byDate;
+  $('anchorBox').hidden = !byDate;
+  const show = (c, on) => document.querySelectorAll('#scans ' + c).forEach(e => { e.hidden = !on; });
+  show('.v-ga', !byDate); show('.v-date', byDate); show('.v-efw', !byBio); show('.v-bio', byBio); show('.v-fl', byBio && chart().efw !== 'ig');
+};
+const select = (i, focus, instant) => {
+  active = i;
+  TABS.forEach((t, n) => { $('s-' + t.id).hidden = n !== i; });
+  $('panel').setAttribute('aria-labelledby', 't-' + TABS[i].id);
+  [...tablist.querySelectorAll('.tab')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+  const b = tablist.children[i].firstElementChild;
+  if (focus) b.focus();
+  const sc = $('tabsScroll');
+  sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2, behavior: !instant && !reduce.matches ? 'smooth' : 'auto' });
+  placeInk();
+  layout(); notes(); writeHash();
+};
+tablist.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.n); });
+tablist.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (k === undefined) return;
+  e.preventDefault();
+  select(Math.max(0, Math.min(TABS.length - 1, k === -99 ? 0 : k === 99 ? TABS.length - 1 : active + k)), true, true);
+});
+const applyHashGA = () => { const { ga } = parseHash(); if (ga) { $('ga-w').value = ga[0]; $('ga-d').value = ga[1]; } };
+/* A link with a GA is about a real pregnancy, so the example measurements are cleared */
+if (parseHash().ga) ['bpd', 'hc', 'ac', 'fl'].forEach(id => { $(id).value = ''; });
+addEventListener('hashchange', () => { const { tab } = parseHash(); applyHashGA(); if (tab >= 0 && tab !== active) select(tab); else notes(); });
+
+/* ---------- Date fields (same as in the dating calculator): typed dd.mm.yyyy, the icon opens the native picker ---------- */
+const pad2 = n => String(n).padStart(2, '0');
+const isoToTxt = v => { const [y, m, d] = (v || '').split('-'); return y ? `${d}.${m}.${y}` : ''; };
+const maskDate = (raw, del) => {
+  const p = ['', '', '']; let i = 0;
+  for (const ch of raw.replace(/[\/\-\s,]/g, '.')) {
+    if (ch === '.') { if (p[i] && i < 2) i++; continue; }
+    if (!/\d/.test(ch)) continue;
+    if (i < 2 && p[i].length === 2) i++;
+    if (p[i].length < (i === 2 ? 4 : 2)) p[i] += ch;
+  }
+  let out = p[0];
+  if (i >= 1 || (!del && p[0].length === 2)) out += '.' + p[1];
+  if (i >= 2 || (!del && i >= 1 && p[1].length === 2)) out += '.' + p[2];
+  return out;
+};
+const txtToIso = t => {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})\.?$/.exec(t.trim()); if (!m) return '';
+  const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
+  return y >= 1900 && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? `${y}-${pad2(mo)}-${pad2(d)}` : '';
+};
+$('anchor').value = todayIso();
+const dateFields = [];
+document.querySelectorAll('.in input[type=date]').forEach(inp => {
+  const box = inp.parentElement, txt = document.createElement('input');
+  box.classList.add('date');
+  Object.assign(txt, { type: 'text', inputMode: 'numeric', autocomplete: 'off', maxLength: 11, className: 'dtxt', id: inp.id + '-txt' });
+  inp.tabIndex = -1;
+  inp.setAttribute('aria-hidden', 'true');
+  box.insertBefore(txt, inp);
+  inp.insertAdjacentHTML('afterend', `<i class="cal" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor">${CAL}</svg></i>`);
+  txt.addEventListener('input', e => {
+    const m = maskDate(txt.value, (e.inputType || '').startsWith('delete'));
+    if (m !== txt.value) txt.value = m;
+    const v = txtToIso(m);
+    txt.classList.toggle('bad', m.length === 10 && !v);
+    inp.value = v;
+  });
+  inp.addEventListener('click', () => { try { inp.showPicker(); } catch (e) {} });
+  inp.addEventListener('change', () => { txt.value = isoToTxt(inp.value); txt.classList.remove('bad'); });
+  dateFields.push(() => { txt.value = isoToTxt(inp.value); txt.classList.remove('bad'); });
+});
+const syncDates = () => dateFields.forEach(f => f());
+syncDates();
+
+/* ---------- Inputs ---------- */
+$('chart').addEventListener('change', e => { chartId = e.target.value; layout(); notes(); });
+/* on 'input' and before the calc listeners, because calc() rewrites the box from _own */
+$('d-drop').addEventListener('input', e => { e.target._own = e.target.checked; });
+document.querySelectorAll('#panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+['ga-w', 'ga-d'].forEach(id => $(id).addEventListener('input', () => { writeHash(); if (TABS[active].id === 'fgr') notes(); }));
+$('direct').addEventListener('change', () => {
+  /* carry the computed EFW into the direct field so switching never loses the value */
+  if ($('direct').checked && !$('efw').value) {
+    const g = id => { const v = read(id); return v && !isNaN(v) ? v : null; };
+    const e = assess(null, { hc: g('hc'), ac: g('ac'), fl: g('fl') }).efw; if (e) $('efw').value = Math.round(e);
+  }
+  layout(); calc();
+});
+document.querySelectorAll('input[name=when],input[name=what]').forEach(r => r.addEventListener('change', () => { layout(); calc(); }));
+const scanIds = i => ['sw', 'sd', 'st', 'se', 'sh', 'sa', 'sf'].map(k => k + i);
+$('clr').addEventListener('click', () => { for (let i = 0; i < N; i++) scanIds(i).forEach(id => { $(id).value = ''; }); syncDates(); calc(); });
+$('addCur').addEventListener('click', () => {
+  const r = current(); if (!r.efw || !r.days) return;
+  let i = 0; while (i < N && scanIds(i).some(id => $(id).value)) i++;
+  if (i === N) return;
+  $('sw' + i).value = Math.floor(r.days / 7); $('sd' + i).value = r.days % 7; $('st' + i).value = $('anchor').value;
+  $('se' + i).value = Math.round(r.efw);
+  if (!r.dir) ['hc', 'ac', 'fl'].forEach(k => { $('s' + k[0] + i).value = $(k).value; });
+  syncDates(); calc();
+});
+
+/* ---------- Language ---------- */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+const sw = $('lang');
+const applyLang = () => {
+  const L = tx();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = L[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  document.querySelectorAll('[data-scan]').forEach(el => { el.textContent = L.scan(el.dataset.scan); });
+  /* decimal separator follows the language in the fields too */
+  const from = lang === 'en' ? ',' : '.';
+  document.querySelectorAll('#panel input[inputmode=decimal]').forEach(el => { el.value = el.value.replace(from, L.dec); });
+  document.querySelectorAll('.dtxt').forEach(el => { el.placeholder = L.date; });
+  $('chart').innerHTML = Object.entries(CHARTS).map(([k, c]) => `<option value="${k}">${esc(c.name)}</option>`).join('');
+  $('chart').value = chartId;
+  $('ga-w').setAttribute('aria-label', lang === 'en' ? 'Weeks' : 'Sedmice');
+  $('ga-d').setAttribute('aria-label', lang === 'en' ? 'Days' : 'Dani');
+  document.title = L.h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  renderTabs(); placeInk(true); layout(); notes();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+
+applyHashGA();
+applyLang();
+const start = parseHash().tab;
+select(start >= 0 ? start : 0, false, true);
+placeInk(true);
+new ResizeObserver(() => placeInk(true)).observe(tabsEl);
+document.fonts?.ready.then(() => placeInk(true));
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto). */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+</body>
+</html>
