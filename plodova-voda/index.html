@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plodova voda</title>
+<meta name="claude:search" content="Kalkulator plodove vode s tabovima AFI, DVP i blizanci. Kategorija (oligohidramnion, normalno, polihidramnion), percentil za gestacijsku dob po Owen 2019 (NICHD) ili Moore i Cayle 1990, traka zona i percentilna krivulja, kriterij razlike u plodovoj vodi kod MCDA blizanaca. Ispod su formula i reference. Bijela minimalistička stranica s piksel detaljima i blagim gradijentom prema dobu dana.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --warn-zone:rgb(138 75 15 / .16);
+  --warn-zone-2:rgb(138 75 15 / .07);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+/* Tabs: a second, inked copy of the list sits on top and is clipped to the active tab,
+   so text and background change colour in one motion (clip-path tab technique) */
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{position:relative;width:max-content;min-width:100%;border:1px solid var(--line-strong);background:var(--card)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex}
+.tabs li{flex:1 0 auto}
+.tab{display:block;width:100%;min-height:46px;padding:12px 18px;border:0;background:none;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}
+.tabs ul+ul .tab{color:var(--ink-2)}
+.tabs li+li .tab{border-left:1px solid var(--line)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ink{position:absolute;inset:0;pointer-events:none;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--ease-out)}
+.ink .tab{color:var(--paper);border-left-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sub[hidden]{display:none}
+.fields{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.hint.warn{color:var(--warn)}
+/* Gestational age: weeks and days always side by side */
+.ga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+/* AFI quadrants: 2×2 like the uterus is divided, sum underneath */
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.sum{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 14px;border:1px dashed var(--line-strong);font-size:14px;color:var(--ink-2)}
+.sum b{font-size:18px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+.f legend{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;min-height:48px;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;display:flex;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:4px;font-size:14px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer;transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check input:active{transform:scale(.9)}
+
+/* Result: category first and largest, then value and percentile, zone bar, percentile curve */
+.result{position:sticky;top:20px}
+.lbl{font-size:13px;color:var(--ink-2)}
+.top{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.cat.bad{color:var(--warn)}
+.val{margin:0;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.val b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* Zone bar: scale in cm, oligo and poly zones tinted, a pin marks the value; the pin moves with transform only */
+.zbar{margin-top:14px}
+.ztrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field)}
+.ztrack u{position:absolute;top:0;bottom:0;background:var(--warn-zone)}
+.ztrack u.soft{background:var(--warn-zone-2)}
+.ztrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.zpin-clip{position:absolute;inset:-6px -1px;overflow:hidden;pointer-events:none}
+.zpin{position:absolute;inset:0;transform:translateX(calc(var(--p,0) * (100% - 2px)));transition:transform 300ms var(--ease-in-out)}
+.zpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.zscale{position:relative;height:18px;margin-top:6px;font-size:12px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.zscale span{position:absolute;top:0;transform:translateX(-50%)}
+.zscale span:first-child{transform:none}
+.zscale span:last-child{transform:translateX(-100%)}
+.zbar[hidden],.zbar .zpin-clip[hidden]{display:none}
+/* Percentile curve */
+.curve{padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.curve[hidden]{display:none}
+.curve svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.curve .band{fill:var(--ink);opacity:.07}
+.curve .p50{fill:none;stroke:var(--ink);stroke-width:1.5}
+.curve .p5{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.curve .grid{stroke:var(--line);stroke-width:1}
+.curve text{font:10px system-ui,-apple-system,sans-serif;fill:var(--ink-3)}
+.curve .dot{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.curve .dot.bad{fill:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 10px;font-size:12px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:8px}
+/* Twins */
+.twin{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.twin[hidden]{display:none}
+.twin .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.twin strong{font-size:18px;font-weight:600}
+.twin strong.bad{color:var(--warn)}
+.twin .v{font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
+.flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
+.flag[hidden]{display:none}
+.rnotes{display:grid;gap:8px;margin-top:14px}
+.rnotes .hint[hidden]{display:none}
+.rnotes .hint{font-size:13.5px;color:var(--ink-2)}
+.rnotes .hint.warn{color:var(--warn)}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+#filled[hidden],.empty[hidden]{display:none}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.cats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.cats dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cats dd{margin:0;color:var(--ink-2)}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.wide{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.wide svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.wide p{margin:0}
+.how h3{margin:18px 0 0;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ctxl{margin:8px 0 0;padding-left:18px;display:grid;gap:10px;font-size:14px;color:var(--ink-2);max-width:78ch}
+.ctxl b{font-weight:600;color:var(--ink)}
+.ctxl a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new inputs only fade, fast enough for repeated use */
+.sub:not([hidden]){animation:fade 140ms ease-out}
+/* Notes and warnings slide in from where they are anchored (only when they appear, never on typing) */
+.hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:drop 200ms var(--ease-out)}
+/* Language swap: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:blur(2px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  .ink,.zpin{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:none}
+  .check input:active,.seg label:active span{transform:none}
+  .back svg,.thumb{transition:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+</style>
+</head>
+<body data-module="3">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Plodova voda</h1>
+
+    <div class="tabs-scroll enter d2" id="tabsScroll">
+      <div class="tabs" id="tabs">
+        <ul role="tablist" aria-label="Metoda" id="tablist"></ul>
+        <div class="ink" aria-hidden="true"><ul id="inklist"></ul></div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <section class="panel enter d3" role="tabpanel" id="panel">
+        <h2 data-i="inputs">Unos</h2>
+        <div class="fields">
+          <fieldset class="f"><legend data-i="gaLbl">Gestacijska dob</legend>
+            <div class="ga">
+              <label class="in"><input type="text" id="ga-w" inputmode="numeric" maxlength="2" value="32" aria-label="Sedmice"><i data-i="wk">sedm.</i></label>
+              <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" value="0" aria-label="Dani"><i data-i="dd">dana</i></label>
+            </div>
+          </fieldset>
+
+          <!-- AFI -->
+          <div class="sub fields" id="s-afi">
+            <label class="check"><input type="checkbox" id="afi-only"><span data-i="sumOnly">Unosim samo zbir (AFI)</span></label>
+            <div id="afi-q" class="fields">
+              <div class="quad">
+                <label class="f"><span data-i="q1">Q1 desno gore</span><span class="in"><input type="text" id="q1" inputmode="decimal" value="3,2"><i>cm</i></span></label>
+                <label class="f"><span data-i="q2">Q2 lijevo gore</span><span class="in"><input type="text" id="q2" inputmode="decimal" value="4,1"><i>cm</i></span></label>
+                <label class="f"><span data-i="q3">Q3 lijevo dolje</span><span class="in"><input type="text" id="q3" inputmode="decimal" value="2,8"><i>cm</i></span></label>
+                <label class="f"><span data-i="q4">Q4 desno dolje</span><span class="in"><input type="text" id="q4" inputmode="decimal" value="3,5"><i>cm</i></span></label>
+              </div>
+              <div class="sum"><span data-i="sum">Zbir (AFI)</span><b id="sumV">13,6 cm</b></div>
+            </div>
+            <label class="f" id="afi-one" hidden><span>AFI</span><span class="in"><input type="text" id="afi" inputmode="decimal" placeholder="npr. 12,5"><i>cm</i></span></label>
+            <fieldset class="f"><legend data-i="chart">Percentilne vrijednosti</legend>
+              <div class="seg">
+                <label><input type="radio" name="afiref" id="ref-owen" checked><span>Owen 2019 (NICHD)</span></label>
+                <label><input type="radio" name="afiref" id="ref-moore"><span>Moore &amp; Cayle 1990</span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <!-- DVP -->
+          <div class="sub fields" id="s-dvp" hidden>
+            <label class="f"><span data-i="dvpLbl">Najdublji vertikalni džep (DVP)</span><span class="in"><input type="text" id="dvp" inputmode="decimal" value="4,8"><i>cm</i></span></label>
+          </div>
+
+          <!-- Twins -->
+          <div class="sub fields" id="s-tw" hidden>
+            <fieldset class="f"><legend data-i="chor">Horionicitet</legend>
+              <div class="seg">
+                <label><input type="radio" name="chor" id="ch-dcda"><span>DCDA</span></label>
+                <label><input type="radio" name="chor" id="ch-mcda" checked><span>MCDA</span></label>
+                <label><input type="radio" name="chor" id="ch-mcma"><span>MCMA</span></label>
+              </div>
+            </fieldset>
+            <div class="row2">
+              <label class="f"><span id="twALbl" data-i="twA">DVP blizanac A</span><span class="in"><input type="text" id="tw-a" inputmode="decimal" value="4,1"><i>cm</i></span></label>
+              <label class="f" id="twBBox"><span data-i="twB">DVP blizanac B</span><span class="in"><input type="text" id="tw-b" inputmode="decimal" value="5,0"><i>cm</i></span></label>
+            </div>
+            <p class="hint" id="mcmaHint" data-i="mcmaHint" hidden>MCMA: jedna zajednička amnionska vreća, unosi se jedan DVP.</p>
+          </div>
+
+          <p class="hint" data-i="unitHint">Vrijednosti u cm, decimalni zarez ili tačka.</p>
+        </div>
+      </section>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <!-- singleton -->
+          <div id="single">
+            <div class="top">
+              <span class="lbl" data-i="catLbl">Kategorija</span>
+              <p class="cat" id="cat">—</p>
+              <p class="val"><b id="valV">—</b> <span id="pctV"></span></p>
+              <div class="zbar" id="zbar"></div>
+            </div>
+            <div class="curve" id="curve">
+              <span class="lbl" id="curveLbl"></span>
+              <div class="legend" aria-hidden="true">
+                <span><svg viewBox="0 0 18 8"><line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-width="1.5"/></svg><span data-i="l50">50. p</span></span>
+                <span><svg viewBox="0 0 18 8"><line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-dasharray="3 3"/></svg><span data-i="l595">5. i 95. p</span></span>
+                <span><svg viewBox="0 0 18 8"><rect width="18" height="8" fill="currentColor" opacity=".15"/></svg><span data-i="lband">raspon 5–95. p</span></span>
+              </div>
+              <svg id="curveSvg" viewBox="0 0 400 200" role="img"></svg>
+            </div>
+          </div>
+          <!-- twins -->
+          <div id="twinsR" hidden>
+            <div class="top">
+              <span class="lbl" data-i="catLbl">Kategorija</span>
+              <p class="cat" id="twCat">—</p>
+            </div>
+            <div class="twin" id="twA">
+              <div class="row"><span class="lbl" id="twANm">Blizanac A</span><span class="v" id="twAV">—</span></div>
+              <strong id="twAC">—</strong>
+              <div class="zbar" id="twABar"></div>
+            </div>
+            <div class="twin" id="twB">
+              <div class="row"><span class="lbl" data-i="twBNm">Blizanac B</span><span class="v" id="twBV">—</span></div>
+              <strong id="twBC">—</strong>
+              <div class="zbar" id="twBBar"></div>
+            </div>
+            <p class="flag" id="ttts" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="tttsTxt"></span></p>
+          </div>
+          <div class="rnotes">
+            <p class="hint warn" id="nMm" hidden></p>
+            <p class="hint warn" id="nGa" hidden></p>
+            <p class="hint" id="nPct" hidden></p>
+            <p class="hint" id="nClin" hidden></p>
+            <p class="hint" id="nClin2" hidden></p>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p id="emptyTxt"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <p id="fNote"></p>
+        <dl class="cats" id="cats"></dl>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note wide">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="howIco"></svg>
+        <div class="how">
+          <p data-i="how">Mjerenje: sonda okomito na pod (sagitalno), bez pritiska; džep bez pupčanika i ekstremiteta, širine najmanje 1 cm. AFI: zbir najdubljih džepova u četiri kvadranta podijeljena pupkom i linea nigra.</p>
+          <div id="ctx">
+            <h3 data-i="ctxLbl">Klinički kontekst</h3>
+            <ul class="ctxl" id="ctxList"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ---------- Reference data ---------- */
+/* Owen J et al. AJOG 2019 (NICHD Fetal Growth Studies), Tables 2 and 3, combined population; cm.
+   Columns: week, p3, p5, p10, p50, p90, p95, p97 */
+const OWEN_AFI = [
+  [15,6.9,7.3,7.9,10.4,13.8,14.9,15.7],[16,7.3,7.7,8.3,10.9,14.4,15.6,16.4],[17,7.6,8.0,8.7,11.4,15.1,16.3,17.1],[18,8.0,8.4,9.1,12.0,15.8,17.0,17.9],
+  [19,8.4,8.8,9.5,12.6,16.5,17.8,18.8],[20,8.8,9.2,10.0,13.1,17.2,18.6,19.6],[21,9.2,9.6,10.4,13.7,17.9,19.4,20.4],[22,9.5,10.0,10.8,14.2,18.6,20.1,21.1],
+  [23,9.8,10.3,11.1,14.6,19.1,20.7,21.7],[24,10.0,10.5,11.3,14.9,19.6,21.1,22.2],[25,10.1,10.6,11.5,15.1,19.8,21.4,22.5],[26,10.1,10.6,11.5,15.2,20.0,21.6,22.7],
+  [27,10.1,10.6,11.4,15.1,20.0,21.6,22.7],[28,9.9,10.5,11.3,15.0,19.9,21.5,22.7],[29,9.7,10.3,11.1,14.8,19.8,21.4,22.6],[30,9.5,10.1,10.9,14.7,19.7,21.4,22.6],
+  [31,9.3,9.9,10.7,14.5,19.6,21.4,22.6],[32,9.1,9.7,10.5,14.4,19.7,21.5,22.8],[33,8.9,9.4,10.3,14.3,19.8,21.7,23.0],[34,8.6,9.2,10.1,14.2,19.9,21.9,23.3],
+  [35,8.4,8.9,9.9,14.1,20.1,22.2,23.7],[36,8.0,8.6,9.6,13.9,20.3,22.6,24.2],[37,7.7,8.2,9.2,13.7,20.4,22.8,24.6],[38,7.2,7.8,8.7,13.3,20.4,22.9,24.8],
+  [39,6.6,7.2,8.1,12.7,20.0,22.7,24.7],[40,5.9,6.4,7.4,11.9,19.3,22.1,24.1]
+];
+const OWEN_DVP = [
+  [15,2.2,2.3,2.5,3.4,4.5,4.9,5.1],[16,2.3,2.4,2.6,3.5,4.7,5.1,5.3],[17,2.4,2.5,2.8,3.7,4.9,5.3,5.6],[18,2.5,2.7,2.9,3.8,5.1,5.5,5.8],
+  [19,2.6,2.8,3.0,4.0,5.3,5.7,6.0],[20,2.8,2.9,3.1,4.2,5.5,6.0,6.3],[21,2.9,3.0,3.3,4.3,5.7,6.2,6.6],[22,3.0,3.1,3.4,4.5,6.0,6.5,6.8],
+  [23,3.1,3.2,3.5,4.6,6.2,6.7,7.0],[24,3.1,3.3,3.6,4.8,6.3,6.8,7.2],[25,3.2,3.4,3.7,4.8,6.4,7.0,7.3],[26,3.2,3.4,3.7,4.9,6.5,7.1,7.4],
+  [27,3.2,3.4,3.7,4.9,6.6,7.1,7.5],[28,3.2,3.4,3.7,4.9,6.6,7.1,7.5],[29,3.2,3.4,3.7,4.9,6.6,7.2,7.6],[30,3.2,3.4,3.7,4.9,6.6,7.2,7.6],
+  [31,3.2,3.3,3.6,4.9,6.7,7.3,7.7],[32,3.1,3.3,3.6,4.9,6.7,7.4,7.8],[33,3.1,3.3,3.6,5.0,6.8,7.5,7.9],[34,3.1,3.3,3.6,5.0,7.0,7.6,8.1],
+  [35,3.0,3.2,3.6,5.0,7.1,7.8,8.3],[36,3.0,3.2,3.5,5.0,7.2,8.0,8.5],[37,2.9,3.1,3.4,5.0,7.3,8.1,8.7],[38,2.8,3.0,3.3,4.9,7.3,8.2,8.8],
+  [39,2.6,2.8,3.2,4.8,7.2,8.1,8.8],[40,2.4,2.6,2.9,4.6,7.1,8.0,8.7]
+];
+/* Moore TR, Cayle JE. AJOG 1990, Table VI (mm): week, p5, p50, p95. All 81 values checked against the original paper. */
+const MOORE = [
+  [16,79,121,185],[17,83,127,194],[18,87,133,202],[19,90,137,207],[20,93,141,212],[21,95,143,214],[22,97,145,216],[23,98,146,218],[24,98,147,219],
+  [25,97,147,221],[26,97,147,223],[27,95,146,226],[28,94,146,228],[29,92,145,231],[30,90,145,234],[31,88,144,238],[32,86,144,242],[33,83,143,245],
+  [34,81,142,248],[35,79,140,249],[36,77,138,249],[37,75,135,244],[38,73,132,239],[39,72,127,226],[40,71,123,214],[41,70,116,194],[42,69,110,175]
+].map(r => [r[0], r[1] / 10, r[2] / 10, r[3] / 10]);
+
+const REF = {
+  owen: ['Owen J et al. A contemporary amniotic fluid volume chart for the United States: the NICHD Fetal Growth Studies–Singletons. Am J Obstet Gynecol 2019.', 'https://doi.org/10.1016/j.ajog.2019.02.030'],
+  moore: ['Moore TR, Cayle JE. The amniotic fluid index in normal human pregnancy. Am J Obstet Gynecol 1990.', 'https://doi.org/10.1016/0002-9378(90)90009-v'],
+  nabhan: ['Nabhan AF, Abdelmoula YA. Amniotic fluid index versus single deepest vertical pocket as a screening test for preventing adverse pregnancy outcome. Cochrane Database Syst Rev 2008.', 'https://doi.org/10.1002/14651858.CD006593.pub2'],
+  kehl: ['Kehl S et al. Single deepest vertical pocket or amniotic fluid index as evaluation test for predicting adverse pregnancy outcome (SAFE trial). Ultrasound Obstet Gynecol 2016.', 'https://doi.org/10.1002/uog.14924'],
+  magann: ['Magann EF et al. The amniotic fluid index, single deepest pocket, and two-diameter pocket in normal human pregnancy. Am J Obstet Gynecol 2000.', 'https://doi.org/10.1067/mob.2000.107325'],
+  hughes: ['Hughes DS et al. Accuracy of the ultrasound estimate of the amniotic fluid volume (amniotic fluid index and single deepest pocket) to identify actual low, normal, and high amniotic fluid volumes as determined by quantile regression. J Ultrasound Med 2020.', 'https://doi.org/10.1002/jum.15116'],
+  smfm46: ['SMFM Consult Series #46: Evaluation and management of polyhydramnios. Am J Obstet Gynecol 2018.', 'https://doi.org/10.1016/j.ajog.2018.07.016'],
+  qureshey: ['Qureshey EJ et al. Moderate-to-severe polyhydramnios: cutoffs for deepest vertical pocket corresponding to amniotic fluid index. J Ultrasound Med 2022.', 'https://doi.org/10.1002/jum.15970'],
+  pripaz: ['Pri-Paz S et al. Maximal amniotic fluid index as a prognostic factor in pregnancies complicated by polyhydramnios. Ultrasound Obstet Gynecol 2012.', 'https://doi.org/10.1002/uog.10093'],
+  sgayer: ['Sgayer I et al. Association between borderline amniotic fluid levels and adverse perinatal outcome: systematic review and meta-analysis. Ultrasound Obstet Gynecol 2025.', 'https://doi.org/10.1002/uog.29286'],
+  acog828: ['ACOG Committee Opinion No. 828: Indications for outpatient antenatal fetal surveillance. Obstet Gynecol 2021.', 'https://doi.org/10.1097/AOG.0000000000004407'],
+  chauhan: ['Chauhan SP et al. Amniotic fluid index vs single deepest pocket technique during modified biophysical profile: a randomized clinical trial. Am J Obstet Gynecol 2004.', 'https://doi.org/10.1016/j.ajog.2004.06.078'],
+  dekoninck: ['DeKoninck P et al. Gestational age-specific reference ranges for amniotic fluid assessment in monochorionic diamniotic twin pregnancies. Ultrasound Obstet Gynecol 2013.', 'https://doi.org/10.1002/uog.12387'],
+  storness: ['Storness-Bliss C et al. Correlation of residual amniotic fluid and perinatal outcomes in periviable PPROM. J Obstet Gynaecol Can 2012.', 'https://doi.org/10.1016/S1701-2163(16)35158-1'],
+  mokachir: ['Mokachir-Mohsenin Z et al. Amniotic fluid volume as a contextual marker of latency and perinatal outcomes in PPROM. J Clin Med 2026.', 'https://doi.org/10.3390/jcm15135097'],
+  isuog: ['ISUOG Practice Guidelines (updated): role of ultrasound in twin pregnancy. Ultrasound Obstet Gynecol 2025.', 'https://doi.org/10.1002/uog.29166'],
+  smfm72: ['SMFM Consult Series #72: Twin-twin transfusion syndrome and twin anemia-polycythemia sequence. Am J Obstet Gynecol 2024.', 'https://doi.org/10.1016/j.ajog.2024.07.017']
+};
+
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Plodova voda',
+    tabs: ['AFI', 'DVP', 'Blizanci'],
+    inputs: 'Unos', gaLbl: 'Gestacijska dob', wk: 'sedm.', dd: 'dana',
+    sumOnly: 'Unosim samo zbir (AFI)', q1: 'Q1 desno gore', q2: 'Q2 lijevo gore', q3: 'Q3 lijevo dolje', q4: 'Q4 desno dolje', sum: 'Zbir (AFI)',
+    chart: 'Percentilne vrijednosti', dvpLbl: 'Najdublji vertikalni džep (DVP)', chor: 'Horionicitet',
+    twA: 'DVP blizanac A', twB: 'DVP blizanac B', twOne: 'DVP (zajednička vreća)', mcmaHint: 'MCMA: jedna zajednička amnionska vreća, unosi se jedan DVP.',
+    ctxLbl: 'Klinički kontekst',
+    unitHint: 'Vrijednosti u cm, decimalni zarez ili tačka.',
+    result: 'Rezultat', catLbl: 'Kategorija', l50: '50. p', l595: '5. i 95. p', lband: 'raspon 5–95. p',
+    twANm: 'Blizanac A', twBNm: 'Blizanac B', sacNm: 'Zajednička vreća',
+    fTitle: 'Formula', rTitle: 'Reference', ph: 'npr. 12,5',
+    how: 'Mjerenje: sonda okomito na pod (sagitalno), bez pritiska; džep bez pupčanika i ekstremiteta, širine najmanje 1 cm. AFI: zbir najdubljih džepova u četiri kvadranta podijeljena pupkom i linea nigra.',
+    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    dec: ',', at: 'za', p: n => `${n}. p`,
+    curve: s => `Percentilna krivulja, ${s} (cm prema sedmicama)`,
+    emp: ['Unesite sva četiri kvadranta (ili samo zbir).', 'Unesite DVP.', 'Unesite gestacijsku dob i DVP.'],
+    afiC: ['Oligohidramnion', 'Granično nizak AFI', 'Normalna količina', 'Blagi polihidramnion', 'Umjereni polihidramnion', 'Teški polihidramnion'],
+    dvpC: ['Anhidramnion / teški oligohidramnion', 'Oligohidramnion', 'Normalna količina', 'Blagi polihidramnion', 'Umjereni polihidramnion', 'Teški polihidramnion'],
+    twC: ['Oligohidramnion', 'Normalna količina', 'Polihidramnion'],
+    twOk: 'Obje vreće uredne', twOne1: s => `Odstupanje u vreći ${s}`, twBoth: 'Odstupanje u obje vreće', twTtts: 'Razlika kao kod TTTS',
+    ttts: 'Ispunjen kriterij razlike u plodovoj vodi kao kod TTTS; uputiti u fetalni centar.',
+    mcdaOne: 'MCDA s odstupanjem plodove vode bez punog kriterija razlike: kraća kontrola, procjena rasta, Dopplera i mokraćnih mjehura.',
+    dcdaDisc: 'Kod DCDA ovaj nalaz nije TTTS (nema zajedničke posteljice); procijeniti rast, anomalije i infekciju.',
+    mm: v => `Vrijednost je izgledala kao mm, preračunato u cm (${v}). Provjerite unos.`,
+    gaLow: 'Ispod 16+0 količina plodove vode se procjenjuje subjektivno; percentilne krivulje počinju od 15. sedmice.',
+    gaHigh: 'Gestacijska dob je iznad 42+0. Provjerite unos.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.',
+    pctOut: r => `Za ovu gestacijsku dob nema percentila (${r}). Prikazana je samo kategorija.`, pctNoGa: 'Unesite gestacijsku dob za percentil.',
+    borderline: 'Granično nizak AFI (5,1–8 cm) nije oligohidramnion; povezan je s nešto većim rizikom (carski rez zbog fetalnog distresa, SGA), pa se savjetuje češće praćenje (Sgayer 2025).',
+    afiOligo: 'Provjerite i DVP: uz kriterij DVP < 2 cm manje je nepotrebnih indukcija, bez lošijeg ishoda (Nabhan 2008).',
+    afiAvg: 'AFI < 10 cm: preporučuje se prosjek tri mjerenja, zbog veće greške mjerenja (Moore & Cayle 1990).',
+    dvpPoly: 'Izmjeriti i AFI za procjenu težine polihidramniona (Qureshey 2022).',
+    ctxL: [
+      ['Oligohidramnion, niskorizična i postterminska trudnoća, antenatalni nadzor (BPP)', 'DVP < 2 cm. AFI dijagnosticira oko 1,7 do 4,5 puta više oligohidramniona i vodi u 2 do 3,5 puta više indukcija, bez boljeg ishoda za novorođenče.'],
+      ['Polihidramnion', 'DVP ≥ 8 cm ili AFI ≥ 24 cm (SMFM). AFI bolje prepoznaje stvarno povećan volumen; DVP ≥ 8 cm je dovoljan razlog da se izmjeri i AFI.'],
+      ['Blizanci (diamnijski)', 'DVP u svakoj vreći, < 2 cm i ≥ 8 cm; kod monohorijskih TTTS kriteriji.'],
+      ['PPROM', 'DVP < 2 cm (posebno < 1 cm) je loš prognostički znak, ne kriterij za porod.']
+    ],
+    f: {
+      afi: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti za gestacijsku dob (sedmice + dani/7). Owen 2019: 15+0 do 40+6, kombinovana populacija.'],
+      afiM: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti, 16+0 do 42+6. Iz Moore & Cayle (Tabela VI) koriste se 5., 50. i 95. percentil.'],
+      dvp: ['DVP = najdublji vertikalni džep  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti (Owen 2019, 15+0 do 40+6, kombinovana populacija).'],
+      tw: ['DVP u svakoj vreći (cm):  < 2 oligo · ≥ 8 poli', 'MCDA, kriterij razlike kao kod TTTS: jedna vreća ≤ 2 cm, druga ≥ 8 cm prije 20+0 ili ≥ 10 cm od 20+0 (evropski kriterij). Quintero stadij se ovdje ne određuje. Kod MCDA ultrazvuk svake 2 sedmice od 16. sedmice.']
+    },
+    catsAfi: [['≤ 5', 'oligohidramnion'], ['5,1–8', 'granično nisko (napomena)'], ['8,1–23,9', 'normalno'], ['24–29,9', 'blagi polihidramnion'], ['30–34,9', 'umjereni'], ['≥ 35', 'teški']],
+    catsDvp: [['< 1', 'anhidramnion / teški oligohidramnion'], ['< 2', 'oligohidramnion'], ['2–7,9', 'normalno'], ['8–11,9', 'blagi polihidramnion'], ['12–15,9', 'umjereni'], ['≥ 16', 'teški']],
+    catsTw: [['< 2', 'oligohidramnion'], ['2–7,9', 'normalno'], ['≥ 8', 'polihidramnion'], ['≤ 2 i ≥ 8/10', 'MCDA: razlika kao kod TTTS']]
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Amniotic fluid',
+    tabs: ['AFI', 'DVP', 'Twins'],
+    inputs: 'Input', gaLbl: 'Gestational age', wk: 'wk', dd: 'days',
+    sumOnly: 'I enter only the sum (AFI)', q1: 'Q1 right upper', q2: 'Q2 left upper', q3: 'Q3 left lower', q4: 'Q4 right lower', sum: 'Sum (AFI)',
+    chart: 'Percentile values', dvpLbl: 'Deepest vertical pocket (DVP)', chor: 'Chorionicity',
+    twA: 'DVP twin A', twB: 'DVP twin B', twOne: 'DVP (shared sac)', mcmaHint: 'MCMA: one shared amniotic sac, enter one DVP.',
+    ctxLbl: 'Clinical context',
+    unitHint: 'Values in cm, decimal comma or point.',
+    result: 'Result', catLbl: 'Category', l50: '50th p', l595: '5th and 95th p', lband: '5th–95th p range',
+    twANm: 'Twin A', twBNm: 'Twin B', sacNm: 'Shared sac',
+    fTitle: 'Formula', rTitle: 'References', ph: 'e.g. 12.5',
+    how: 'Measuring: probe perpendicular to the floor (sagittal), no pressure; a pocket free of cord and limbs, at least 1 cm wide. AFI: sum of the deepest pockets in four quadrants divided by the umbilicus and linea nigra.',
+    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    dec: '.', at: 'at', p: n => `${n}${({ 3: 'rd' })[n] || 'th'} p`,
+    curve: s => `Percentile curve, ${s} (cm by week)`,
+    emp: ['Enter all four quadrants (or only the sum).', 'Enter the DVP.', 'Enter gestational age and DVP.'],
+    afiC: ['Oligohydramnios', 'Borderline low AFI', 'Normal volume', 'Mild polyhydramnios', 'Moderate polyhydramnios', 'Severe polyhydramnios'],
+    dvpC: ['Anhydramnios / severe oligohydramnios', 'Oligohydramnios', 'Normal volume', 'Mild polyhydramnios', 'Moderate polyhydramnios', 'Severe polyhydramnios'],
+    twC: ['Oligohydramnios', 'Normal volume', 'Polyhydramnios'],
+    twOk: 'Both sacs normal', twOne1: s => `Abnormal sac ${s}`, twBoth: 'Both sacs abnormal', twTtts: 'Discordance as in TTTS',
+    ttts: 'The amniotic fluid discordance criterion of TTTS is met; refer to a fetal medicine centre.',
+    mcdaOne: 'MCDA with abnormal fluid that does not meet the full discordance criterion: shorter follow-up, assess growth, Doppler and bladders.',
+    dcdaDisc: 'In DCDA this is not TTTS (no shared placenta); assess growth, anomalies and infection.',
+    mm: v => `The value looked like mm and was converted to cm (${v}). Check the input.`,
+    gaLow: 'Below 16+0 amniotic fluid is assessed subjectively; percentile charts start at 15 weeks.',
+    gaHigh: 'Gestational age is above 42+0. Check the input.', gaBad: 'Gestational age: weeks 10–44, days 0–6.',
+    pctOut: r => `No percentiles for this gestational age (${r}). Only the category is shown.`, pctNoGa: 'Enter gestational age for the percentile.',
+    borderline: 'Borderline low AFI (5.1–8 cm) is not oligohydramnios; it carries a somewhat higher risk (caesarean for fetal distress, SGA), so closer monitoring is advised (Sgayer 2025).',
+    afiOligo: 'Check the DVP too: the DVP < 2 cm criterion leads to fewer unnecessary inductions without worse outcomes (Nabhan 2008).',
+    afiAvg: 'AFI < 10 cm: average of three measurements recommended, due to larger measurement error (Moore & Cayle 1990).',
+    dvpPoly: 'Measure the AFI as well to grade polyhydramnios (Qureshey 2022).',
+    ctxL: [
+      ['Oligohydramnios, low-risk and post-term pregnancy, antenatal surveillance (BPP)', 'DVP < 2 cm. AFI diagnoses oligohydramnios about 1.7 to 4.5 times more often and leads to 2 to 3.5 times more inductions, without better neonatal outcomes.'],
+      ['Polyhydramnios', 'DVP ≥ 8 cm or AFI ≥ 24 cm (SMFM). AFI is better at identifying a truly increased volume; DVP ≥ 8 cm is reason enough to measure the AFI as well.'],
+      ['Twins (diamniotic)', 'DVP in each sac, < 2 cm and ≥ 8 cm; TTTS criteria in monochorionic twins.'],
+      ['PPROM', 'DVP < 2 cm (especially < 1 cm) is a poor prognostic sign, not a criterion for delivery.']
+    ],
+    f: {
+      afi: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentile: linear interpolation between weekly values for gestational age (weeks + days/7). Owen 2019: 15+0 to 40+6, combined population.'],
+      afiM: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentile: linear interpolation between weekly values, 16+0 to 42+6. From Moore & Cayle (Table VI) the 5th, 50th and 95th percentiles are used.'],
+      dvp: ['DVP = deepest vertical pocket  (cm)', 'Percentile: linear interpolation between weekly values (Owen 2019, 15+0 to 40+6, combined population).'],
+      tw: ['DVP in each sac (cm):  < 2 oligo · ≥ 8 poly', 'MCDA, TTTS-type discordance: one sac ≤ 2 cm, the other ≥ 8 cm before 20+0 or ≥ 10 cm from 20+0 (European criterion). Quintero staging is not done here. In MCDA scan every 2 weeks from 16 weeks.']
+    },
+    catsAfi: [['≤ 5', 'oligohydramnios'], ['5.1–8', 'borderline low (note)'], ['8.1–23.9', 'normal'], ['24–29.9', 'mild polyhydramnios'], ['30–34.9', 'moderate'], ['≥ 35', 'severe']],
+    catsDvp: [['< 1', 'anhydramnios / severe oligohydramnios'], ['< 2', 'oligohydramnios'], ['2–7.9', 'normal'], ['8–11.9', 'mild polyhydramnios'], ['12–15.9', 'moderate'], ['≥ 16', 'severe']],
+    catsTw: [['< 2', 'oligohydramnios'], ['2–7.9', 'normal'], ['≥ 8', 'polyhydramnios'], ['≤ 2 and ≥ 8/10', 'MCDA: TTTS-type discordance']]
+  }
+};
+
+const TABS = [
+  { id: 'afi', hash: 'afi' },
+  { id: 'dvp', hash: 'dvp', refs: ['owen', 'nabhan', 'kehl', 'chauhan', 'magann', 'hughes', 'qureshey', 'smfm46', 'acog828', 'storness', 'mokachir'] },
+  { id: 'tw', hash: 'blizanci', refs: ['isuog', 'smfm72', 'dekoninck', 'nabhan', 'magann'] }
+];
+/* Sources of the four "clinical context" items, linked in the text on every tab */
+const CTX_REF = [
+  [['nabhan', 'Nabhan 2008'], ['kehl', 'Kehl 2016'], ['chauhan', 'Chauhan 2004']],
+  [['smfm46', 'SMFM #46 2018'], ['hughes', 'Hughes 2020'], ['qureshey', 'Qureshey 2022']],
+  [['isuog', 'ISUOG 2025'], ['dekoninck', 'DeKoninck 2013'], ['smfm72', 'SMFM #72 2024']],
+  [['storness', 'Storness-Bliss 2012'], ['mokachir', 'Mokachir-Mohsenin 2026']]
+];
+const afiRefs = () => ($('ref-moore').checked ? ['moore', 'owen'] : ['owen', 'moore']).concat(['nabhan', 'kehl', 'chauhan', 'magann', 'sgayer', 'pripaz', 'smfm46', 'acog828']);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const px = (rows) => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+const DROP = ['................','................','..##......##....','.#..#....#..#...','#....#..#....#..','......##......##','................','..##......##....','.#..#....#..#...','#....#..#....#..','......##......##','................','################','................','................','................'];
+$('emptyIco').innerHTML = px(DROP);
+$('howIco').innerHTML = px(['................','.......##.......','......#..#......','.....#....#.....','....#......#....','...#........#...','...#........#...','..#..........#..','..#.#........#..','..#.#........#..','..#..#.......#..','...#..##....#...','...#........#...','....#......#....','.....######.....','................']);
+$('flagIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+
+let lang = 'bs', active = 0;
+const tx = () => T[lang];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+
+/* ---------- Numbers ---------- */
+/* Accept decimal comma or point; empty = null; negative or text = NaN */
+const read = id => {
+  const s = String($(id).value).trim().replace(',', '.');
+  if (s === '') return null;
+  const x = Number(s);
+  return isFinite(x) && x >= 0 ? x : NaN;
+};
+const nf = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', tx().dec);
+const cm = v => `${nf(v)} cm`;
+const getGA = () => {
+  const w = read('ga-w'), d = read('ga-d');
+  if (w === null) return { w: null };
+  const dd = d === null ? 0 : d;
+  if (isNaN(w) || isNaN(dd) || !Number.isInteger(w) || !Number.isInteger(dd) || w < 10 || w > 44 || dd > 6) return { bad: true, w: null };
+  return { w: w + dd / 7, wk: w, d: dd };
+};
+const gaTxt = g => `${g.wk}+${g.d}`;
+
+/* Linear interpolation between weekly rows; rows outside [first week, last week + 6/7] are out of range */
+const interp = (table, w) => {
+  const first = table[0][0], last = table[table.length - 1][0];
+  if (w < first || w >= last + 1) return null;
+  if (w >= last) return table[table.length - 1].slice(1);
+  const i = Math.floor(w) - first, a = table[i], b = table[i + 1], t = w - Math.floor(w);
+  return a.slice(1).map((v, k) => v + (b[k + 1] - v) * t);
+};
+const OWEN_P = [3, 5, 10, 50, 90, 95, 97];
+/* "< 3. p", "3.–5. p", … "> 97. p"; English "3rd–5th p". A value equal to a cut-off counts in the band below it, except at the top */
+const ord = n => lang === 'en' ? `${n}${({ 3: 'rd' })[n] || 'th'}` : `${n}.`;
+const pctBand = (v, row, moore) => {
+  const vals = moore ? [row[0], row[2]] : row, ps = moore ? [5, 95] : OWEN_P;
+  if (v < vals[0]) return `< ${ord(ps[0])} p`;
+  for (let i = 1; i < vals.length; i++) if (v < vals[i] || (i === vals.length - 1 && v <= vals[i])) return `${ord(ps[i - 1])}–${ord(ps[i])} p`;
+  return `> ${ord(ps[ps.length - 1])} p`;
+};
+
+/* Categories: returns [index, isAbnormal] */
+const catAfi = v => v <= 5 ? 0 : v <= 8 ? 1 : v < 24 ? 2 : v < 30 ? 3 : v < 35 ? 4 : 5;
+const catDvp = v => v < 1 ? 0 : v < 2 ? 1 : v < 8 ? 2 : v < 12 ? 3 : v < 16 ? 4 : 5;
+const catTw = v => v < 2 ? 0 : v < 8 ? 1 : 2;
+
+/* ---------- Zone bar ---------- */
+/* zones: [from, to, soft?] tinted; marks: tick values; max: scale end */
+const zoneBar = (el, max, zones, marks, v) => {
+  if (!el.firstChild) {
+    el.innerHTML = `<div class="ztrack"></div><div class="zscale" aria-hidden="true"></div>`;
+  }
+  const key = max + '|' + marks.join(',') + '|' + zones.map(z => z.join(':')).join(',');
+  if (el._key !== key) {
+    el._key = key;
+    const pc = x => (x / max * 100).toFixed(3) + '%';
+    el.firstChild.innerHTML = zones.map(([a, b, s]) => `<u class="${s ? 'soft' : ''}" style="left:${pc(a)};width:${pc(b - a)}"></u>`).join('') +
+      marks.map(m => `<i style="left:${pc(m)}"></i>`).join('') + `<span class="zpin-clip"><span class="zpin"></span></span>`;
+    el.lastChild.innerHTML = [0, ...marks, max].map(m => `<span style="left:${pc(m)}">${m}</span>`).join('');
+  }
+  const p = Math.max(0, Math.min(1, v / max));
+  el.querySelector('.zpin').style.setProperty('--p', p.toFixed(4));
+  el.setAttribute('role', 'img');
+  el.setAttribute('aria-label', `${cm(v)} / 0–${max} cm`);
+};
+
+/* ---------- Percentile curve (SVG) ---------- */
+const drawCurve = (table, moore, w, v, bad) => {
+  const W = 400, H = 200, L = 30, R = 8, Tp = 8, B = 22;
+  const first = table[0][0], last = table[table.length - 1][0];
+  const lo = r => moore ? r[1] : r[2], mid = r => moore ? r[2] : r[4], hi = r => moore ? r[3] : r[6];
+  let ymax = Math.max(...table.map(hi)) * 1.12;
+  if (v !== null && v > ymax) ymax = v * 1.08;
+  const step = ymax > 30 ? 10 : ymax > 12 ? 5 : 2;
+  ymax = Math.ceil(ymax / step) * step;
+  const X = x => L + (x - first) / (last - first) * (W - L - R), Y = y => Tp + (1 - y / ymax) * (H - Tp - B);
+  const path = f => table.map((r, i) => `${i ? 'L' : 'M'}${X(r[0]).toFixed(1)},${Y(f(r)).toFixed(1)}`).join('');
+  const band = path(hi) + table.slice().reverse().map(r => `L${X(r[0]).toFixed(1)},${Y(lo(r)).toFixed(1)}`).join('') + 'Z';
+  let g = '';
+  for (let y = 0; y <= ymax; y += step) g += `<line class="grid" x1="${L}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${L - 6}" y="${Y(y) + 3}" text-anchor="end">${y}</text>`;
+  for (let x = Math.ceil(first / 5) * 5; x <= last; x += 5) g += `<text x="${X(x)}" y="${H - 6}" text-anchor="middle">${x}</text>`;
+  const unit = '';
+  const dot = w !== null && v !== null && w >= first && w < last + 1 ? `<circle class="dot${bad ? ' bad' : ''}" cx="${X(Math.min(w, last)).toFixed(1)}" cy="${Y(Math.min(v, ymax)).toFixed(1)}" r="5"/>` : '';
+  $('curveSvg').innerHTML = g + `<path class="band" d="${band}"/><path class="p5" d="${path(lo)}"/><path class="p5" d="${path(hi)}"/><path class="p50" d="${path(mid)}"/>` + unit + dot;
+};
+
+/* ---------- Notes ---------- */
+const setNote = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
+
+/* ---------- Calculation ---------- */
+const calc = () => {
+  const t = TABS[active], L = tx(), ga = getGA();
+  let mmMsg = '', gaMsg = ga.bad ? L.gaBad : '', pctMsg = '', clin = '', clin2 = '';
+  if (ga.w !== null) gaMsg = ga.w < 16 ? L.gaLow : ga.w > 42 ? L.gaHigh : '';
+  const single = t.id !== 'tw';
+  $('single').hidden = !single; $('twinsR').hidden = single;
+
+  let ok = false;
+  if (single) {
+    let v = null;
+    if (t.id === 'afi') {
+      if ($('afi-only').checked) v = read('afi');
+      else {
+        const q = ['q1', 'q2', 'q3', 'q4'].map(read);
+        v = q.some(x => x === null) ? null : q.some(isNaN) ? NaN : q.reduce((a, b) => a + b, 0);
+      }
+      if (v !== null && v > 60) { v /= 10; mmMsg = L.mm(cm(v)); }
+    } else {
+      v = read('dvp');
+      if (v !== null && v > 30) { v /= 10; mmMsg = L.mm(cm(v)); }
+    }
+    if (t.id === 'afi') $('sumV').textContent = v === null || isNaN(v) || $('afi-only').checked ? '—' : cm(v);
+    ok = v !== null && !isNaN(v);
+    if (ok) {
+      const isAfi = t.id === 'afi', moore = isAfi && $('ref-moore').checked;
+      const ci = isAfi ? catAfi(v) : catDvp(v), names = isAfi ? L.afiC : L.dvpC;
+      const bad = isAfi ? ci !== 1 && ci !== 2 : ci !== 2;
+      $('cat').textContent = names[ci];
+      $('cat').classList.toggle('bad', bad);
+      $('valV').textContent = `${isAfi ? 'AFI' : 'DVP'} ${cm(v)}`;
+      const table = isAfi ? (moore ? MOORE : OWEN_AFI) : OWEN_DVP;
+      const row = ga.w === null ? null : interp(table, ga.w);
+      $('pctV').textContent = row ? `· ${pctBand(v, row, moore)} ${L.at} ${gaTxt(ga)}` : '';
+      const range = moore ? '16+0–42+6' : '15+0–40+6';
+      if (ga.w === null && !ga.bad) pctMsg = L.pctNoGa;
+      else if (ga.w !== null && !row) pctMsg = L.pctOut(range);
+      if (isAfi) zoneBar($('zbar'), 40, [[0, 5], [5, 8, 1], [24, 40]], [5, 8, 24, 30, 35], v);
+      else zoneBar($('zbar'), 20, [[0, 2], [8, 20]], [2, 8, 12, 16], v);
+      $('curveLbl').textContent = L.curve(moore ? 'Moore & Cayle 1990' : 'Owen 2019');
+      drawCurve(table, moore, row ? ga.w : null, v, bad);
+      $('curveSvg').setAttribute('aria-label', $('curveLbl').textContent);
+      if (isAfi && ci === 1) clin = L.borderline;
+      if (isAfi && ci === 0) clin = L.afiOligo;
+      if (isAfi && v < 10) clin2 = L.afiAvg;
+      if (!isAfi && v >= 8) clin = L.dvpPoly;
+    }
+  } else {
+    const chor = $('ch-dcda').checked ? 'dcda' : $('ch-mcma').checked ? 'mcma' : 'mcda';
+    const one = chor === 'mcma';
+    let a = read('tw-a'), b = one ? 0 : read('tw-b');
+    if (a !== null && a > 30) { a /= 10; mmMsg = L.mm(cm(a)); }
+    if (!one && b !== null && b > 30) { b /= 10; mmMsg = L.mm(cm(b)); }
+    ok = ga.w !== null && a !== null && b !== null && !isNaN(a) && !isNaN(b);
+    $('twB').hidden = one;
+    $('twANm').textContent = one ? L.sacNm : L.twANm;
+    if (ok) {
+      const late = ga.w >= 20, recip = late ? 10 : 8;
+      const ca = catTw(a), cb = catTw(b);
+      const paint = (k, v, c) => {
+        $(`tw${k}V`).textContent = cm(v);
+        $(`tw${k}C`).textContent = L.twC[c];
+        $(`tw${k}C`).classList.toggle('bad', c !== 1);
+        const marks = chor === 'mcda' && late ? [2, 8, 10] : [2, 8];
+        zoneBar($(`tw${k}Bar`), 20, [[0, 2], [8, 20]], marks, v);
+      };
+      paint('A', a, ca); if (!one) paint('B', b, cb);
+      const ttts = chor === 'mcda' && ((a <= 2 && b >= recip) || (b <= 2 && a >= recip));
+      const abn = [ca !== 1 ? 'A' : '', !one && cb !== 1 ? 'B' : ''].filter(Boolean);
+      $('twCat').textContent = ttts ? L.twTtts : one ? L.twC[ca] : abn.length === 0 ? L.twOk : abn.length === 2 ? L.twBoth : L.twOne1(abn[0]);
+      $('twCat').classList.toggle('bad', ttts || abn.length > 0);
+      $('ttts').hidden = !ttts;
+      $('tttsTxt').textContent = L.ttts;
+      if (!ttts && chor === 'mcda' && abn.length) clin = L.mcdaOne;
+      if (chor === 'dcda' && ((ca === 0 && cb === 2) || (ca === 2 && cb === 0))) clin = L.dcdaDisc;
+    }
+  }
+  $('filled').hidden = !ok; $('emptyState').hidden = ok;
+  if (!ok) { $('emptyTxt').textContent = L.emp[active]; }
+  setNote('nMm', mmMsg); setNote('nGa', gaMsg); setNote('nPct', ok ? pctMsg : '');
+  setNote('nClin', ok ? clin : ''); setNote('nClin2', ok ? clin2 : '');
+  if (!ok && (mmMsg || gaMsg)) { $('filled').hidden = false; $('single').hidden = true; $('twinsR').hidden = true; }
+};
+
+/* ---------- Formula and references ---------- */
+const notes = () => {
+  const t = TABS[active], L = tx();
+  $('ctxList').innerHTML = L.ctxL.map(([a, b], i) => `<li><b>${esc(a)}:</b> ${esc(b)} (${CTX_REF[i].map(([k, n]) => `<a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(n)}</a>`).join('; ')})</li>`).join('');
+  const key = t.id === 'afi' ? ($('ref-moore').checked ? 'afiM' : 'afi') : t.id;
+  $('formula').textContent = L.f[key][0];
+  $('fNote').textContent = L.f[key][1];
+  const cats = t.id === 'afi' ? L.catsAfi : t.id === 'dvp' ? L.catsDvp : L.catsTw;
+  $('cats').innerHTML = cats.map(([a, b]) => `<dt>${esc(a)} cm</dt><dd>${esc(b)}</dd>`).join('');
+  $('refs').innerHTML = (t.refs || afiRefs()).map(k => `<li><a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(REF[k][0])}</a></li>`).join('');
+  calc();
+};
+
+/* ---------- Tabs ---------- */
+const tablist = $('tablist'), inklist = $('inklist');
+const renderTabs = () => {
+  const L = tx().tabs;
+  tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
+  inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
+};
+const tabsEl = $('tabs'), ink = tabsEl.querySelector('.ink');
+const placeInk = (instant) => {
+  const b = tablist.children[active]?.firstElementChild; if (!b) return;
+  const W = tabsEl.clientWidth, l = b.offsetLeft, r = W - (l + b.offsetWidth);
+  if (instant) ink.style.transition = 'none';
+  ink.style.clipPath = `inset(0 ${r}px 0 ${l}px)`;
+  if (instant) { ink.offsetWidth; ink.style.transition = ''; }
+};
+/* Hash: #afi, #dvp, #blizanci, optionally with &ga=34+2 (or #ga=34+2 alone) */
+const parseHash = () => {
+  const parts = decodeURIComponent(location.hash.slice(1)).split('&');
+  let tab = -1, ga = null;
+  parts.forEach(p => {
+    const i = TABS.findIndex(t => t.hash === p.toLowerCase()); if (i >= 0) tab = i;
+    const m = /^ga=(\d{1,2})(?:[+ ](\d))?$/i.exec(p); if (m) ga = [m[1], m[2] || '0'];
+  });
+  return { tab, ga };
+};
+const select = (i, focus, instant) => {
+  active = i;
+  TABS.forEach((t, n) => { $('s-' + t.id).hidden = n !== i; });
+  $('panel').setAttribute('aria-labelledby', 't-' + TABS[i].id);
+  [...tablist.querySelectorAll('.tab')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+  const b = tablist.children[i].firstElementChild;
+  if (focus) b.focus();
+  const sc = $('tabsScroll');
+  sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2, behavior: !instant && !reduce.matches ? 'smooth' : 'auto' });
+  placeInk();
+  notes();
+  const { ga } = parseHash(), h = TABS[i].hash + (ga ? `&ga=${ga[0]}+${ga[1]}` : '');
+  if (decodeURIComponent(location.hash.slice(1)) !== h) history.replaceState(null, '', '#' + h);
+};
+tablist.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.n); });
+tablist.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (k === undefined) return;
+  e.preventDefault();
+  select(Math.max(0, Math.min(TABS.length - 1, k === -99 ? 0 : k === 99 ? TABS.length - 1 : active + k)), true, true);
+});
+const applyHashGA = () => { const { ga } = parseHash(); if (ga) { $('ga-w').value = ga[0]; $('ga-d').value = ga[1]; } };
+addEventListener('hashchange', () => { const { tab } = parseHash(); applyHashGA(); if (tab >= 0 && tab !== active) select(tab); else calc(); });
+
+/* ---------- Inputs ---------- */
+document.querySelectorAll('#panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+document.querySelectorAll('input[name=afiref]').forEach(r => r.addEventListener('change', notes));
+const sumMode = () => {
+  const only = $('afi-only').checked;
+  $('afi-q').hidden = only; $('afi-one').hidden = !only;
+  /* carry the quadrant sum into the single field so switching never loses the value */
+  if (only && !$('afi').value) {
+    const q = ['q1', 'q2', 'q3', 'q4'].map(read);
+    if (q.every(x => x !== null && !isNaN(x))) $('afi').value = nf(q.reduce((a, b) => a + b, 0));
+  }
+  calc();
+};
+$('afi-only').addEventListener('change', sumMode);
+const chorMode = () => {
+  const one = $('ch-mcma').checked;
+  $('twBBox').hidden = one; $('mcmaHint').hidden = !one;
+  $('twALbl').textContent = one ? tx().twOne : tx().twA;
+  calc();
+};
+document.querySelectorAll('input[name=chor]').forEach(r => r.addEventListener('change', chorMode));
+
+/* ---------- Language ---------- */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+const sw = $('lang');
+const applyLang = () => {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  /* decimal separator follows the language in the fields too */
+  const from = lang === 'en' ? ',' : '.', to = tx().dec;
+  ['q1', 'q2', 'q3', 'q4', 'afi', 'dvp', 'tw-a', 'tw-b'].forEach(id => { $(id).value = $(id).value.replace(from, to); });
+  $('afi').placeholder = tx().ph;
+  $('ga-w').setAttribute('aria-label', lang === 'en' ? 'Weeks' : 'Sedmice');
+  $('ga-d').setAttribute('aria-label', lang === 'en' ? 'Days' : 'Dani');
+  $('twALbl').textContent = $('ch-mcma').checked ? tx().twOne : tx().twA;
+  document.title = tx().h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  renderTabs(); placeInk(true); notes();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+
+applyHashGA();
+applyLang();
+const start = parseHash().tab;
+select(start >= 0 ? start : 0, false, true);
+placeInk(true);
+new ResizeObserver(() => placeInk(true)).observe(tabsEl);
+document.fonts?.ready.then(() => placeInk(true));
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto). */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+</body>
+</html>
