@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fetalni Doppler</title>
+<meta name="claude:search" content="Kalkulator fetalnog Dopplera: UA PI, MCA PI, CPR, UtA PI i DV s percentilima (FMF 2019, INTERGROWTH-21st, Acharya, Ebbing, Gómez, Kessler), Delphi Doppler kriteriji za FGR, fetalna anemija prema MCA-PSV (Mari 2000) i TAPS kod monohorionskih blizanaca. Ispod su formula i reference.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAA3IAA4AAAAAOBgAAA1xAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGlIbhAAcbAZgAIQ+EQgKzxS6dAuDNgABNgIkA4ZoBCAFhEYHhEwbSyujopj9oigdjL/FXx1wAlexnQcwCW20L3e5YtAXv+svBPpyDmTChMmLt7j6YUEoWaoQjUQLDUUTBmOMzGPbA57+vSTlrIxGve3DRHn+/49++9z7h8ZJizgOcPRpsJa3wggDDzyMWl788r+/ub7AN9wyhlwEqMo6vKhNLfxHe99dEiMQDoRDxgiMKfWtmfk/mUPpGqcj7X+UXcpc2v9NM6lGu96rjV5ag+HKARhAQ4j3//n6nhlpi+SmXbuvrxaWotHal7HS9pzS0AWgCwwtpUO/AHSABOAAGkRyBy8wEAegmJqWoJRbpdiBDcYgmAmXoAWBW1LwV0pbxuYz+LmMUKkSX9cZCEMfAAAxGCJEgIjoIvrikAT5SKmuyFnnsS66hEUIIEYEzjrnvPrrCSDFi0LHaTklEOMA0GoxAMKccw6mV5oF4snreiEAw4OQkCEiBVBWZiVKb+gSJCp+8cvQjMYBiBhlZCJQqqBLEzW1kJrvaiE3WRVPB61jGn0Ulfh4jMFf3xvoJ9189Nqa4KldMrIodc0DsLfd5xEfuRVPOb7cbbWDGGUKF0Y46l29djPWKNtbwzdVJ9ND6HzllwRyol9J7FXrFQsW//fGRGLBAmVTthvmPncFcK8rAqGzJ0+MyQZOeQCcmLA15l2Il1GPmM3V6cXr/VPw6PZ8fMr/zw49iEEawN3T38QHw5wU4QzHmqEPhj6hoTTdyzDt+xNGT71xdTATCYB5qwoA2Ydr0ymC/LY9fCAoAFLrWnqSnYeD9A6POKFWCLC/fgMIAPqjvQAeC2CA7jDFouuBKy+ABx5HTI+/SP1pqZg5XnebWI4V8zu8NW/PO/FufBS/1tFJC6CHFyDKwhThu8D2Hdu8JW87FPnJvQHpAAD/N/5z+288eiQAD+8rd2n0YCoCuAGSnA4Q0lX0SoPF/+Ew0gTrTbfXGZtsMN8C0xw0xiyjzTDWOMcccdQkGxEJKV36TJgyY86GLTv2HDjy5M2HLz/+QoQKEy7SYjMtcco8V0VJkixVuhy58uQrUapMuQpVmrSQkVNSaddBR510tdBOi5wwykS77bfHAbtsccVW3ax20mzb3LTDcYMNcc1pm01xyyDdrSFrmKGGm0yAsIxI5cw9AxUj1ixYsqLnlysnzty5OMRNsACBgkTwohAnWowEseIlSpEtQ6YsxQoUKpKmUp1qNRrUOqxeGzWNVp0168JDo5VWWWq5FZYhOCgBvoF8Qk4BS++wsgOoJYB8AAoNmAzsGGG8XkIIju0akMCKaITYANKA8Y6VAc1BCT5etljyKyFilz7kIsKrbDIGtSYKggxG9hJso2hu0p1joEe+OCiwyIcexFEc3cTGYgHEK7lzlrzdeyIu7lJnXp7dS35QOR9xaVFFUlVVHw6L+hHPKtEXVe2J+AIfNVzUo1W75bmlnviJ0PjqXIoi9OuLyQ2FUVrXY6K5pKAubFnxKPx4Wvm9bEpJ37+ySpxT71U+pVMjp2xXFfFWcXAayWGv0J9nr78RzxCkX88DJ9WP4Xy9ERdmPPUR09zffyNLQhrGamxoYKWo0Lo6RNFX1gO87U7wFKoX/ivaCNVcsioYcjxAGRvnWpIE2IaOoKjGS48PnUXZyABjULFXgBwUO2Cc2D0nqC6qZxV9zcjNsywmfYHQlilSGdElNrRGjymDmlETZ+A4BSt6sc20L+wQSKNzzzXWkzMkCtcglXuvAxHn4QnT8YxEgWpMHFBg487BDKNPt6KjwepFu5VTj8O0CdANkAcmSDTjmmBKmA24604KS6BG5oloKC5HDXdzJqDm/w/LMybHzFRPcJORIxETsIqwUM/+9s+lnX6JAEy3InmW0eyjcwB7RnrGi0Zllce8Ub8cdBMT2NZYcpLR1ufbCAyZGLl5jolI1gxZ15woKx0uMfi2TDGPxx0SRlyhYmEHP6VE2bqYOH8JGdOpRbWYZo9pEwsbQazqWJUhdY0Q/ZcqpZI222MrtJdidNDTa75Yc35YmwELC71KugdkohRFbFEhpFoCJxreKTYbzVc3jXAMH3hyC58sIDsv+/mUTzw7w4UHAfc42MkS6onO+KmTyTVrIegrKyXNTU25KRWs42KB9KSXLQ9xlzWP7qDmBHd6H10ntwkGmra7mtLmADMaZyag8yUf44LWyO8kMALaIQe06HoNx8wHS07gnx01MSzBJgqH9aRoc4AyKnl0utElys6vRYgVNl6vnlmaC9n+Vk5PXpfQbnH2AXLF0urUuHvVqzhY9QoSct8cu60MSrSzjNpA0pCF71Y3hqslwcwutOZvQxwtYKLV3ak1ZbU6d0mgWbdkgzVGoMk7RFYpw2l9GoW1NN+eoiNmsak+lRF+2cIvofVWLumjC22PG238jf1Gji4SscCwsJ0+WHUCRnzNOnH501v9OHbeNtFMEy3h0JGyIHp80zRODoiRkNDxne+572qG2AJEsHUSXPhV7RKZ5RpmQdKTJz3R6kkyY8yeHcXXwzYO63OHZi0WzwywdkAL7olOqS9lifFuJJGPM2hOdjfKXkr8VL9ym2GRGL30YE/qHWRbITu5c8jDAZ2Am2XAO+EDB81C1QLEv73sze7gGDIsusIdCphZFsIijRIYLXxWyS2jYn+q21iwAx070TolvIkGaG8HE9GBHMiMoFPx1WFbmiaBtn+ZuFoxCAYvgTiwg1bt17X6NOTGKnU7XeU7Fy9vdfsk4WosQi/Bq3mKQ8Bsy/ubRrMNdHvWqgNCMi935qsu/TIdAV+0QDNMNNRvEs2dZ22q5qBeqrQT3xJrn+ViyWIohc+o1uvStTlGa3AuL9zN6Ct+9QRragy0nNhddZ3GVM3AIwCc60Whfkia562pOxvtU0SSPqc6yS7jDixhNrcW0ls+IeYsneLMfTaJCTlBXkHEgFBt5pgdUN9SvxTeXFNNsCgTprlEAIHWmBvsT3gz42eHxNiejfLyUOSKGjC7w1Z6NIwS6awsb0+qgKgND4t6T1ealCYz7Vh/TcTqWYy0hlXojjiqXAEG9hV3vWL8NVuB3AW8ueYVG+21oGCVo0tOBJ6Y5yeZVLyVvChEUX54rLQka+z0Gja2ygTOEuxt6PiKL3zhHGc8Pe5R3Rv3cqaG/gKbjec0vDW0Jj/6zgUnqx7xyFHpLe/Iql06zYlto66ie4p61a+tDjBAZuOym+S1aPvMMmK+VCw9IxxbsYjizWmlzdObaIbkJVA3ikhqxU4SoBKeQ+NdpxnFXJdlYbhWu2C08a+asvCd12W5fa0Rdu4suFywWFr2E3HTbxM4LelmF43mWfVpb3cZ0X9PZTICU5MGdD7OHzy7hQQIdV4Intt8URXp5ss/HH0T0YEL0oGzerPrnFQxD57fcuGNJP9N1RzVyCHcx3UMrDr6F1VH/6LqGFbu3PV3CPoH/YP+IvyESOd13WpRLNTOcYybnE0wPZgeTA+muxWj1qq41s5xoKsCg6q4U+8VR50iH8cbiDTr/0lJWqQL9YfuSNGlQf4iJFejRw/3+fjp40fcfekSAAA8AAAOB4HEjH552PhfONxA3EzLLqs1pJIeKV8zht+u/t4/rERTVwZzfbq7t91Wftiwv/+jkcq6psS5pr7V2fskkSpLeuNrd+v/d8QQ0iAAAUjSZcSl/gxi/sUG7EsAdh38NgCA+1/zp9pUQk5WTgoxYJVTAS3uB9n4hDcA2Tq3q1PwMtlLaY3yzJ2IwYn0oBrYye/EtPxwhoKdWOxvLmY320Ev/7DFnbPLCthAvtaxiYzMY7UJil5gOkAgp1CUSv+OFkGb2n3zZXA+nEVWWLWdLZCLlaQ1hOUCQrGhf3JuJ7LvhKSXBswZMQxVTvk9YQQC3OZCUK8g2w9jEEBMjkUTCYDN8RPuIqaxvouhH927WFEu38Vxsf4ugRJVSqgOhSn95Rig1HW/b0ddRPFfry6adabSUVdd+OlCpZWfDjpT8JcvTY5iLdZYfouMTDtfRWQUumnVqLMyMp1dVAfks3iB/AQIECgaH53JNdbprjpMzVzYFc9Dd1xFFBXC7hvOV6iWN2/iGX4I3g47VipPdnnu0X3bUn+bSZ7sMb1yMooEp3lBkRmvRPZky+lVFQhZB+pmms0mMQGjzNd0WQrvSFdBhWXdNC3Hm3XQptWr6GBa540gYbhfvn9x9KInxvaY2rmC/N63AS5OOaHJOs3Wm8iVmxbuXvEgc9JpZ3jy4s1nGi6+MCkFw3flgqbjPlrhikk22CjYuxmq945w1TVK10WKmkISb35bChWNVmrt2iyUKk0H6V7L0DEV02k+KcuWs57sroduM1c4r6R6ti/upY++elukn02KvZ/GMqPae/U30CADVKqaasre2t1m5pk/+0VzU9p6Buw/PAyxxOGrb75HADZCGDFgx94anCWcLHbECHqEjMUzjAibbZFEh646DeIkOOqYrbbZbodVVtvvAAEpZxIjDTfGaGMNUe+lofYRRYxhptP30U48Rw6maLRUYiQQR0o6pEt6pE8GZGi8ZOPcdMtt9+fd2lUBAUmRh6GgXjCTXPRmLDGAkhTuJz3KNU0KpauDAyIk/8Tsatnf1HpC0tjcrWsj4G2CJF1VrS1yFFKToHAA) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --warn-zone:rgb(138 75 15 / .16);
+  --warn-zone-2:rgb(138 75 15 / .07);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+/* Tabs: a second, inked copy of the list sits on top and is clipped to the active tab,
+   so text and background change colour in one motion (clip-path tab technique) */
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{position:relative;width:max-content;min-width:100%;border:1px solid var(--line-strong);background:var(--card)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex}
+.tabs li{flex:1 0 auto}
+.tab{display:block;width:100%;min-height:46px;padding:12px 18px;border:0;background:none;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}
+.tabs ul+ul .tab{color:var(--ink-2)}
+.tabs li+li .tab{border-left:1px solid var(--line)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ink{position:absolute;inset:0;pointer-events:none;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--ease-out)}
+.ink .tab{color:var(--paper);border-left-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sub[hidden]{display:none}
+.fields{display:grid;gap:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.hint.warn{color:var(--warn)}
+/* Gestational age: weeks and days always side by side */
+.ga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.f legend{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;min-height:48px;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;display:flex;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:4px;font-size:14px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer;transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check input:active{transform:scale(.9)}
+
+/* Result: category first and largest, then value and percentile, zone bar, percentile curve */
+.result{position:sticky;top:20px}
+.lbl{font-size:13px;color:var(--ink-2)}
+.top{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.cat.bad{color:var(--warn)}
+.val{margin:0;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.val b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* Zone bar: scale in cm, oligo and poly zones tinted, a pin marks the value; the pin moves with transform only */
+.zbar{margin-top:14px}
+.ztrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field)}
+.ztrack u{position:absolute;top:0;bottom:0;background:var(--warn-zone)}
+.ztrack u.soft{background:var(--warn-zone-2)}
+.ztrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.zpin-clip{position:absolute;inset:-6px -1px;overflow:hidden;pointer-events:none}
+.zpin{position:absolute;inset:0;transform:translateX(calc(var(--p,0) * (100% - 2px)));transition:transform 300ms var(--ease-in-out)}
+.zpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.zscale{position:relative;height:18px;margin-top:6px;font-size:12px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.zscale span{position:absolute;top:0;transform:translateX(-50%)}
+.zscale span:first-child{transform:none}
+.zscale span:last-child{transform:translateX(-100%)}
+.zbar[hidden],.zbar .zpin-clip[hidden]{display:none}
+/* Percentile curve */
+.curve{padding:16px 0 4px;border-bottom:1px solid var(--line)}
+.curve[hidden]{display:none}
+.curve svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.curve .band{fill:var(--ink);opacity:.07}
+.curve .p50{fill:none;stroke:var(--ink);stroke-width:1.5}
+.curve .grid{stroke:var(--line);stroke-width:1}
+.curve text{font:10px system-ui,-apple-system,sans-serif;fill:var(--ink-3)}
+.curve .dot{fill:var(--ink);stroke:var(--paper);stroke-width:2}
+.curve .dot.bad{fill:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 10px;font-size:12px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:18px;height:8px}
+.flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
+.flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
+.flag[hidden]{display:none}
+.rnotes{display:grid;gap:8px;margin-top:14px}
+.rnotes .hint[hidden]{display:none}
+.rnotes .hint{font-size:13.5px;color:var(--ink-2)}
+.rnotes .hint.warn{color:var(--warn)}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+#filled[hidden],.empty[hidden]{display:none}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.cats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:12px 0 0;font-size:14px}
+.cats dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cats dd{margin:0;color:var(--ink-2)}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.wide{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.wide svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.wide p{margin:0}
+.how h3{margin:18px 0 0;font-size:13px;font-weight:500;color:var(--ink-2)}
+.ctxl{margin:8px 0 0;padding-left:18px;display:grid;gap:10px;font-size:14px;color:var(--ink-2);max-width:78ch}
+.ctxl b{font-weight:600;color:var(--ink)}
+.ctxl a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+
+/* Growth calculator additions */
+.sel{width:100%;height:48px;padding:10px 36px 10px 12px;border:1px solid var(--line-strong);border-radius:0;background-color:var(--field);font-size:16px;line-height:1.4;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;transition:border-color 150ms ease}
+.sel:focus{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in.date{position:relative}
+.in.date .dtxt{padding-right:46px;text-align:left;-webkit-appearance:none;appearance:none}
+.in.date .dtxt.bad{color:var(--warn)}
+.in.date input[type=date]{position:absolute;top:0;right:0;bottom:0;flex:none;width:46px;height:100%;min-height:0;margin:0;padding:0;border:0;opacity:0;font-size:16px;cursor:pointer;z-index:1}
+.in.date input[type=date]::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:auto;height:auto;margin:0;padding:0;cursor:pointer}
+.in .cal{position:absolute;top:0;right:0;bottom:0;width:46px;justify-content:center;padding:0;pointer-events:none;color:var(--ink)}
+.in .cal svg{width:18px;height:18px;shape-rendering:crispEdges}
+.catsub{margin:0;font-size:14px;color:var(--ink-2)}
+.catsub:empty{display:none}
+.kv{display:grid;gap:8px;margin:8px 0 0}
+.kv>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.kv dt{font-size:14px;color:var(--ink-2)}
+.kv dd{margin:0;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.kv dd b{font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.znames{display:grid;margin-top:2px;font-size:12px;line-height:1.2;color:var(--ink-2);text-align:center}
+.zbar .lbl{display:block;margin-bottom:12px}
+.curve .p3{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.curve .p10{fill:none;stroke:var(--ink-2);stroke-width:1}
+.curve .link{fill:none;stroke:var(--ink);stroke-width:1;opacity:.55}
+.box{display:grid;gap:6px;padding:12px 14px;border:1px dashed var(--line-strong);font-size:14px;color:var(--ink-2)}
+.box b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.box p{margin:0}
+.checks{display:grid;gap:2px}
+.crit{padding:16px 0 4px}
+.crit h3{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.crit ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.crit li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+.crit li>svg{width:18px;height:18px;margin-top:1px;shape-rendering:crispEdges;color:var(--ink-3)}
+.crit li.y{color:var(--warn);font-weight:600}
+.crit li.y>svg{color:var(--warn)}
+.scan{display:grid;gap:8px;padding-top:14px;border-top:1px solid var(--line)}
+.scan legend{float:left;width:100%;margin:0;font-size:13px;font-weight:600;color:var(--ink)}
+.scan .g{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:10px}
+.scan .g>.w2{grid-column:span 2}
+.scan .in i{padding:0 9px;font-size:13px}
+.btn{min-height:48px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field);font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acts{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;font-size:13px;color:var(--ink-2);text-align:left;padding:6px 8px 6px 0}
+.tbl td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}
+.tbl :is(th,td):not(:first-child){text-align:right}
+.tbl :is(th,td):last-child{padding-right:0}
+.tbl .bad{color:var(--warn);font-weight:600}
+.formula{white-space:pre}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new inputs only fade, fast enough for repeated use */
+.sub:not([hidden]){animation:fade 140ms ease-out}
+/* Notes and warnings slide in from where they are anchored (only when they appear, never on typing) */
+.hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:drop 200ms var(--ease-out)}
+/* Language swap: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:blur(2px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  .ink,.zpin{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs,#cats,#ctxList){filter:none}
+  .check input:active,.seg label:active span{transform:none}
+  .back svg,.thumb{transition:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+
+/* Doppler calculator additions */
+.idx{padding:16px 0 4px}
+.idx+.idx{border-top:1px solid var(--line)}
+.idx h3{margin:0;font-size:14px;font-weight:500;color:var(--ink-2)}
+.idx .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 14px}
+.idx .hd b{font-size:20px;font-weight:600;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.idx .meta{display:flex;flex-wrap:wrap;gap:2px 18px;margin:2px 0 0;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.idx .meta b{font-weight:600;color:var(--ink)}
+.idx .bad,.idx .meta .bad b{color:var(--warn)}
+.idx .zbar{margin:14px 0 12px}
+#indices{border-bottom:1px solid var(--line)}
+.top.bare{border-bottom:0;padding-bottom:4px}
+.ztrack i.dec{width:3px;margin-left:-1px;background:var(--warn)}
+.zscale b{position:absolute;top:0;transform:translateX(-50%);font-weight:600;color:var(--warn)}
+.pick{margin:10px 0 0}
+.pick .seg{min-height:44px}
+.pick .seg span{min-height:42px;padding:0 8px;font-size:13px}
+.curve .cut{fill:none;stroke:var(--ink-2);stroke-width:1;stroke-dasharray:3 3}
+.curve .thin{fill:none;stroke:var(--ink-2);stroke-width:1}
+.curve .dec{fill:none;stroke:var(--warn);stroke-width:2}
+.curve text.tag{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.send{padding:16px 0 0}
+a.btn{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
+.send .hint{margin-top:8px}
+.gl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 32px;margin-top:8px}
+.gl h4{margin:0;font-size:14px;font-weight:600}
+.gl table{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px;line-height:1.45}
+.gl td,.gl th{padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top;text-align:left;color:var(--ink-2)}
+.gl th{width:36%;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.gl .grp{padding:12px 0 6px;font-size:13px;color:var(--ink-2)}
+.how{flex:1}
+#ctxList .hint{margin-top:12px}
+@media (max-width:860px){.gl{grid-template-columns:minmax(0,1fr)}}
+.quad{align-items:end}
+@media (max-width:560px){.wide>svg{display:none}.gl th{width:1%;white-space:nowrap;padding-right:16px}}
+.idx .znames{margin-top:9px}
+</style>
+</head>
+<body data-module="2">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Fetalni Doppler</h1>
+
+    <div class="tabs-scroll enter d2" id="tabsScroll">
+      <div class="tabs" id="tabs">
+        <ul role="tablist" aria-label="Metoda" id="tablist"></ul>
+        <div class="ink" aria-hidden="true"><ul id="inklist"></ul></div>
+      </div>
+    </div>
+
+    <div class="calc">
+      <section class="panel enter d3" role="tabpanel" id="panel">
+        <h2 data-i="inputs">Unos</h2>
+        <div class="fields">
+          <fieldset class="f"><legend data-i="gaLbl">Gestacijska dob</legend>
+            <div class="ga">
+              <label class="in"><input type="text" id="ga-w" inputmode="numeric" maxlength="2" value="32" aria-label="Sedmice"><i data-i="wk">sedm.</i></label>
+              <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" value="0" aria-label="Dani"><i data-i="dd">dana</i></label>
+            </div>
+          </fieldset>
+
+          <!-- FGR Doppler -->
+          <div class="sub fields" id="s-fgr">
+            <div class="quad">
+              <label class="f"><span>UA PI</span><span class="in"><input type="text" id="ua" inputmode="decimal" value="0,98"></span></label>
+              <label class="f"><span>MCA PI</span><span class="in"><input type="text" id="mca" inputmode="decimal" value="1,90"></span></label>
+            </div>
+            <p class="hint" id="cprHint"></p>
+            <div class="quad">
+              <label class="f"><span data-i="uaChart">Krivulja za UA PI</span><select class="sel" id="uaRef"></select></label>
+              <label class="f"><span data-i="mcaChart">Krivulja za MCA i CPR</span><select class="sel" id="mcaRef"></select></label>
+            </div>
+            <label class="f"><span data-i="edfLbl">Dijastolni tok u UA (opciono)</span><select class="sel" id="edf"></select></label>
+            <fieldset class="f"><legend data-i="utLbl">UtA PI (opciono)</legend>
+              <div class="quad">
+                <label class="in"><input type="text" id="utl" inputmode="decimal"><i data-i="left">lijeva</i></label>
+                <label class="in"><input type="text" id="utr" inputmode="decimal"><i data-i="right">desna</i></label>
+              </div>
+              <p class="hint" id="utHint"></p>
+            </fieldset>
+            <label class="f"><span data-i="dvLbl">DV a-val (opciono)</span><select class="sel" id="dva"></select></label>
+            <label class="check"><input type="checkbox" id="dvOn"><span data-i="dvOn">Unosim i DV PIV</span></label>
+            <label class="f" id="dvBox" hidden><span>DV PIV</span><span class="in"><input type="text" id="dv" inputmode="decimal"></span></label>
+          </div>
+
+          <!-- Anaemia -->
+          <div class="sub fields" id="s-ane" hidden>
+            <label class="f"><span>MCA-PSV</span><span class="in"><input type="text" id="psv" inputmode="decimal" value="46"><i>cm/s</i></span></label>
+            <p class="hint" data-i="angle"></p>
+          </div>
+
+          <!-- TAPS -->
+          <div class="sub fields" id="s-taps" hidden>
+            <div class="quad">
+              <label class="f"><span data-i="psvA">MCA-PSV, blizanac A</span><span class="in"><input type="text" id="pa" inputmode="decimal" value="47"><i>cm/s</i></span></label>
+              <label class="f"><span data-i="psvB">MCA-PSV, blizanac B</span><span class="in"><input type="text" id="pb" inputmode="decimal" value="43"><i>cm/s</i></span></label>
+            </div>
+            <label class="f"><span data-i="tapsChart">Referenca za medijan</span><select class="sel" id="tapsRef"></select></label>
+            <fieldset class="f"><legend data-i="clinLbl">Klinički znaci za stadij</legend>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="t-card"><span data-i="tCard"></span></label>
+                <label class="check"><input type="checkbox" id="t-hyd"><span data-i="tHyd"></span></label>
+                <label class="check"><input type="checkbox" id="t-iud"><span data-i="tIud"></span></label>
+              </div>
+            </fieldset>
+            <p class="hint" data-i="angle"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <div class="top" id="top">
+            <span class="lbl" id="catLbl"></span>
+            <p class="cat" id="cat">—</p>
+            <p class="catsub" id="catSub"></p>
+            <dl class="kv" id="kv"></dl>
+            <div class="zbar" id="zA"></div>
+            <div class="zbar" id="zB"></div>
+          </div>
+          <p class="flag" id="flag" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="flagTxt"></span></p>
+          <div class="crit" id="crit" hidden></div>
+          <div id="indices"></div>
+          <div class="curve" id="curve">
+            <span class="lbl" id="curveLbl"></span>
+            <fieldset class="pick" id="pick"><div class="seg" id="pickSeg"></div></fieldset>
+            <svg id="curveSvg" viewBox="0 0 400 220" role="img"></svg>
+            <div class="legend" aria-hidden="true" id="legend"></div>
+          </div>
+          <div class="send" id="send">
+            <a class="btn" id="toRast" href="../rast/index.html"><span data-i="send">Prenesi u Rast</span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></a>
+            <p class="hint" data-i="sendHint"></p>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p id="emptyTxt"></p>
+        </div>
+        <div class="rnotes">
+          <p class="hint warn" id="nUnit" hidden></p>
+          <p class="hint warn" id="nGa" hidden></p>
+          <p class="hint warn" id="nExtra" hidden></p>
+          <p class="hint" id="nInfo" hidden></p>
+          <p class="hint" id="nDef" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <div id="fNote"></div>
+        <dl class="cats" id="cats"></dl>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note wide">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="howIco"></svg>
+        <div class="how">
+          <p id="howTxt"></p>
+          <div>
+            <h3 data-i="ctxLbl">Klinički kontekst</h3>
+            <div id="ctxList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* Every number below was copied by script from podaci/*.csv, which were read from the original papers; see podaci/PROVJERA.md. */
+/* FMF, Ciobanu 2019, Table 2: week (value applies to week + 3 days), p5, p50, p95 */
+const FMF_UA = [[20, 0.955, 1.218, 1.553], [21, 0.939, 1.197, 1.526], [22, 0.922, 1.176, 1.499], [23, 0.906, 1.155, 1.472], [24, 0.889, 1.134, 1.446], [25, 0.871, 1.113, 1.42], [26, 0.854, 1.092, 1.395], [27, 0.836, 1.07, 1.371], [28, 0.818, 1.049, 1.346], [29, 0.8, 1.028, 1.322], [30, 0.782, 1.007, 1.299], [31, 0.763, 0.986, 1.275], [32, 0.744, 0.965, 1.252], [33, 0.725, 0.944, 1.229], [34, 0.706, 0.923, 1.207], [35, 0.687, 0.902, 1.184], [36, 0.668, 0.881, 1.162], [37, 0.649, 0.86, 1.14], [38, 0.63, 0.839, 1.118], [39, 0.61, 0.818, 1.097], [40, 0.591, 0.797, 1.075], [41, 0.572, 0.776, 1.053]];
+const FMF_MCA = [[20, 1.162, 1.486, 1.901], [21, 1.213, 1.54, 1.956], [22, 1.263, 1.595, 2.015], [23, 1.313, 1.651, 2.075], [24, 1.36, 1.705, 2.137], [25, 1.405, 1.757, 2.197], [26, 1.445, 1.805, 2.255], [27, 1.478, 1.848, 2.309], [28, 1.504, 1.883, 2.357], [29, 1.521, 1.909, 2.395], [30, 1.527, 1.924, 2.424], [31, 1.521, 1.926, 2.44], [32, 1.503, 1.915, 2.441], [33, 1.472, 1.889, 2.426], [34, 1.427, 1.848, 2.393], [35, 1.369, 1.791, 2.342], [36, 1.3, 1.718, 2.272], [37, 1.219, 1.632, 2.184], [38, 1.129, 1.532, 2.078], [39, 1.032, 1.421, 1.956], [40, 0.931, 1.302, 1.821], [41, 0.827, 1.177, 1.674]];
+const FMF_CPR = [[20, 0.872, 1.212, 1.686], [21, 0.934, 1.289, 1.78], [22, 0.996, 1.367, 1.877], [23, 1.059, 1.447, 1.977], [24, 1.121, 1.526, 2.079], [25, 1.181, 1.605, 2.18], [26, 1.237, 1.68, 2.281], [27, 1.29, 1.751, 2.378], [28, 1.336, 1.817, 2.471], [29, 1.375, 1.875, 2.557], [30, 1.406, 1.924, 2.634], [31, 1.426, 1.962, 2.7], [32, 1.436, 1.988, 2.753], [33, 1.434, 2, 2.79], [34, 1.419, 1.997, 2.811], [35, 1.392, 1.979, 2.813], [36, 1.353, 1.944, 2.795], [37, 1.301, 1.894, 2.756], [38, 1.239, 1.827, 2.696], [39, 1.167, 1.747, 2.615], [40, 1.086, 1.653, 2.514], [41, 1, 1.547, 2.394]];
+/* Gómez 2008, Table 2: mean uterine artery PI, week, p5, p50, p95 */
+const GOMEZ = [[11, 1.18, 1.79, 2.7], [12, 1.11, 1.68, 2.53], [13, 1.05, 1.58, 2.38], [14, 0.99, 1.49, 2.24], [15, 0.94, 1.41, 2.11], [16, 0.89, 1.33, 1.99], [17, 0.85, 1.27, 1.88], [18, 0.81, 1.2, 1.79], [19, 0.78, 1.15, 1.7], [20, 0.74, 1.1, 1.61], [21, 0.71, 1.05, 1.54], [22, 0.69, 1, 1.47], [23, 0.66, 0.96, 1.41], [24, 0.64, 0.93, 1.35], [25, 0.62, 0.89, 1.3], [26, 0.6, 0.86, 1.25], [27, 0.58, 0.84, 1.21], [28, 0.56, 0.81, 1.17], [29, 0.55, 0.79, 1.13], [30, 0.54, 0.77, 1.1], [31, 0.52, 0.75, 1.06], [32, 0.51, 0.73, 1.04], [33, 0.5, 0.71, 1.01], [34, 0.5, 0.7, 0.99], [35, 0.49, 0.69, 0.97], [36, 0.48, 0.68, 0.95], [37, 0.48, 0.67, 0.94], [38, 0.47, 0.66, 0.92], [39, 0.47, 0.65, 0.91], [40, 0.47, 0.65, 0.9], [41, 0.47, 0.65, 0.89]];
+/* Nine-percentile tables: week, p2.5, p5, p10, p25, p50, p75, p90, p95, p97.5 */
+const ACHARYA = [[19, 0.97, 1.02, 1.08, 1.18, 1.3, 1.44, 1.57, 1.66, 1.74], [20, 0.94, 0.99, 1.04, 1.14, 1.27, 1.4, 1.54, 1.62, 1.7], [21, 0.9, 0.95, 1, 1.1, 1.22, 1.36, 1.49, 1.58, 1.65], [22, 0.87, 0.92, 0.97, 1.07, 1.19, 1.32, 1.46, 1.54, 1.62], [23, 0.84, 0.89, 0.94, 1.04, 1.15, 1.29, 1.42, 1.5, 1.58], [24, 0.81, 0.86, 0.91, 1, 1.12, 1.25, 1.38, 1.47, 1.55], [25, 0.78, 0.83, 0.88, 0.97, 1.09, 1.22, 1.35, 1.44, 1.51], [26, 0.76, 0.8, 0.85, 0.94, 1.06, 1.19, 1.32, 1.41, 1.48], [27, 0.73, 0.77, 0.82, 0.92, 1.03, 1.16, 1.29, 1.38, 1.45], [28, 0.71, 0.75, 0.8, 0.89, 1, 1.13, 1.26, 1.35, 1.43], [29, 0.68, 0.72, 0.77, 0.86, 0.98, 1.1, 1.23, 1.32, 1.4], [30, 0.66, 0.7, 0.75, 0.84, 0.95, 1.08, 1.21, 1.29, 1.37], [31, 0.64, 0.68, 0.73, 0.82, 0.93, 1.05, 1.18, 1.27, 1.35], [32, 0.62, 0.66, 0.7, 0.79, 0.9, 1.03, 1.16, 1.25, 1.32], [33, 0.6, 0.64, 0.68, 0.77, 0.88, 1.01, 1.14, 1.22, 1.3], [34, 0.58, 0.62, 0.66, 0.75, 0.86, 0.99, 1.12, 1.2, 1.28], [35, 0.56, 0.6, 0.64, 0.73, 0.84, 0.97, 1.09, 1.18, 1.26], [36, 0.54, 0.58, 0.63, 0.71, 0.82, 0.95, 1.07, 1.16, 1.24], [37, 0.53, 0.56, 0.61, 0.69, 0.8, 0.93, 1.05, 1.14, 1.22], [38, 0.51, 0.55, 0.59, 0.68, 0.78, 0.91, 1.04, 1.12, 1.2], [39, 0.49, 0.53, 0.57, 0.66, 0.76, 0.89, 1.02, 1.1, 1.18], [40, 0.48, 0.51, 0.56, 0.64, 0.75, 0.87, 1, 1.09, 1.17], [41, 0.47, 0.5, 0.54, 0.63, 0.73, 0.85, 0.98, 1.07, 1.15]];
+const EBBING_MCA = [[21, 1.12, 1.18, 1.26, 1.41, 1.6, 1.82, 2.04, 2.19, 2.33], [22, 1.18, 1.25, 1.33, 1.49, 1.69, 1.92, 2.15, 2.3, 2.45], [23, 1.24, 1.32, 1.41, 1.57, 1.78, 2.01, 2.25, 2.41, 2.56], [24, 1.31, 1.38, 1.47, 1.64, 1.86, 2.1, 2.35, 2.52, 2.67], [25, 1.36, 1.44, 1.54, 1.71, 1.94, 2.19, 2.45, 2.62, 2.78], [26, 1.42, 1.5, 1.6, 1.78, 2.01, 2.26, 2.53, 2.71, 2.87], [27, 1.46, 1.55, 1.65, 1.83, 2.06, 2.33, 2.6, 2.78, 2.95], [28, 1.5, 1.58, 1.69, 1.88, 2.11, 2.38, 2.66, 2.84, 3.01], [29, 1.53, 1.61, 1.71, 1.91, 2.15, 2.42, 2.7, 2.88, 3.05], [30, 1.54, 1.62, 1.73, 1.92, 2.16, 2.44, 2.72, 2.9, 3.07], [31, 1.54, 1.62, 1.73, 1.92, 2.16, 2.43, 2.71, 2.9, 3.07], [32, 1.52, 1.61, 1.71, 1.9, 2.14, 2.41, 2.69, 2.87, 3.04], [33, 1.49, 1.58, 1.68, 1.87, 2.1, 2.37, 2.64, 2.82, 2.98], [34, 1.45, 1.53, 1.63, 1.81, 2.04, 2.3, 2.57, 2.74, 2.9], [35, 1.39, 1.47, 1.56, 1.74, 1.96, 2.21, 2.47, 2.64, 2.8], [36, 1.32, 1.39, 1.48, 1.65, 1.86, 2.11, 2.36, 2.52, 2.67], [37, 1.23, 1.3, 1.39, 1.55, 1.75, 1.98, 2.22, 2.38, 2.52], [38, 1.14, 1.2, 1.29, 1.44, 1.63, 1.85, 2.07, 2.22, 2.36], [39, 1.04, 1.1, 1.18, 1.32, 1.49, 1.7, 1.91, 2.05, 2.18]];
+const EBBING_CPR = [[21, 0.82, 0.9, 1, 1.18, 1.41, 1.67, 1.94, 2.11, 2.27], [22, 0.9, 0.98, 1.09, 1.28, 1.52, 1.79, 2.07, 2.25, 2.42], [23, 0.98, 1.07, 1.18, 1.38, 1.63, 1.92, 2.2, 2.39, 2.56], [24, 1.06, 1.16, 1.27, 1.48, 1.74, 2.04, 2.33, 2.52, 2.7], [25, 1.14, 1.24, 1.36, 1.58, 1.85, 2.15, 2.46, 2.65, 2.83], [26, 1.22, 1.32, 1.45, 1.67, 1.95, 2.26, 2.58, 2.78, 2.96], [27, 1.3, 1.4, 1.53, 1.76, 2.05, 2.37, 2.69, 2.9, 3.08], [28, 1.37, 1.47, 1.6, 1.84, 2.14, 2.46, 2.79, 3, 3.19], [29, 1.42, 1.53, 1.67, 1.91, 2.21, 2.55, 2.88, 3.09, 3.29], [30, 1.47, 1.58, 1.72, 1.97, 2.28, 2.62, 2.95, 3.17, 3.37], [31, 1.51, 1.62, 1.76, 2.01, 2.32, 2.67, 3.01, 3.23, 3.43], [32, 1.53, 1.64, 1.78, 2.04, 2.35, 2.7, 3.05, 3.27, 3.47], [33, 1.53, 1.65, 1.79, 2.05, 2.36, 2.72, 3.07, 3.29, 3.49], [34, 1.52, 1.63, 1.78, 2.04, 2.35, 2.71, 3.06, 3.29, 3.49], [35, 1.49, 1.6, 1.74, 2, 2.32, 2.68, 3.03, 3.26, 3.46], [36, 1.44, 1.55, 1.69, 1.95, 2.27, 2.62, 2.97, 3.2, 3.41], [37, 1.37, 1.48, 1.62, 1.88, 2.19, 2.54, 2.89, 3.12, 3.33], [38, 1.29, 1.4, 1.53, 1.78, 2.09, 2.44, 2.79, 3.01, 3.22], [39, 1.19, 1.29, 1.43, 1.67, 1.97, 2.31, 2.66, 2.88, 3.09]];
+const KESSLER = [[21, 0.27, 0.32, 0.38, 0.47, 0.57, 0.68, 0.77, 0.83, 0.88], [22, 0.28, 0.32, 0.38, 0.47, 0.57, 0.68, 0.77, 0.83, 0.88], [23, 0.28, 0.32, 0.38, 0.47, 0.57, 0.68, 0.77, 0.83, 0.88], [24, 0.27, 0.32, 0.38, 0.47, 0.57, 0.68, 0.77, 0.83, 0.88], [25, 0.27, 0.32, 0.37, 0.47, 0.57, 0.67, 0.77, 0.83, 0.88], [26, 0.27, 0.31, 0.37, 0.46, 0.57, 0.67, 0.77, 0.82, 0.87], [27, 0.26, 0.31, 0.36, 0.46, 0.56, 0.67, 0.76, 0.82, 0.87], [28, 0.26, 0.31, 0.36, 0.45, 0.56, 0.66, 0.76, 0.81, 0.86], [29, 0.25, 0.3, 0.35, 0.45, 0.55, 0.65, 0.75, 0.81, 0.86], [30, 0.25, 0.29, 0.35, 0.44, 0.54, 0.65, 0.74, 0.8, 0.85], [31, 0.24, 0.28, 0.34, 0.43, 0.53, 0.64, 0.73, 0.79, 0.84], [32, 0.23, 0.28, 0.33, 0.42, 0.53, 0.63, 0.73, 0.78, 0.83], [33, 0.22, 0.27, 0.32, 0.41, 0.52, 0.62, 0.72, 0.77, 0.82], [34, 0.21, 0.26, 0.31, 0.4, 0.51, 0.61, 0.71, 0.76, 0.81], [35, 0.2, 0.25, 0.3, 0.39, 0.5, 0.6, 0.7, 0.75, 0.8], [36, 0.19, 0.24, 0.29, 0.38, 0.49, 0.59, 0.69, 0.74, 0.79], [37, 0.18, 0.23, 0.28, 0.37, 0.48, 0.58, 0.67, 0.73, 0.78], [38, 0.17, 0.22, 0.27, 0.36, 0.46, 0.57, 0.66, 0.72, 0.77], [39, 0.16, 0.21, 0.26, 0.35, 0.45, 0.56, 0.65, 0.71, 0.76]];
+/* Klaritsch 2009: week, median MCA-PSV (cm/s) in uncomplicated MCDA twins */
+const KLARITSCH = [[15, 25.4], [16, 24.5], [17, 24.01], [18, 23.9], [19, 24.14], [20, 24.68], [21, 25.52], [22, 26.61], [23, 27.94], [24, 29.48], [25, 31.21], [26, 33.1], [27, 35.11], [28, 37.22], [29, 39.39], [30, 41.58], [31, 43.74], [32, 45.83], [33, 47.8], [34, 49.61], [35, 51.2], [36, 52.52], [37, 53.52]];
+
+const REF = {
+  bhide: ['Bhide A et al. ISUOG Practice Guidelines (updated): use of Doppler velocimetry in obstetrics. Ultrasound Obstet Gynecol 2021.', 'https://doi.org/10.1002/uog.23698'],
+  lees: ['Lees CC et al. ISUOG Practice Guidelines: diagnosis and management of small-for-gestational-age fetus and fetal growth restriction. Ultrasound Obstet Gynecol 2020.', 'https://doi.org/10.1002/uog.22134'],
+  gordijn: ['Gordijn SJ et al. Consensus definition of fetal growth restriction: a Delphi procedure. Ultrasound Obstet Gynecol 2016.', 'https://doi.org/10.1002/uog.15884'],
+  smfm52: ['SMFM, Martins JG et al. Consult Series #52: Diagnosis and management of fetal growth restriction. Am J Obstet Gynecol 2020.', 'https://doi.org/10.1016/j.ajog.2020.05.010'],
+  ciobanu: ['Ciobanu A et al. Fetal Medicine Foundation reference ranges for umbilical artery and middle cerebral artery pulsatility index and cerebroplacental ratio. Ultrasound Obstet Gynecol 2019.', 'https://doi.org/10.1002/uog.20157'],
+  drukker: ['Drukker L et al. International gestational age-specific centiles for umbilical artery Doppler indices: a longitudinal prospective cohort study of the INTERGROWTH-21st Project. Am J Obstet Gynecol 2020.', 'https://doi.org/10.1016/j.ajog.2020.01.012'],
+  acharya: ['Acharya G et al. Reference ranges for serial measurements of umbilical artery Doppler indices in the second half of pregnancy. Am J Obstet Gynecol 2005.', 'https://doi.org/10.1016/j.ajog.2004.09.019'],
+  ebbing: ['Ebbing C et al. Middle cerebral artery blood flow velocities and pulsatility index and the cerebroplacental pulsatility ratio: longitudinal reference ranges and terms for serial measurements. Ultrasound Obstet Gynecol 2007.', 'https://doi.org/10.1002/uog.4088'],
+  gomez: ['Gómez O et al. Reference ranges for uterine artery mean pulsatility index at 11–41 weeks of gestation. Ultrasound Obstet Gynecol 2008.', 'https://doi.org/10.1002/uog.5315'],
+  kessler: ['Kessler J et al. Longitudinal reference ranges for ductus venosus flow velocities and waveform indices. Ultrasound Obstet Gynecol 2006.', 'https://doi.org/10.1002/uog.3857'],
+  mari: ['Mari G et al. Noninvasive diagnosis by Doppler ultrasonography of fetal anemia due to maternal red-cell alloimmunization. N Engl J Med 2000.', 'https://doi.org/10.1056/NEJM200001063420102'],
+  smfm8: ['SMFM, Mari G et al. Clinical Guideline #8: The fetus at risk for anemia: diagnosis and management. Am J Obstet Gynecol 2015.', 'https://doi.org/10.1016/j.ajog.2015.01.059'],
+  klaritsch: ['Klaritsch P et al. Reference ranges for middle cerebral artery peak systolic velocity in monochorionic diamniotic twins: a longitudinal study. Ultrasound Obstet Gynecol 2009.', 'https://doi.org/10.1002/uog.6436'],
+  khalil: ['Khalil A et al. Consensus diagnostic criteria and monitoring of twin anemia–polycythemia sequence: Delphi procedure. Ultrasound Obstet Gynecol 2020.', 'https://doi.org/10.1002/uog.21882'],
+  slaghekke: ['Slaghekke F et al. Twin anemia-polycythemia sequence: diagnostic criteria, classification, perinatal management and outcome. Fetal Diagn Ther 2010.', 'https://doi.org/10.1159/000304512'],
+  tollenaar: ['Tollenaar LSA et al. Improved prediction of twin anemia–polycythemia sequence by delta middle cerebral artery peak systolic velocity: new antenatal classification system. Ultrasound Obstet Gynecol 2019.', 'https://doi.org/10.1002/uog.20096']
+};
+
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Fetalni Doppler',
+    tabs: ['FGR Doppler', 'Anemija (MCA-PSV)', 'MK blizanci (TAPS)'],
+    inputs: 'Unos', gaLbl: 'Gestacijska dob', wk: 'sedm.', dd: 'dana', result: 'Rezultat',
+    uaChart: 'Krivulja za UA PI', mcaChart: 'Krivulja za MCA i CPR', edfLbl: 'Dijastolni tok u UA (opciono)',
+    edf: ['Nije unesen', 'Prisutan', 'Odsutan (AEDF)', 'Reverzan (REDF)'], utLbl: 'UtA PI (opciono)', left: 'lijeva', right: 'desna',
+    utHint: 'Srednji PI se računa iz obje arterije.', utOne: 'Unesite PI obje arterije za srednji PI.', utMean: v => `Srednji PI: ${v}`,
+    utTv: 'Od 11. do 14. sedmice krivulja važi za transvaginalno mjerenje.', utTa: 'Od 15. sedmice krivulja važi za transabdominalno mjerenje.',
+    dvLbl: 'DV a-val (opciono)', dva: ['Nije unesen', 'Pozitivan', 'Odsutan', 'Reverzan'], dvOn: 'Unosim i DV PIV',
+    cpr: v => `CPR = MCA PI / UA PI = ${v}`, cprNo: 'CPR = MCA PI / UA PI, računa se kad su unesena oba indeksa.',
+    angle: 'Ugao insonacije što bliže 0°.', psvA: 'MCA-PSV, blizanac A', psvB: 'MCA-PSV, blizanac B', tapsChart: 'Referenca za medijan',
+    tref: { mari: 'Mari 2000 (jednoplodni)', klar: 'Klaritsch 2009 (MCDA)' },
+    clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda',
+    fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
+    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    dec: ',', send: 'Prenesi u Rast', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
+    emp: ['Unesite gestacijsku dob i najmanje jedan Doppler nalaz.', 'Unesite gestacijsku dob (18+0 do 40+0) i MCA-PSV.', 'Unesite gestacijsku dob i MCA-PSV oba blizanca.'],
+    unit: s => `Provjerite unos: ${s}.`, unitPsv: 'MCA-PSV se unosi u cm/s.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.',
+    outIdx: (n, r) => `Van raspona krivulje ${n} (${r})`, outPsv: (n, r) => `Gestacijska dob je izvan raspona reference ${n} (${r}), pa se MoM ne računa.`, outKlar: 'Za 15+0 do 17+6 može se izabrati Klaritsch 2009.',
+    idx: { ua: 'UA PI', mca: 'MCA PI', cpr: 'CPR', uta: 'UtA PI, srednji', dv: 'DV PIV' }, z3: ['< 5. p', '5–95. p', '> 95. p'],
+    sumLbl: 'Doppler kriteriji za FGR (Delphi)', sum: ['Nijedan nije ispunjen', 'Kriterij je ispunjen', 'Nema podatka za kriterije'], early: 'rani oblik, < 32+0', late: 'kasni oblik, ≥ 32+0',
+    solo: 'Samostalni kriterij', comboE: 'Uz AC ili EFW < 10. p', comboL: 'Jedan od tri kriterija (potrebna su najmanje dva)',
+    c: { aedf: 'AEDF/REDF u UA', uta: 'UtA PI > 95. p', ua: 'UA PI > 95. p', cpr: 'CPR < 5. p', unk: 'nema podatka' }, aedfUa: 'računa se i AEDF/REDF',
+    bio: 'Dijagnoza FGR traži i biometriju (EFW, AC) iz kalkulatora rasta.', bioSolo: 'AEDF/REDF je kod ranog oblika samostalan kriterij; za ostale je potrebna i biometrija (EFW, AC) iz kalkulatora rasta.',
+    dvFlag: s => `DV a-val: ${s}. Nije Delphi kriterij, ali ulazi u ISUOG preporuke za vrijeme poroda (tabela u kliničkom kontekstu).`,
+    edfFlag: s => `UA dijastolni tok: ${s}. Vidi ISUOG i SMFM preporuke u tabeli u kliničkom kontekstu.`, dvaW: ['', '', 'odsutan', 'reverzan'], edfW: ['', '', 'odsutan', 'reverzan'],
+    curveIdx: (i, n) => `${i} prema sedmicama, ${n}`, l50: '50. p', lband: 'raspon 5–95. p',
+    aneLbl: 'Procjena prema MCA-PSV', ane: ['Bez znakova anemije', 'Zona blage anemije', 'Zona umjerene anemije', 'Zona teške anemije'], aneZ: ['bez znakova', 'blaga', 'umjerena', 'teška'],
+    mom: 'MCA-PSV', med: 'Medijan', p15: 'Prag odluke (1,5 MoM)', aneBar: 'Položaj prema MoM, prag odluke je 1,5',
+    aneAct: 'MCA-PSV je na pragu kliničke odluke od 1,5 MoM ili iznad njega. SMFM #8: kod > 1,5 MoM razmotriti kordocentezu uz pripremu za intrauterinu transfuziju.',
+    aneMild: 'Zona 1,29–1,49 MoM nema kliničku akciju; prag odluke je 1,5 MoM.', aneNone: 'Prag kliničke odluke je 1,5 MoM (SMFM #8).',
+    curvePsv: n => `MCA-PSV (cm/s) prema sedmicama, ${n}`, lmed: 'medijan (1,0 MoM)', ldec: '1,5 MoM, prag odluke', lcut: '1,29 i 1,55 MoM', lcutT: '0,8 MoM', ldecT: '1,5 MoM',
+    tapsLbl: 'Delphi kriterij za TAPS (Khalil 2020)', taps: ['Kriterij nije ispunjen', 'Kriterij je ispunjen'], tapsIud: 'Smrt ploda', twin: s => `Blizanac ${s}`, delta: 'Razlika (ΔMoM)', stage: 'Stadij (Slaghekke 2010)', st: n => `Stadij ${n}`, stNo: 'nema',
+    donor: s => `Blizanac ${s} ima viši MCA-PSV (mogući donor).`, tapsZ: ['policitemija', '', 'anemija'], tapsBar: s => `Blizanac ${s}, položaj prema MoM`,
+    dTitle: 'Delphi (dovoljan je jedan)', oTitle: 'Drugi kriteriji, za poređenje', t: { d1: 'Jedan blizanac ≥ 1,5 MoM i drugi ≤ 0,8 MoM', d2: 'Razlika ≥ 1,0 MoM', k1: 'Klasični: donor > 1,5 i recipijent < 1,0 MoM', k2: 'ΔMoM > 0,5 (Tollenaar 2019)' },
+    tapsTwo: 'Dijagnozu potvrditi s dva uzastopna nalaza. Kontrole svake 2 sedmice, nakon dijagnoze sedmično.', stNone: 'Delphi kriterij je ispunjen, ali vrijednosti ne zadovoljavaju pragove za stadij 1 ni 2 po Slaghekke.',
+    stClin: 'Označeni klinički znaci ne mijenjaju stadij, jer MCA-PSV kriteriji za TAPS nisu ispunjeni.', stIud: 'Stadij 5 važi kad je smrti ploda prethodio TAPS.', klass: 'Delphi kriterij nije ispunjen, ali klasični jeste; stadij je naveden prema klasičnom.',
+    early18: 'Prije 18. sedmice jednoplodne reference daju lažno pozitivne nalaze kod MCDA blizanaca (Klaritsch 2009).',
+    how: ['Mjeriti u fetalnom mirovanju, bez disajnih pokreta. MCA: proksimalna trećina, blizu Willisovog kruga, bez pritiska na glavicu. Koriste se samo PI indeksi. Promjena krivulje mijenja percentil, pa kontrole pratiti na istoj krivulji.', 'MCA-PSV se mjeri u proksimalnoj trećini arterije, u fetalnom mirovanju, uz ugao insonacije što bliže 0° i bez korekcije ugla.', 'Važi za monohorionske diamnijske blizance. MCA-PSV oba blizanca mjeriti na istom pregledu, uz ugao insonacije što bliže 0°.'],
+    ctx1: {
+      note: 'Pregled preporuka iz smjernica. Kalkulator ne preporučuje vrijeme poroda.',
+      is: 'ISUOG 2020 (Lees)', isE: 'Rani FGR', isL: 'Kasni FGR', sm: 'SMFM #52 (2020)',
+      isRows: [['24+0–25+6', 'individualna odluka'], ['26+0–28+6', 'porođaj ako je DV a-val na ili ispod nulte linije ili STV < 2,6 ms'], ['29+0–31+6', 'porođaj ako je DV a-val na ili ispod nulte linije ili STV < 3,0 ms'], ['32+0–33+6', 'porođaj ako je REDF u UA ili STV < 3,5 ms (dozvoljeno od 30+0)'], ['≥ 34+0', 'porođaj ako je AEDF u UA ili STV < 4,5 ms (dozvoljeno od 32+0)']],
+      isRowsL: [['36+0–37+6', 'UA PI > 95. p ili AC/EFW < 3. p'], ['38+0–39+0', 'znaci cerebralne redistribucije (CPR, MCA) ili drugo obilježje FGR']],
+      isN: 'U bilo kojoj dobi od 26+0: ponavljane spontane deceleracije, biofizički profil ≤ 4 ili indikacija majke.',
+      smRows: [['38–39 sedmica', 'EFW 3.–10. p uz uredan UA Doppler (2C)'], ['37 sedmica', 'UA PI > 95. p bez AEDF/REDF, ili EFW < 3. p (1B)'], ['33–34 sedmice', 'AEDF u UA (1B)'], ['30–32 sedmice', 'REDF u UA (1B)']],
+      smN: 'DV, MCA i UtA Doppler se ne preporučuju za rutinsko vođenje FGR (2B).'
+    },
+    ctx2: [['Prag odluke', 'MCA-PSV > 1,5 MoM je prag za kordocentezu i pripremu intrauterine transfuzije; niže zone su opisne.', ['smfm8']], ['Tačnost', 'osjetljivost za umjerenu i tešku anemiju bila je 100 %, uz 12 % lažno pozitivnih nalaza.', ['mari']]],
+    ctx3: [['Dijagnoza', 'Delphi 2020: anemični blizanac ≥ 1,5 MoM i policitemični ≤ 0,8 MoM, ili razlika ≥ 1,0 MoM.', ['khalil']], ['Praćenje', 'MCA-PSV svake 2 sedmice kod monohorionskih blizanaca, nakon dijagnoze sedmično.', ['khalil']], ['Referenca', 'od 18. do 37. sedmice vrijednosti MCDA blizanaca uporedive su s jednoplodnim; prije 18. sedmice su više.', ['klaritsch']], ['Stadij', '1: donor > 1,5 i recipijent < 1,0 MoM. 2: donor > 1,7 i recipijent < 0,8 MoM. 3: stadij 1 ili 2 uz srčanu ugroženost donora. 4: hidrops donora. 5: smrt jednog ili oba ploda.', ['slaghekke']]],
+    f: {
+      fgr: 'CPR = MCA PI / UA PI\nMoM = vrijednost / medijan za GA', ane: 'medijan = e^(2,31 + 0,04643·GA)\nMoM = MCA-PSV / medijan', taps: 'MoM = MCA-PSV / medijan za GA\nΔMoM = viši MoM − niži MoM',
+      fmf: 'FMF (Ciobanu 2019): Tabela 2, vrijednosti na sredini sedmice. Log₁₀ medijana i SD interpolirani su linearno po danima; z = (log₁₀ y − log₁₀ medijan) / SD. Rad ne navodi koeficijente modela.',
+      ig: 'INTERGROWTH-21st (Drukker 2020): jednadžbe za λ, μ i σ iz Tabele 6, na dan; z = [e^((y − μ)·λ/σ) − 1] / λ.',
+      ach: 'Acharya 2005: Tabela II, interpolacija po danima, zatim između percentilnih kolona (2,5. do 97,5.).', ebb: 'Ebbing 2007: Tabela 3 (MCA PI) i Tabela 5 (CPR), interpolacija po danima, zatim između percentilnih kolona (2,5. do 97,5.).',
+      rest: 'UtA: Gómez 2008, Tabela 2, interpolacija u ln prostoru. DV PIV: Kessler 2006, Tabela 4. Izvan raspona krivulje percentil se ne računa.',
+      mari: 'GA u sedmicama, raspon 18+0 do 40+0. Tekst rada navodi koeficijent 0,046, ali samo 0,04643 daje vrijednosti iz Tabele 3 istog rada (do 0,1 cm/s).',
+      klar: 'Klaritsch 2009: medijan MCA-PSV kod nekomplikovanih MCDA blizanaca, interpolacija po danima, raspon 15+0 do 37+0.'
+    },
+    rangeT: 'raspon', anD: [['< 1,29 MoM', 'bez znakova anemije'], ['1,29–1,49', 'blaga, bez kliničke akcije'], ['1,50–1,54', 'umjerena, prag odluke'], ['≥ 1,55 MoM', 'teška']]
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Fetal Doppler',
+    tabs: ['FGR Doppler', 'Anemia (MCA-PSV)', 'MC twins (TAPS)'],
+    inputs: 'Input', gaLbl: 'Gestational age', wk: 'wk', dd: 'days', result: 'Result',
+    uaChart: 'Chart for UA PI', mcaChart: 'Chart for MCA and CPR', edfLbl: 'UA end-diastolic flow (optional)',
+    edf: ['Not entered', 'Present', 'Absent (AEDF)', 'Reversed (REDF)'], utLbl: 'UtA PI (optional)', left: 'left', right: 'right',
+    utHint: 'The mean PI is computed from both arteries.', utOne: 'Enter the PI of both arteries to get the mean PI.', utMean: v => `Mean PI: ${v}`,
+    utTv: 'At 11–14 weeks the chart applies to transvaginal measurement.', utTa: 'From 15 weeks the chart applies to transabdominal measurement.',
+    dvLbl: 'DV a-wave (optional)', dva: ['Not entered', 'Positive', 'Absent', 'Reversed'], dvOn: 'I also enter the DV PIV',
+    cpr: v => `CPR = MCA PI / UA PI = ${v}`, cprNo: 'CPR = MCA PI / UA PI, computed once both indices are entered.',
+    angle: 'Keep the angle of insonation as close to 0° as possible.', psvA: 'MCA-PSV, twin A', psvB: 'MCA-PSV, twin B', tapsChart: 'Reference for the median',
+    tref: { mari: 'Mari 2000 (singletons)', klar: 'Klaritsch 2009 (MCDA)' },
+    clinLbl: 'Clinical signs for staging', tCard: 'Cardiac compromise of the donor: AEDF/REDF in the UA, pulsatile umbilical vein, raised PI or reversed flow in the DV', tHyd: 'Hydrops of the donor', tIud: 'Demise of one or both fetuses',
+    fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
+    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    dec: '.', send: 'Transfer to Growth', sendHint: 'Opens the FGR assessment in the growth calculator with these Doppler findings. Nothing is saved.',
+    emp: ['Enter the gestational age and at least one Doppler finding.', 'Enter the gestational age (18+0 to 40+0) and the MCA-PSV.', 'Enter the gestational age and the MCA-PSV of both twins.'],
+    unit: s => `Check the input: ${s}.`, unitPsv: 'MCA-PSV is entered in cm/s.', gaBad: 'Gestational age: weeks 10–44, days 0–6.', gaNone: 'Enter the gestational age.',
+    outIdx: (n, r) => `Outside the range of ${n} (${r})`, outPsv: (n, r) => `Gestational age is outside the range of ${n} (${r}), so the MoM is not computed.`, outKlar: 'For 15+0 to 17+6 you can choose Klaritsch 2009.',
+    idx: { ua: 'UA PI', mca: 'MCA PI', cpr: 'CPR', uta: 'UtA PI, mean', dv: 'DV PIV' }, z3: ['< 5th p', '5th–95th p', '> 95th p'],
+    sumLbl: 'Doppler criteria for FGR (Delphi)', sum: ['None met', 'Criterion met', 'No data for the criteria'], early: 'early form, < 32+0', late: 'late form, ≥ 32+0',
+    solo: 'Solitary criterion', comboE: 'Together with AC or EFW < 10th p', comboL: 'One of three criteria (at least two are needed)',
+    c: { aedf: 'AEDF/REDF in the UA', uta: 'UtA PI > 95th p', ua: 'UA PI > 95th p', cpr: 'CPR < 5th p', unk: 'no data' }, aedfUa: 'AEDF/REDF also counts',
+    bio: 'The diagnosis of FGR also needs biometry (EFW, AC) from the growth calculator.', bioSolo: 'In the early form AEDF/REDF is a solitary criterion; the others also need biometry (EFW, AC) from the growth calculator.',
+    dvFlag: s => `DV a-wave: ${s}. Not a Delphi criterion, but part of the ISUOG advice on timing of delivery (table under Clinical context).`,
+    edfFlag: s => `UA end-diastolic flow: ${s}. See the ISUOG and SMFM advice in the table under Clinical context.`, dvaW: ['', '', 'absent', 'reversed'], edfW: ['', '', 'absent', 'reversed'],
+    curveIdx: (i, n) => `${i} by week, ${n}`, l50: '50th p', lband: '5th–95th p range',
+    aneLbl: 'Assessment by MCA-PSV', ane: ['No sign of anemia', 'Mild anemia zone', 'Moderate anemia zone', 'Severe anemia zone'], aneZ: ['no sign', 'mild', 'moderate', 'severe'],
+    mom: 'MCA-PSV', med: 'Median', p15: 'Decision threshold (1.5 MoM)', aneBar: 'Position by MoM, the decision threshold is 1.5',
+    aneAct: 'MCA-PSV is at or above the 1.5 MoM clinical decision threshold. SMFM #8: above 1.5 MoM consider fetal blood sampling with preparation for intrauterine transfusion.',
+    aneMild: 'The 1.29–1.49 MoM zone carries no clinical action; the decision threshold is 1.5 MoM.', aneNone: 'The clinical decision threshold is 1.5 MoM (SMFM #8).',
+    curvePsv: n => `MCA-PSV (cm/s) by week, ${n}`, lmed: 'median (1.0 MoM)', ldec: '1.5 MoM, decision threshold', lcut: '1.29 and 1.55 MoM', lcutT: '0.8 MoM', ldecT: '1.5 MoM',
+    tapsLbl: 'Delphi criterion for TAPS (Khalil 2020)', taps: ['Criterion not met', 'Criterion met'], tapsIud: 'Fetal demise', twin: s => `Twin ${s}`, delta: 'Difference (ΔMoM)', stage: 'Stage (Slaghekke 2010)', st: n => `Stage ${n}`, stNo: 'none',
+    donor: s => `Twin ${s} has the higher MCA-PSV (possible donor).`, tapsZ: ['polycythemia', '', 'anemia'], tapsBar: s => `Twin ${s}, position by MoM`,
+    dTitle: 'Delphi (one is enough)', oTitle: 'Other criteria, for comparison', t: { d1: 'One twin ≥ 1.5 MoM and the other ≤ 0.8 MoM', d2: 'Difference ≥ 1.0 MoM', k1: 'Classic: donor > 1.5 and recipient < 1.0 MoM', k2: 'ΔMoM > 0.5 (Tollenaar 2019)' },
+    tapsTwo: 'Confirm the diagnosis with two consecutive findings. Follow-up every 2 weeks, weekly after diagnosis.', stNone: 'The Delphi criterion is met, but the values do not reach the Slaghekke thresholds for stage 1 or 2.',
+    stClin: 'The marked clinical signs do not change the stage, because the MCA-PSV criteria for TAPS are not met.', stIud: 'Stage 5 applies when the demise was preceded by TAPS.', klass: 'The Delphi criterion is not met, but the classic one is; the stage follows the classic one.',
+    early18: 'Before 18 weeks singleton references give false positives in MCDA twins (Klaritsch 2009).',
+    how: ['Measure during fetal quiescence, without breathing movements. MCA: proximal third, close to the circle of Willis, without pressure on the head. Only PI is used. Changing the chart changes the percentile, so follow up on the same chart.', 'Measure the MCA-PSV in the proximal third of the artery, during fetal quiescence, with the angle of insonation as close to 0° as possible and no angle correction.', 'Applies to monochorionic diamniotic twins. Measure the MCA-PSV of both twins at the same scan, with the angle of insonation as close to 0° as possible.'],
+    ctx1: {
+      note: 'A summary of guideline advice. The calculator does not recommend a time of delivery.',
+      is: 'ISUOG 2020 (Lees)', isE: 'Early FGR', isL: 'Late FGR', sm: 'SMFM #52 (2020)',
+      isRows: [['24+0–25+6', 'individual decision'], ['26+0–28+6', 'deliver if the DV a-wave is at or below baseline or STV < 2.6 ms'], ['29+0–31+6', 'deliver if the DV a-wave is at or below baseline or STV < 3.0 ms'], ['32+0–33+6', 'deliver if REDF in the UA or STV < 3.5 ms (permitted from 30+0)'], ['≥ 34+0', 'deliver if AEDF in the UA or STV < 4.5 ms (permitted from 32+0)']],
+      isRowsL: [['36+0–37+6', 'UA PI > 95th p or AC/EFW < 3rd p'], ['38+0–39+0', 'signs of cerebral redistribution (CPR, MCA) or any other feature of FGR']],
+      isN: 'At any age from 26+0: repeated spontaneous decelerations, biophysical profile ≤ 4 or a maternal indication.',
+      smRows: [['38–39 weeks', 'EFW 3rd–10th p with normal UA Doppler (2C)'], ['37 weeks', 'UA PI > 95th p without AEDF/REDF, or EFW < 3rd p (1B)'], ['33–34 weeks', 'AEDF in the UA (1B)'], ['30–32 weeks', 'REDF in the UA (1B)']],
+      smN: 'DV, MCA and UtA Doppler are not recommended for routine management of FGR (2B).'
+    },
+    ctx2: [['Decision threshold', 'MCA-PSV > 1.5 MoM is the threshold for fetal blood sampling and preparation for intrauterine transfusion; the lower zones are descriptive.', ['smfm8']], ['Accuracy', 'sensitivity for moderate and severe anemia was 100%, with 12% false positives.', ['mari']]],
+    ctx3: [['Diagnosis', 'Delphi 2020: anemic twin ≥ 1.5 MoM and polycythemic twin ≤ 0.8 MoM, or a difference ≥ 1.0 MoM.', ['khalil']], ['Follow-up', 'MCA-PSV every 2 weeks in monochorionic twins, weekly after diagnosis.', ['khalil']], ['Reference', 'from 18 to 37 weeks the values of MCDA twins are comparable to singletons; before 18 weeks they are higher.', ['klaritsch']], ['Stage', '1: donor > 1.5 and recipient < 1.0 MoM. 2: donor > 1.7 and recipient < 0.8 MoM. 3: stage 1 or 2 with cardiac compromise of the donor. 4: hydrops of the donor. 5: demise of one or both fetuses.', ['slaghekke']]],
+    f: {
+      fgr: 'CPR = MCA PI / UA PI\nMoM = value / median for GA', ane: 'median = e^(2.31 + 0.04643·GA)\nMoM = MCA-PSV / median', taps: 'MoM = MCA-PSV / median for GA\nΔMoM = higher MoM − lower MoM',
+      fmf: 'FMF (Ciobanu 2019): Table 2, values at mid-week. Log₁₀ median and SD are interpolated linearly by day; z = (log₁₀ y − log₁₀ median) / SD. The paper gives no model coefficients.',
+      ig: 'INTERGROWTH-21st (Drukker 2020): equations for λ, μ and σ from Table 6, to the day; z = [e^((y − μ)·λ/σ) − 1] / λ.',
+      ach: 'Acharya 2005: Table II, interpolation by day, then between percentile columns (2.5th to 97.5th).', ebb: 'Ebbing 2007: Table 3 (MCA PI) and Table 5 (CPR), interpolation by day, then between percentile columns (2.5th to 97.5th).',
+      rest: 'UtA: Gómez 2008, Table 2, interpolation in ln space. DV PIV: Kessler 2006, Table 4. Outside the range of a chart no percentile is computed.',
+      mari: 'GA in weeks, range 18+0 to 40+0. The text of the paper states a coefficient of 0.046, but only 0.04643 gives the values in Table 3 of the same paper (within 0.1 cm/s).',
+      klar: 'Klaritsch 2009: median MCA-PSV in uncomplicated MCDA twins, interpolation by day, range 15+0 to 37+0.'
+    },
+    rangeT: 'range', anD: [['< 1.29 MoM', 'no sign of anemia'], ['1.29–1.49', 'mild, no clinical action'], ['1.50–1.54', 'moderate, decision threshold'], ['≥ 1.55 MoM', 'severe']]
+  }
+};
+
+const TABS = [{ id: 'fgr', hash: 'fgr' }, { id: 'ane', hash: 'anemija' }, { id: 'taps', hash: 'blizanci' }];
+const TAB_REFS = [['ciobanu', 'drukker', 'acharya', 'ebbing', 'gomez', 'kessler', 'gordijn', 'lees', 'smfm52', 'bhide'], ['mari', 'smfm8'], ['khalil', 'slaghekke', 'klaritsch', 'mari', 'tollenaar']];
+const SHORT = { smfm8: 'SMFM #8 2015', mari: 'Mari 2000', khalil: 'Khalil 2020', klaritsch: 'Klaritsch 2009', slaghekke: 'Slaghekke 2010' };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const px = rows => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+const WAVE = ['................', '................', '..#.......#.....', '..#.......#.....', '.#.#.....#.#....', '.#.#.....#.#....', '.#..#....#..#...', '#...#...#...#...', '#....#..#....#..', '......##......##', '................', '################', '................', '..#....#....#...', '................', '................'];
+$('emptyIco').innerHTML = $('howIco').innerHTML = px(WAVE);
+$('flagIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+const BOX = { y: px(['#########','#.......#','#......##','#.....##.','##...##.#','#.#.##..#','#..##...#','#.......#','#########']), n: px(['#########','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#.......#','#########']), u: px(['#.#.#.#.#','.........','#.......#','.........','#.......#','.........','#.......#','.........','#.#.#.#.#']) };
+
+let lang = 'bs', active = 0;
+const tx = () => T[lang];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+
+/* ---------- Numbers ---------- */
+/* Accept decimal comma or point; empty = null; negative or text = NaN */
+const read = id => {
+  const s = String($(id).value).trim().replace(',', '.');
+  if (s === '') return null;
+  const x = Number(s);
+  return isFinite(x) && x >= 0 ? x : NaN;
+};
+const gaDays = () => {
+  const w = read('ga-w'), d = read('ga-d');
+  if (w === null) return d === null ? null : NaN;
+  const dd = d === null ? 0 : d;
+  return !Number.isInteger(w) || !Number.isInteger(dd) || w < 10 || w > 44 || dd > 6 ? NaN : w * 7 + dd;
+};
+const gaTxt = days => `${Math.floor(days / 7)}+${days % 7}`;
+const num = v => String(v).replace('.', tx().dec);
+const fix = (v, n) => num(v.toFixed(n)).replace('-', '−');
+
+const phi = z => {
+  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+  const e = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return z >= 0 ? (1 + e) / 2 : (1 - e) / 2;
+};
+/* Rounded to 0.001 so a value equal to a table entry lands exactly on that percentile */
+const pct = z => Math.round(1e5 * phi(z)) / 1e3;
+const Z95 = 1.644854;
+
+/* ---------- Reference charts. Every chart: name, range in days (inclusive), z(value, days), cent(p, days) for p = 5, 50, 95 ---------- */
+const lerpRow = (table, off, days) => {
+  const x = (days - off) / 7 - table[0][0], i = Math.min(Math.max(0, Math.floor(x)), table.length - 2), t = x - i;
+  return [table[i], table[i + 1], t];
+};
+/* Tables with p5, p50, p95: interpolation in log space (the base cancels out in z). The SD is taken separately below and
+   above the median, so every printed value returns exactly its own percentile; the two SDs differ only by rounding. */
+const logTable = (name, ref, table, off) => {
+  const at = days => { const [a, b, t] = lerpRow(table, off, days); return [1, 2, 3].map(k => Math.log(a[k]) + (Math.log(b[k]) - Math.log(a[k])) * t); };
+  return { name, ref, range: [table[0][0] * 7 + off, table[table.length - 1][0] * 7 + off],
+    z: (v, d) => { const [lo, m, hi] = at(d), y = Math.log(v); return (y - m) / ((y < m ? m - lo : hi - m) / Z95); },
+    cent: (p, d) => Math.exp(at(d)[p === 5 ? 0 : p === 50 ? 1 : 2]) };
+};
+/* Tables with nine percentile columns: interpolation by day, then linear in z between columns; outside 2.5–97.5 only "<" or ">" is shown */
+const ZCOL = [-1.959964, -Z95, -1.281552, -0.67449, 0, 0.67449, 1.281552, Z95, 1.959964];
+const colTable = (name, ref, table) => {
+  const at = days => { const [a, b, t] = lerpRow(table, 0, days); return a.slice(1).map((v, k) => v + (b[k + 1] - v) * t); };
+  return { name, ref, limited: true, range: [table[0][0] * 7, table[table.length - 1][0] * 7],
+    z: (v, d) => { const r = at(d); let i = 0; while (i < 7 && v > r[i + 1]) i++; return ZCOL[i] + (ZCOL[i + 1] - ZCOL[i]) * (v - r[i]) / (r[i + 1] - r[i]); },
+    cent: (p, d) => at(d)[p === 5 ? 1 : p === 50 ? 4 : 7] };
+};
+/* INTERGROWTH-21st, Drukker 2020, Table 6 */
+const IGL = -0.0768617;
+const igMu = g => 1.02944 + 77.7456 * g ** -2 - 0.000004455 * g ** 3, igSd = g => -0.00645693 + 254.885 * Math.log(g) * g ** -2 - 715.949 * g ** -2;
+const INTERGROWTH = { name: 'INTERGROWTH-21st', ref: 'drukker', range: [168, 280],
+  z: (v, d) => (Math.exp((v - igMu(d / 7)) * IGL / igSd(d / 7)) - 1) / IGL,
+  cent: (p, d) => igMu(d / 7) + igSd(d / 7) / IGL * Math.log(1 + IGL * (p === 5 ? -Z95 : p === 50 ? 0 : Z95)) };
+
+const UA_REFS = { fmf: logTable('FMF 2019', 'ciobanu', FMF_UA, 3), ig: INTERGROWTH, ach: colTable('Acharya 2005', 'acharya', ACHARYA) };
+const MCA_REFS = { fmf: [logTable('FMF 2019', 'ciobanu', FMF_MCA, 3), logTable('FMF 2019', 'ciobanu', FMF_CPR, 3)], ebb: [colTable('Ebbing 2007', 'ebbing', EBBING_MCA), colTable('Ebbing 2007', 'ebbing', EBBING_CPR)] };
+const UTA = logTable('Gómez 2008', 'gomez', GOMEZ, 0), DV = colTable('Kessler 2006', 'kessler', KESSLER);
+const chartOf = k => k === 'ua' ? UA_REFS[$('uaRef').value || 'fmf'] : k === 'mca' ? MCA_REFS[$('mcaRef').value || 'fmf'][0] : k === 'cpr' ? MCA_REFS[$('mcaRef').value || 'fmf'][1] : k === 'uta' ? UTA : DV;
+
+/* MCA-PSV medians. Mari 2000: the text prints 0.046, only 0.04643 reproduces Table 3 of the same paper */
+const PSV = {
+  mari: { name: 'Mari 2000', ref: 'mari', range: [126, 280], med: d => Math.exp(2.31 + 0.04643 * d / 7) },
+  klar: { name: 'Klaritsch 2009', ref: 'klaritsch', range: [105, 259], med: d => { const [a, b, t] = lerpRow(KLARITSCH, 0, d); return a[1] + (b[1] - a[1]) * t; } }
+};
+const inR = (c, d) => d >= c.range[0] && d <= c.range[1];
+const rng = c => `${gaTxt(c.range[0])}–${gaTxt(c.range[1])}`;
+
+/* Checks: Drukker worked example (PI 1.00 at 36+4: z 0.873, 80.9th), printed table values, Mari Table 3 */
+console.assert(Math.abs(INTERGROWTH.z(1, 256) - 0.873) < 0.001 && Math.abs(pct(INTERGROWTH.z(1, 256)) - 80.9) < 0.05 && [[FMF_UA, 'ua'], [FMF_MCA, 'mca'], [FMF_CPR, 'cpr']].every(([t, k]) => t.every(r => [5, 50, 95].every((p, i) => {
+  const c = k === 'ua' ? UA_REFS.fmf : MCA_REFS.fmf[k === 'mca' ? 0 : 1]; return pct(c.z(r[i + 1], r[0] * 7 + 3)) === p; }))) && UTA.cent(50, 238).toFixed(2) === '0.70' && Math.abs(PSV.mari.med(210) - 40.5) < 0.1, 'Doppler reference check failed');
+
+/* ---------- Text of a percentile, z and MoM; none of them rounds across a limit ---------- */
+const ordinal = s => {
+  if (lang !== 'en') return `${s}.`;
+  const n = Number(s); if (!Number.isInteger(n)) return `${s}th`;
+  const t = n % 100; return `${s}${t > 10 && t < 14 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' })[n % 10] || 'th'}`;
+};
+const pTxt = (p, c) => {
+  if (c.limited && p < 2.5) return `< ${ordinal(num(2.5))} p`;
+  if (c.limited && p > 97.5) return `> ${ordinal(num(97.5))} p`;
+  if (p < 1) return `< ${ordinal(1)} p`;
+  if (p > 99) return `> ${ordinal(99)} p`;
+  if (p >= 10 && p < 90) return `${ordinal(Math.round(p))} p`;
+  const x = p > 95 ? Math.ceil(p * 10 - 1e-9) / 10 : Math.floor(p * 10 + 1e-9) / 10;
+  return `${ordinal(num(x))} p`;
+};
+const zTxt = (z, p, c) => c.limited && p < 2.5 ? `< ${fix(-1.96, 2)}` : c.limited && p > 97.5 ? `> ${fix(1.96, 2)}` : fix(z, 2).replace(/^−(0.00)$/, '$1');
+const CUTS = [0.8, 1, 1.29, 1.5, 1.55, 1.7];
+const momTxt = m => { let r = Math.round(m * 100) / 100; CUTS.forEach(c => { if (m < c && r >= c) r = c - 0.01; if (m > c && r <= c && m - c > 1e-6 && c <= 0.8) r = c + 0.01; }); return fix(r, 2); };
+
+/* ---------- Zone bars, not to scale; the pin moves linearly inside its zone ---------- */
+/* spec: cuts (with both ends), widths %, tint per zone ('' | 'soft' | 'full'), dec = index of the cut drawn as the decision line, marks = cuts printed below */
+const bar = (el, spec, v, lbl, names, aria) => {
+  const at = [0]; spec.w.forEach(w => at.push(at[at.length - 1] + w));
+  if (el._spec !== spec.w.join()) {
+    el._spec = spec.w.join();
+    el.innerHTML = '<span class="lbl"></span><div class="ztrack" role="img"></div><div class="zscale" aria-hidden="true"></div><div class="znames" aria-hidden="true"></div>';
+    el.children[1].innerHTML = spec.tint.map((t, i) => t ? `<u${t === 'soft' ? ' class="soft"' : ''} style="left:${at[i]}%;width:${spec.w[i]}%"></u>` : '').join('') +
+      at.slice(1, -1).map((x, i) => `<i${i + 1 === spec.dec ? ' class="dec"' : ''} style="left:${x}%"></i>`).join('') + '<span class="zpin-clip"><span class="zpin"></span></span>';
+  }
+  const [l, track, scale, zn] = el.children;
+  l.textContent = lbl; l.hidden = !lbl; scale.hidden = !spec.marks;
+  /* spans at the very ends are shifted by the shared CSS, so empty ones keep the marks centred */
+  if (spec.marks) scale.innerHTML = '<span></span>' + spec.cuts.slice(1, -1).map((c, i) => `<${i + 1 === spec.dec ? 'b' : 'span'} style="left:${at[i + 1]}%">${num(c)}</${i + 1 === spec.dec ? 'b' : 'span'}>`).join('') + '<span></span>';
+  zn.style.gridTemplateColumns = spec.nw.map(w => w + 'fr').join(' ');
+  zn.innerHTML = names.map(n => `<span>${esc(n)}</span>`).join('');
+  let i = 0; while (i < spec.w.length - 1 && v >= spec.cuts[i + 1]) i++;
+  const pos = at[i] + spec.w[i] * Math.max(0, Math.min(1, (v - spec.cuts[i]) / (spec.cuts[i + 1] - spec.cuts[i])));
+  track.querySelector('.zpin').style.setProperty('--p', (pos / 100).toFixed(4));
+  track.setAttribute('aria-label', aria);
+  el.hidden = false;
+};
+const P3 = bad => ({ cuts: [0, 5, 95.0005, 100], w: [22, 56, 22], nw: [22, 56, 22], tint: bad === 'lo' ? ['full', '', ''] : ['', '', 'full'] });
+const ANE = { cuts: [0.5, 1.29, 1.5, 1.55, 2.2], w: [34, 22, 20, 24], nw: [34, 22, 20, 24], tint: ['', 'soft', 'full', 'full'], dec: 2, marks: true };
+const TAPS = { cuts: [0.4, 0.8, 1, 1.5, 1.7, 2.4], w: [24, 13, 26, 13, 24], nw: [24, 39, 37], tint: ['full', 'soft', '', 'full', 'full'], marks: true };
+
+/* ---------- Curve (SVG), weeks on x ---------- */
+/* lines: [class, f(days)], band: [lower f, upper f], dots: [{days, v, bad, tag}] */
+const drawCurve = (c, lines, band, dots, label, legend) => {
+  const W = 400, H = 220, Lm = 36, R = 8, Tp = 8, B = 22, [d0, d1] = c.range, xs = [];
+  for (let d = d0; d < d1; d += 3) xs.push(d); xs.push(d1);
+  const fs = [...lines.map(l => l[1]), ...(band || [])], pts = dots.filter(p => p.v && inR(c, p.days));
+  const top = Math.max(...pts.map(p => p.v * 1.04), ...xs.map(d => Math.max(...fs.map(f => f(d))) * 1.04));
+  const step = [0.25, 0.5, 1, 2, 5, 10, 20, 50].find(s => top / s <= 6) || 100, ymax = Math.ceil(top / step) * step;
+  const X = d => Lm + (d - d0) / (d1 - d0) * (W - Lm - R), Y = v => Tp + (1 - v / ymax) * (H - Tp - B);
+  const path = (f, list) => list.map(d => `${X(d).toFixed(1)},${Y(f(d)).toFixed(1)}`).join('L');
+  let g = '';
+  for (let k = 0; k * step <= ymax + 1e-9; k++) { const y = k * step; g += `<line class="grid" x1="${Lm}" x2="${W - R}" y1="${Y(y)}" y2="${Y(y)}"/><text x="${Lm - 6}" y="${Y(y) + 3}" text-anchor="end">${num(+y.toFixed(2))}</text>`; }
+  for (let w = Math.ceil(d0 / 35) * 5; w * 7 <= d1; w += 5) g += `<text x="${X(w * 7)}" y="${H - 6}" text-anchor="middle">${w}</text>`;
+  if (band) g += `<path class="band" d="M${path(band[1], xs)}L${path(band[0], xs.slice().reverse())}Z"/>`;
+  g += lines.map(l => `<path class="${l[0]}" d="M${path(l[1], xs)}"/>`).join('');
+  g += pts.map(p => `<circle class="dot${p.bad ? ' bad' : ''}" cx="${X(p.days).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="5"/>`).join('');
+  g += pts.filter(p => p.tag).map(p => { const r = X(p.days) > W - 40; return `<text class="tag" x="${(X(p.days) + (r ? -9 : 9)).toFixed(1)}" y="${(Y(p.v) + 4).toFixed(1)}" text-anchor="${r ? 'end' : 'start'}">${p.tag}</text>`; }).join('');
+  $('curveSvg').innerHTML = g;
+  $('curveLbl').textContent = label; $('curveSvg').setAttribute('aria-label', label);
+  const ICO = { p50: '<line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-width="2"/>', band: '<rect width="18" height="8" fill="currentColor" opacity=".15"/>', cut: '<line x1="0" y1="4" x2="18" y2="4" stroke="currentColor" stroke-dasharray="3 3"/>', dec: '<line x1="0" y1="4" x2="18" y2="4" stroke="#8a4b0f" stroke-width="2"/>' };
+  $('legend').innerHTML = legend.map(([k, t]) => `<span><svg viewBox="0 0 18 8">${ICO[k]}</svg><span>${esc(t)}</span></span>`).join('');
+};
+
+/* ---------- FGR tab ---------- */
+const IDX = ['ua', 'mca', 'cpr', 'uta', 'dv'], BAD = { ua: 'hi', mca: 'lo', cpr: 'lo', uta: 'hi', dv: 'hi' };
+$('indices').innerHTML = IDX.map(k => `<div class="idx" id="x-${k}" hidden><div class="hd"><h3></h3><b></b></div><p class="meta"></p><div class="zbar"></div></div>`).join('');
+$('pickSeg').innerHTML = IDX.map(k => `<label data-k="${k}"><input type="radio" name="pick" value="${k}"${k === 'ua' ? ' checked' : ''}><span>${{ ua: 'UA', mca: 'MCA', cpr: 'CPR', uta: 'UtA', dv: 'DV' }[k]}</span></label>`).join('');
+/* Plausible limits; outside them nothing is computed */
+const LIM = { ua: [0.2, 6], mca: [0.2, 6], utl: [0.1, 6], utr: [0.1, 6], dv: [0.05, 8], psv: [8, 200], pa: [8, 200], pb: [8, 200] };
+const LBL = { ua: 'UA PI', mca: 'MCA PI', utl: 'UtA PI', utr: 'UtA PI', dv: 'DV PIV', psv: 'MCA-PSV', pa: 'MCA-PSV A', pb: 'MCA-PSV B' };
+const get = (id, bad) => { const v = read(id); if (v === null) return null; if (isNaN(v) || v < LIM[id][0] || v > LIM[id][1]) { if (!bad.includes(LBL[id])) bad.push(LBL[id]); return null; } return v; };
+
+const doppler = () => {
+  const days = gaDays(), bad = [], ua = get('ua', bad), mca = get('mca', bad), l = get('utl', bad), r = get('utr', bad), dv = $('dvOn').checked ? get('dv', bad) : null;
+  const v = { ua, mca, cpr: ua && mca ? mca / ua : null, uta: l && r ? (l + r) / 2 : null, dv }, out = {};
+  IDX.forEach(k => {
+    if (v[k] === null) return;
+    const c = chartOf(k), o = out[k] = { v: v[k], c, zone: null };
+    if (days && inR(c, days)) { o.z = c.z(v[k], days); o.p = pct(o.z); o.mom = v[k] / c.cent(50, days); o.zone = o.p < 5 ? 'lo' : o.p > 95 ? 'hi' : 'ok'; }
+  });
+  return { days, bad, x: out, oneUt: (l === null) !== (r === null), edf: +$('edf').value || 0, dva: +$('dva').value || 0 };
+};
+
+const setNote = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
+const setCat = (lbl, text, bad, sub) => { $('catLbl').textContent = lbl; $('cat').textContent = text; $('cat').classList.toggle('bad', !!bad); $('catSub').textContent = sub || ''; };
+const kvRow = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
+const crit = (title, rows) => `<h3>${esc(title)}</h3><ul>${rows.map(([t, v]) => `<li class="${v ? 'y' : ''}"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">${BOX[v === null ? 'u' : v ? 'y' : 'n']}</svg><span>${esc(t)}${v === null ? ` (${esc(tx().c.unk)})` : ''}</span></li>`).join('')}</ul>`;
+const setFlag = t => { if ($('flagTxt').textContent !== t) $('flagTxt').textContent = t; $('flag').hidden = !t; };
+
+/* Link to the growth calculator. Values travel in the # part of the address, which browsers never send to a server */
+const rastLink = d => {
+  const q = ['fgr', `ga=${gaTxt(d.days)}`];
+  ['ua', 'mca', 'cpr', 'uta'].forEach(k => { const o = d.x[k]; if (o) { q.push(`${k}=${o.v.toFixed(2)}`); if (o.zone) q.push(`${k}z=${o.zone}`); } });
+  if (d.edf) q.push(`edf=${['', 'present', 'absent', 'reversed'][d.edf]}`);
+  return '../rast/index.html#' + q.join('&');
+};
+
+const calcFgr = n => {
+  const L = tx(), d = doppler(), x = d.x, early = d.days < 224;
+  if (d.bad.length) n.nUnit = L.unit(d.bad.join(', '));
+  $('cprHint').textContent = x.cpr ? L.cpr(fix(x.cpr.v, 2)) : L.cprNo;
+  $('utHint').textContent = (x.uta ? L.utMean(fix(x.uta.v, 2)) + '. ' : d.oneUt ? L.utOne + ' ' : L.utHint + ' ') + (d.days ? d.days < 105 ? L.utTv : L.utTa : '');
+  const shown = IDX.filter(k => x[k]);
+  if (!d.days || !(shown.length || d.edf || d.dva)) return false;
+  /* Delphi Doppler criteria; null = not measured */
+  const is = (k, z) => x[k] && x[k].zone ? x[k].zone === z : null, aedf = d.edf ? d.edf > 1 : null;
+  const uaHi = aedf ? true : is('ua', 'hi');
+  const rows = early ? [aedf, is('uta', 'hi'), is('ua', 'hi')] : [is('cpr', 'lo'), uaHi];
+  const met = rows.some(v => v), none = rows.every(v => v === null);
+  setCat(L.sumLbl, L.sum[met ? 1 : none ? 2 : 0], met, early ? L.early : L.late);
+  $('crit').innerHTML = early ? crit(L.solo, [[L.c.aedf, rows[0]]]) + crit(L.comboE, [[L.c.uta, rows[1]], [L.c.ua, rows[2]]]) : crit(L.comboL, [[L.c.cpr, rows[0]], [`${L.c.ua} (${L.aedfUa})`, rows[1]]]);
+  $('crit').hidden = false;
+  setFlag([d.edf > 1 ? L.edfFlag(L.edfW[d.edf]) : '', d.dva > 1 ? L.dvFlag(L.dvaW[d.dva]) : ''].filter(Boolean).join(' '));
+  IDX.forEach(k => {
+    const el = $('x-' + k), o = x[k]; el.hidden = !o; if (!o) return;
+    const [hd, meta, zb] = el.children, bad = o.zone === BAD[k];
+    hd.children[0].textContent = L.idx[k]; hd.children[1].textContent = fix(o.v, 2); hd.children[1].className = bad ? 'bad' : '';
+    if (!o.zone) { meta.textContent = L.outIdx(o.c.name, rng(o.c)); zb.hidden = true; return; }
+    meta.innerHTML = `<span class="${bad ? 'bad' : ''}"><b>${esc(pTxt(o.p, o.c))}</b></span><span>z ${esc(zTxt(o.z, o.p, o.c))}</span><span>${fix(o.mom, 2)} MoM</span><span>${esc(o.c.name)}</span>`;
+    bar(zb, P3(BAD[k]), o.p, '', L.z3, `${L.idx[k]}: ${pTxt(o.p, o.c)}`);
+  });
+  $('indices').hidden = !shown.length;
+  if (shown.length) {
+    $('curve').hidden = false; $('pick').hidden = false;
+    document.querySelectorAll('#pickSeg label').forEach(l => { l.hidden = !x[l.dataset.k]; });
+    let k = document.querySelector('input[name=pick]:checked')?.value;
+    if (!x[k]) { k = shown[0]; document.querySelector(`input[name=pick][value=${k}]`).checked = true; }
+    const o = x[k], c = o.c;
+    drawCurve(c, [['thin', t => c.cent(5, t)], ['thin', t => c.cent(95, t)], ['p50', t => c.cent(50, t)]], [t => c.cent(5, t), t => c.cent(95, t)], [{ days: d.days, v: o.v, bad: o.zone === BAD[k] }], L.curveIdx(L.idx[k], c.name), [['p50', L.l50], ['band', L.lband]]);
+  }
+  $('send').hidden = false; $('toRast').href = rastLink(d);
+  n.nDef = early ? L.bioSolo : L.bio;
+  return true;
+};
+
+/* ---------- MCA-PSV ---------- */
+const psvCurve = (c, lines, dots, legend) => drawCurve(c, lines, null, dots, tx().curvePsv(c.name), legend);
+const calcAne = n => {
+  const L = tx(), days = gaDays(), bad = [], v = get('psv', bad), c = PSV.mari;
+  if (bad.length) n.nUnit = `${L.unit(bad.join(', '))} ${L.unitPsv}`;
+  if (days && !inR(c, days)) n.nGa = L.outPsv(c.name, rng(c));
+  if (!days || !v || !inR(c, days)) return false;
+  const med = c.med(days), m = v / med, z = m < 1.29 ? 0 : m < 1.5 ? 1 : m < 1.55 ? 2 : 3;
+  setCat(L.aneLbl, L.ane[z], z > 1, `${momTxt(m)} MoM`);
+  $('kv').hidden = false;
+  $('kv').innerHTML = kvRow(L.mom, `<b>${fix(v, 1)}</b> cm/s`) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`) + kvRow(L.p15, `${fix(1.5 * med, 1)} cm/s`);
+  bar($('zA'), ANE, m, L.aneBar, L.aneZ, `${momTxt(m)} MoM`);
+  setFlag(z > 1 ? L.aneAct : '');
+  n.nInfo = z === 1 ? L.aneMild : z === 0 ? L.aneNone : '';
+  $('curve').hidden = false;
+  psvCurve(c, [['cut', d => 1.29 * c.med(d)], ['cut', d => 1.55 * c.med(d)], ['dec', d => 1.5 * c.med(d)], ['p50', c.med]], [{ days, v, bad: z > 1 }], [['p50', L.lmed], ['dec', L.ldec], ['cut', L.lcut]]);
+  return true;
+};
+
+/* TAPS. a, b = MoM of the twins. Delphi: Khalil 2020; classic and stages 1–2: Slaghekke 2010 */
+const taps = (a, b, s) => {
+  const hi = Math.max(a, b), lo = Math.min(a, b), dl = hi - lo, eps = 1e-9;
+  const d1 = hi >= 1.5 - eps && lo <= 0.8 + eps, d2 = dl >= 1 - eps, k1 = hi > 1.5 + eps && lo < 1 - eps, k2 = dl > 0.5 + eps, met = d1 || d2;
+  const base = hi > 1.7 + eps && lo < 0.8 - eps ? 2 : k1 ? 1 : 0;
+  const stage = s.iud ? 5 : s.hyd && (met || base) ? 4 : s.card && base ? 3 : base;
+  return { hi, lo, dl, d1, d2, k1, k2, met, base, stage };
+};
+console.assert(taps(1.6, 0.7, {}).stage === 1 && taps(1.6, 0.7, {}).met && taps(0.7, 1.8, {}).stage === 2 && taps(1.8, 0.7, { card: true }).stage === 3 && !taps(1.1, 1, { card: true }).stage && taps(2.2, 1.2, {}).met && !taps(2.2, 1.2, {}).stage, 'TAPS check failed');
+const calcTaps = n => {
+  const L = tx(), days = gaDays(), bad = [], a = get('pa', bad), b = get('pb', bad), k = $('tapsRef').value || 'mari', c = PSV[k], s = { card: $('t-card').checked, hyd: $('t-hyd').checked, iud: $('t-iud').checked };
+  if (bad.length) n.nUnit = `${L.unit(bad.join(', '))} ${L.unitPsv}`;
+  if (days && !inR(c, days)) n.nGa = L.outPsv(c.name, rng(c)) + (k === 'mari' && days >= 105 && days < 126 ? ' ' + L.outKlar : '');
+  if (k === 'mari' && days && days < 126) n.nInfo = L.early18;
+  $('kv').hidden = false;
+  if (!days || !a || !b || !inR(c, days)) {
+    /* after a demise there may be no velocity to enter */
+    if (!s.iud) return false;
+    setCat(L.stage, L.st(5), true, L.tapsIud); $('kv').hidden = true; n.nExtra = L.stIud;
+    return true;
+  }
+  const med = c.med(days), ma = a / med, mb = b / med, r = taps(ma, mb, s);
+  setCat(L.tapsLbl, L.taps[+r.met], r.met, ma !== mb ? L.donor(ma > mb ? 'A' : 'B') : '');
+  $('kv').innerHTML = kvRow(L.twin('A'), `<b>${momTxt(ma)}</b> MoM`) + kvRow(L.twin('B'), `<b>${momTxt(mb)}</b> MoM`) + kvRow(L.delta, `<b>${momTxt(r.dl)}</b> MoM`) + kvRow(L.stage, r.stage ? `<b>${L.st(r.stage)}</b>` : L.stNo) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`);
+  bar($('zA'), TAPS, ma, L.tapsBar('A'), L.tapsZ, `A: ${momTxt(ma)} MoM`);
+  bar($('zB'), TAPS, mb, L.tapsBar('B'), L.tapsZ, `B: ${momTxt(mb)} MoM`);
+  $('crit').hidden = false;
+  $('crit').innerHTML = crit(L.dTitle, [[L.t.d1, r.d1], [L.t.d2, r.d2]]) + crit(L.oTitle, [[L.t.k1, r.k1], [L.t.k2, r.k2]]);
+  n.nExtra = s.iud ? L.stIud : (s.card && !r.base || s.hyd && !r.met && !r.base) && !r.stage ? L.stClin : r.met && !r.stage ? L.stNone : !r.met && r.base ? L.klass : '';
+  n.nDef = L.tapsTwo;
+  $('curve').hidden = false;
+  const far = Math.abs(a - b) < 6; /* close values: keep the two labels apart by joining them */
+  psvCurve(c, [['cut', d => 0.8 * c.med(d)], ['dec', d => 1.5 * c.med(d)], ['p50', c.med]], [{ days, v: a, bad: ma >= 1.5 || ma <= 0.8, tag: far ? 'A, B' : 'A' }, { days, v: b, bad: mb >= 1.5 || mb <= 0.8, tag: far ? '' : 'B' }], [['p50', L.lmed], ['dec', L.ldecT], ['cut', L.lcutT]]);
+  return true;
+};
+
+const calc = () => {
+  const L = tx(), id = TABS[active].id, days = gaDays(), n = { nUnit: '', nGa: '', nExtra: '', nInfo: '', nDef: '' };
+  ['kv', 'zA', 'zB', 'crit', 'curve', 'pick', 'indices', 'send'].forEach(k => { $(k).hidden = true; });
+  if (days === null) n.nGa = L.gaNone; else if (isNaN(days)) n.nGa = L.gaBad;
+  setFlag('');
+  const ok = id === 'fgr' ? calcFgr(n) : id === 'ane' ? calcAne(n) : calcTaps(n);
+  $('filled').hidden = !ok; $('emptyState').hidden = ok;
+  if (!ok) $('emptyTxt').textContent = L.emp[active];
+  Object.entries(n).forEach(([k, v]) => setNote(k, v));
+};
+
+/* ---------- Formula, context and references ---------- */
+const notes = () => {
+  const L = tx(), id = TABS[active].id, F = L.f;
+  $('formula').textContent = F[id]; $('howTxt').textContent = L.how[active];
+  const ps = id === 'ane' ? [F.mari] : id === 'taps' ? [($('tapsRef').value || 'mari') === 'klar' ? F.klar : F.mari] : [...new Set([F[$('uaRef').value || 'fmf'], F[$('mcaRef').value || 'fmf']]), F.rest];
+  $('fNote').innerHTML = ps.map(p => `<p>${esc(p)}</p>`).join('');
+  const rows = id === 'ane' ? L.anD : id === 'fgr' ? IDX.map(k => { const c = chartOf(k); return [L.idx[k], `${c.name}, ${rng(c)}`]; }) : Object.entries(PSV).map(([k, c]) => [c.name, `${L.rangeT} ${rng(c)}`]);
+  $('cats').innerHTML = rows.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('');
+  const link = k => `<a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(SHORT[k])}</a>`;
+  const tr = r => r.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join('');
+  const C = L.ctx1;
+  $('ctxList').innerHTML = id === 'fgr' ? `<div class="gl"><div><h4><a href="${REF.lees[1]}" target="_blank" rel="noopener">${esc(C.is)}</a></h4><table><tbody><tr><td class="grp" colspan="2">${esc(C.isE)}</td></tr>${tr(C.isRows)}<tr><td class="grp" colspan="2">${esc(C.isL)}</td></tr>${tr(C.isRowsL)}</tbody></table><p class="hint">${esc(C.isN)}</p></div>` +
+    `<div><h4><a href="${REF.smfm52[1]}" target="_blank" rel="noopener">${esc(C.sm)}</a></h4><table><tbody>${tr(C.smRows)}</tbody></table><p class="hint">${esc(C.smN)}</p></div></div><p class="hint">${esc(C.note)}</p>`
+    : `<ul class="ctxl">${(id === 'ane' ? L.ctx2 : L.ctx3).map(([a, b, r]) => `<li><b>${esc(a)}:</b> ${esc(b)} (${r.map(link).join('; ')})</li>`).join('')}</ul>`;
+  $('refs').innerHTML = TAB_REFS[active].map(k => `<li><a href="${REF[k][1]}" target="_blank" rel="noopener">${esc(REF[k][0])}</a></li>`).join('');
+  calc();
+};
+
+/* ---------- Tabs ---------- */
+const tablist = $('tablist'), inklist = $('inklist');
+const renderTabs = () => {
+  const L = tx().tabs;
+  tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
+  inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
+};
+const tabsEl = $('tabs'), ink = tabsEl.querySelector('.ink');
+const placeInk = (instant) => {
+  const b = tablist.children[active]?.firstElementChild; if (!b) return;
+  const W = tabsEl.clientWidth, l = b.offsetLeft, r = W - (l + b.offsetWidth);
+  if (instant) ink.style.transition = 'none';
+  ink.style.clipPath = `inset(0 ${r}px 0 ${l}px)`;
+  if (instant) { ink.offsetWidth; ink.style.transition = ''; }
+};
+/* Hash: #fgr, #anemija, #blizanci, optionally with &ga=34+2 (or #ga=34+2 alone) */
+const parseHash = () => {
+  const parts = decodeURIComponent(location.hash.slice(1)).split('&');
+  let tab = -1, ga = null;
+  parts.forEach(p => {
+    const i = TABS.findIndex(t => t.hash === p.toLowerCase()); if (i >= 0) tab = i;
+    const m = /^ga=(\d{1,2})(?:[+ ](\d))?$/i.exec(p); if (m) ga = [m[1], m[2] || '0'];
+  });
+  return { tab, ga };
+};
+/* Once a link carried a GA, the address keeps the GA that is currently in the fields */
+const writeHash = () => {
+  const d = gaDays(), h = TABS[active].hash + (parseHash().ga && d ? `&ga=${gaTxt(d)}` : '');
+  if (decodeURIComponent(location.hash.slice(1)) !== h) history.replaceState(null, '', '#' + h);
+};
+const select = (i, focus, instant) => {
+  active = i;
+  TABS.forEach((t, n) => { $('s-' + t.id).hidden = n !== i; });
+  $('panel').setAttribute('aria-labelledby', 't-' + TABS[i].id);
+  [...tablist.querySelectorAll('.tab')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+  const b = tablist.children[i].firstElementChild;
+  if (focus) b.focus();
+  const sc = $('tabsScroll');
+  sc.scrollTo({ left: b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2, behavior: !instant && !reduce.matches ? 'smooth' : 'auto' });
+  placeInk();
+  notes(); writeHash();
+};
+tablist.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.n); });
+tablist.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (k === undefined) return;
+  e.preventDefault();
+  select(Math.max(0, Math.min(TABS.length - 1, k === -99 ? 0 : k === 99 ? TABS.length - 1 : active + k)), true, true);
+});
+const applyHashGA = () => { const { ga } = parseHash(); if (ga) { $('ga-w').value = ga[0]; $('ga-d').value = ga[1]; } };
+/* A link with a GA is about a real pregnancy, so the example values are cleared */
+if (parseHash().ga) ['ua', 'mca', 'psv', 'pa', 'pb'].forEach(id => { $(id).value = ''; });
+addEventListener('hashchange', () => { const { tab } = parseHash(); applyHashGA(); if (tab >= 0 && tab !== active) select(tab); else notes(); });
+
+/* ---------- Inputs ---------- */
+$('dvOn').addEventListener('change', () => { $('dvBox').hidden = !$('dvOn').checked; });
+['uaRef', 'mcaRef', 'tapsRef'].forEach(id => $(id).addEventListener('change', notes));
+['edf', 'dva'].forEach(id => $(id).addEventListener('change', calc));
+document.querySelectorAll('#panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+document.querySelectorAll('input[name=pick]').forEach(el => el.addEventListener('change', calc));
+['ga-w', 'ga-d'].forEach(id => $(id).addEventListener('input', writeHash));
+
+/* ---------- Language ---------- */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+const sw = $('lang');
+const fill = (id, opts) => { const el = $(id), v = el.value; el.innerHTML = opts.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join(''); if (v) el.value = v; };
+const applyLang = () => {
+  const L = tx();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = L[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  /* decimal separator follows the language in the fields too */
+  const from = lang === 'en' ? ',' : '.';
+  document.querySelectorAll('#panel input[inputmode=decimal]').forEach(el => { el.value = el.value.replace(from, L.dec); });
+  fill('uaRef', Object.entries(UA_REFS).map(([k, c]) => [k, c.name])); fill('mcaRef', Object.entries(MCA_REFS).map(([k, c]) => [k, c[0].name]));
+  fill('tapsRef', Object.entries(L.tref)); fill('edf', L.edf.map((t, i) => [i, t])); fill('dva', L.dva.map((t, i) => [i, t]));
+  $('utl').setAttribute('aria-label', `UtA PI, ${L.left}`); $('utr').setAttribute('aria-label', `UtA PI, ${L.right}`);
+  $('ga-w').setAttribute('aria-label', lang === 'en' ? 'Weeks' : 'Sedmice');
+  $('ga-d').setAttribute('aria-label', lang === 'en' ? 'Days' : 'Dani');
+  document.title = L.h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  renderTabs(); placeInk(true); notes();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+
+applyHashGA();
+applyLang();
+const start = parseHash().tab;
+select(start >= 0 ? start : 0, false, true);
+placeInk(true);
+new ResizeObserver(() => placeInk(true)).observe(tabsEl);
+document.fonts?.ready.then(() => placeInk(true));
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto). */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+</body>
+</html>

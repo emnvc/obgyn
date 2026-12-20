@@ -359,14 +359,17 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
             <p class="hint" id="bioHint"></p>
           </div>
 
-          <!-- FGR: size comes from the biometry tab, Doppler is entered by hand until the Doppler calculator exists -->
+          <!-- FGR: size comes from the biometry tab, Doppler is entered by hand or arrives from the Doppler calculator in the address -->
           <div class="sub fields" id="s-fgr" hidden>
             <div class="box"><span data-i="fromBio">Iz taba Biometrija</span><p id="fgrIn"></p></div>
-            <fieldset class="f"><legend data-i="dopLbl">Doppler (ručni unos)</legend>
+            <fieldset class="f"><legend data-i="dopLbl">Doppler (ručni unos ili iz Doppler kalkulatora)</legend>
+              <div class="box" id="dopBox" hidden><span data-i="dopFrom">Iz Doppler kalkulatora</span><p id="dopIn"></p></div>
+              <p class="hint warn" id="dopWarn" hidden></p>
+              <p class="hint"><a id="dopGo" href="../dopler/index.html#fgr" data-i="dopLink">Otvori Doppler kalkulator</a></p>
               <div class="checks">
-                <label class="check"><input type="checkbox" id="d-uapi"><span data-i="dUapi">PI AU &gt; 95. p</span></label>
-                <label class="check"><input type="checkbox" id="d-aedf"><span data-i="dAedf">AEDF/REDF u AU</span></label>
-                <label class="check" id="utBox"><input type="checkbox" id="d-utpi"><span data-i="dUtpi">PI AUt &gt; 95. p</span></label>
+                <label class="check"><input type="checkbox" id="d-uapi"><span data-i="dUapi">UA PI &gt; 95. p</span></label>
+                <label class="check"><input type="checkbox" id="d-aedf"><span data-i="dAedf">AEDF/REDF u UA</span></label>
+                <label class="check" id="utBox"><input type="checkbox" id="d-utpi"><span data-i="dUtpi">UtA PI &gt; 95. p</span></label>
                 <label class="check" id="cprBox"><input type="checkbox" id="d-cpr"><span data-i="dCpr">CPR &lt; 5. p</span></label>
               </div>
             </fieldset>
@@ -484,8 +487,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 
 <script>
 {
-/* Every constant below was read from the original paper, see podaci/provjera-formula.md.
-   TODO: fill the Doppler fields on the FGR tab from the Doppler calculator once it exists. */
+/* Every constant below was read from the original paper, see podaci/provjera-formula.md. */
 /* Hadlock 1985, Table II (HC, AC, FL). log10(EFW) = k + acfl·AC·FL + hc·HC + ac·AC + fl·FL, cm and g */
 const HADLOCK3 = { k: 1.326, acfl: -0.00326, hc: 0.0107, ac: 0.0438, fl: 0.158 };
 /* Nicolaides 2018: the paper prints no coefficients. These are a least-squares fit of the published model form
@@ -551,7 +553,7 @@ const T = {
     direct: 'Unosim EFW direktno (g)', acOpt: 'AC (opciono)',
     hintIg: 'Mjere u mm. INTERGROWTH-21st računa EFW iz HC i AC; BPD i FL ne utiču na rezultat.',
     hintH3: 'Mjere u mm. EFW se računa iz HC, AC i FL (Hadlock 3); BPD ne utiče na rezultat.', hintDirect: 'EFW u gramima, npr. 1850.',
-    fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos)', dUapi: 'PI AU > 95. p', dAedf: 'AEDF/REDF u AU', dUtpi: 'PI AUt > 95. p', dCpr: 'CPR < 5. p',
+    fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos ili iz Doppler kalkulatora)', dopFrom: 'Iz Doppler kalkulatora', dopFlow: { present: 'prisutan dijastolni tok u UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5. p', ok: '5–95. p', hi: '> 95. p' }, dopNoP: 'bez percentila', dopGa: g => `Doppler nalaz važi za ${g}, a gore je unesena druga gestacijska dob. Provjerite percentile u Doppler kalkulatoru.`, dopLink: 'Otvori Doppler kalkulator', dUapi: 'UA PI > 95. p', dAedf: 'AEDF/REDF u UA', dUtpi: 'UtA PI > 95. p', dCpr: 'CPR < 5. p',
     growLbl: 'Dinamika rasta', dDrop: 'Pad AC ili EFW > 2 kvartile',
     dropAuto: s => `Uračunat pad iz taba Serijski pregledi (${s}).`, dropNo: s => `Serijski pregledi: bez pada EFW > 2 kvartile (${s}).`, dropNone: 'Popunjava se samo kad su uneseni serijski pregledi.',
     whenLbl: 'Vrijeme pregleda', dateLbl: 'Datum', anchorLbl: 'Datum za koji važi gestacijska dob gore', whatLbl: 'Podaci', bioLbl: 'Biometrija',
@@ -577,10 +579,10 @@ const T = {
     fgrC: ['Nije SGA', 'SGA bez kriterija FGR', 'Rani FGR', 'Kasni FGR'], early: 'rani oblik, < 32+0', late: 'kasni oblik, ≥ 32+0',
     dopNoFgr: 'Označen je patološki Doppler, ali Delphi kriteriji nisu ispunjeni. Nalaz traži zasebnu kliničku procjenu.',
     solo: 'Samostalni kriteriji (dovoljan je jedan)', comboE: 'Kombinovani kriteriji (dovoljan je jedan)', comboL: n => `Najmanje 2 od 3 (ispunjeno: ${n})`,
-    c: { e3: 'EFW < 3. p', a3: 'AC < 3. p', aedf: 'AEDF/REDF u AU', ua: 'AC ili EFW < 10. p uz PI AU > 95. p', ut: 'AC ili EFW < 10. p uz PI AUt > 95. p', lt10: 'AC ili EFW < 10. p', drop: 'Pad AC ili EFW > 2 kvartile', dop: 'CPR < 5. p ili PI AU > 95. p (AEDF/REDF se računa kao PI AU > 95. p)', unk: 'nema podatka' },
+    c: { e3: 'EFW < 3. p', a3: 'AC < 3. p', aedf: 'AEDF/REDF u UA', ua: 'AC ili EFW < 10. p uz UA PI > 95. p', ut: 'AC ili EFW < 10. p uz UtA PI > 95. p', lt10: 'AC ili EFW < 10. p', drop: 'Pad AC ili EFW > 2 kvartile', dop: 'CPR < 5. p ili UA PI > 95. p (AEDF/REDF se računa kao UA PI > 95. p)', unk: 'nema podatka' },
     serC: ['Bez pada > 2 kvartile', 'Pad > 2 kvartile'], serSub: 'Označeni pad se prenosi u tab FGR procjena.', th: ['Dob', 'EFW', 'Percentil', 'Promjena'],
     ctxL: [
-      ['SGA / FGR', 'nadzor Dopplerom umbilikalne arterije. Porod po SMFM #52: 38–39 sedmica kod EFW 3–10. p i urednog Dopplera; 37 sedmica kod EFW < 3. p ili PI AU > 95. p; 33–34 sedmice kod AEDF; 30–32 sedmice kod REDF.'],
+      ['SGA / FGR', 'nadzor Dopplerom umbilikalne arterije. Porod po SMFM #52: 38–39 sedmica kod EFW 3–10. p i urednog Dopplera; 37 sedmica kod EFW < 3. p ili UA PI > 95. p; 33–34 sedmice kod AEDF; 30–32 sedmice kod REDF.'],
       ['LGA', 'o opcijama poroda se razgovara kod EFW > 95. p (NICE). Probir s EFW ≥ 90. p u kasnom trećem tromjesečju prepoznaje oko 35–65 % LGA novorođenčadi i može povećati broj intervencija bez koristi za novorođenče.']
     ],
     acSrc: 'AC percentil: Chitty 1994, krivulja za direktno mjeren obim. AC izračunat iz dva dijametra je u tom radu oko 3,5 % manji.',
@@ -589,7 +591,7 @@ const T = {
       had: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nln(medijan) = 0,578 + 0,332·GA\n  − 0,00354·GA²\nZ = (EFW/medijan − 1) / 0,133', 'EFW po Hadlock 3 (1985), mjere u cm, GA u sedmicama. SD od 13,3 % odgovara percentilima u Tabeli 1 rada Hadlock 1991; tekst rada navodi 12,7 %. Raspon 14+0 do 40+0.'],
       ig: ['ln(EFW) = 5,084820 − 54,06633·(AC/100)³\n  − 95,80076·(AC/100)³·ln(AC/100)\n  + 3,136370·(HC/100)\nZ = [(ln(EFW)/μ)^λ − 1] / (σ·λ)', 'INTERGROWTH-21st: AC i HC u cm, EFW u g; λ, μ i σ zavise od gestacijske dobi (Stirnemann 2017, Tabela 2). Percentil se računa na dan, raspon 22+0 do 40+0.'],
       who: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\npercentil = interpolacija\n  u tabeli WHO 2017', 'EFW po Hadlock 3 (1985), mjere u cm. EFW (Tabela 11) i AC (Tabela 8), oba spola zajedno: linearna interpolacija po sedmicama + dani/7, zatim između percentilnih kolona. Raspon 14+0 do 40+0. Tabele daju 2,5. do 97,5. percentil.'],
-      fgrE: ['Rani FGR (< 32+0): 1 samostalni\nili AC/EFW < 10. p + PI AU ili PI AUt > 95. p', 'Delphi konsenzus (Gordijn 2016), preuzeo ISUOG 2020. Važi kad nema kongenitalnih anomalija.'],
+      fgrE: ['Rani FGR (< 32+0): 1 samostalni\nili AC/EFW < 10. p + UA PI ili UtA PI > 95. p', 'Delphi konsenzus (Gordijn 2016), preuzeo ISUOG 2020. Važi kad nema kongenitalnih anomalija.'],
       fgrL: ['Kasni FGR (≥ 32+0): 1 samostalni\nili najmanje 2 od 3 kombinovana', 'Delphi konsenzus (Gordijn 2016), preuzeo ISUOG 2020. Važi kad nema kongenitalnih anomalija.'],
       ser: ['pad = najviši raniji percentil\n  − zadnji percentil', 'Pad > 2 kvartile znači pad veći od 50 percentilnih poena (npr. sa 70. na 15. percentil). Računa se iz percentila EFW na izabranoj krivulji.']
     },
@@ -602,7 +604,7 @@ const T = {
     direct: 'I enter the EFW directly (g)', acOpt: 'AC (optional)',
     hintIg: 'Measurements in mm. INTERGROWTH-21st computes EFW from HC and AC; BPD and FL do not affect the result.',
     hintH3: 'Measurements in mm. EFW is computed from HC, AC and FL (Hadlock 3); BPD does not affect the result.', hintDirect: 'EFW in grams, e.g. 1850.',
-    fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry)', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
+    fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry or from the Doppler calculator)', dopFrom: 'From the Doppler calculator', dopFlow: { present: 'end-diastolic flow present in the UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5th p', ok: '5th–95th p', hi: '> 95th p' }, dopNoP: 'no percentile', dopGa: g => `The Doppler findings apply to ${g}, but a different gestational age is entered above. Check the percentiles in the Doppler calculator.`, dopLink: 'Open the Doppler calculator', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
     growLbl: 'Growth trend', dDrop: 'AC or EFW drop > 2 quartiles',
     dropAuto: s => `Drop from the Serial scans tab is included (${s}).`, dropNo: s => `Serial scans: no EFW drop > 2 quartiles (${s}).`, dropNone: 'Filled in automatically only when serial scans are entered.',
     whenLbl: 'Time of scan', dateLbl: 'Date', anchorLbl: 'Date on which the gestational age above applies', whatLbl: 'Data', bioLbl: 'Biometry',
@@ -890,6 +892,31 @@ const delphi = (r, d) => {
   return { early, solo, combo, met, cat: met ? (early ? 2 : 3) : lt10 ? 1 : 0 };
 };
 
+/* ---------- Doppler findings carried over from the Doppler calculator ----------
+   #fgr&ga=34+2&ua=1.35&uaz=hi&mca=1.20&mcaz=lo&cpr=0.89&cprz=lo&uta=1.10&utaz=hi&edf=absent (z = zone by percentile: lo, ok, hi).
+   They only tick the boxes; nothing is stored, and the boxes stay editable. */
+let dop = null;
+const readDoppler = () => {
+  const q = new Map(decodeURIComponent(location.hash.slice(1)).split('&').map(p => p.split('=')));
+  const d = { days: null, v: {}, z: {}, edf: null };
+  ['ua', 'mca', 'cpr', 'uta'].forEach(k => {
+    if (/^\d{1,2}(\.\d{1,3})?$/.test(q.get(k) || '')) { d.v[k] = Number(q.get(k)); if (/^(lo|ok|hi)$/.test(q.get(k + 'z') || '')) d.z[k] = q.get(k + 'z'); }
+  });
+  if (/^(present|absent|reversed)$/.test(q.get('edf') || '')) d.edf = q.get('edf');
+  if (!Object.keys(d.v).length && !d.edf) return;
+  const g = /^(\d{1,2})[+ ](\d)$/.exec(q.get('ga') || ''); if (g) d.days = g[1] * 7 + +g[2];
+  dop = d;
+  $('d-uapi').checked = d.z.ua === 'hi'; $('d-utpi').checked = d.z.uta === 'hi'; $('d-cpr').checked = d.z.cpr === 'lo';
+  $('d-aedf').checked = d.edf === 'absent' || d.edf === 'reversed';
+};
+const showDoppler = days => {
+  const L = tx(); $('dopBox').hidden = !dop; $('dopWarn').hidden = !(dop && dop.days && days && dop.days !== days);
+  if (!dop) return;
+  const name = { ua: 'UA PI', mca: 'MCA PI', cpr: 'CPR', uta: 'UtA PI' };
+  $('dopIn').innerHTML = [...Object.keys(dop.v).map(k => `${name[k]} <b>${esc(num(dop.v[k].toFixed(2)))}</b> (${esc(dop.z[k] ? L.dopZ[dop.z[k]] : L.dopNoP)})`), ...(dop.edf ? [esc(L.dopFlow[dop.edf])] : [])].join('<br>');
+  if (!$('dopWarn').hidden) $('dopWarn').textContent = L.dopGa(gaTxt(dop.days));
+};
+
 /* ---------- Notes ---------- */
 const setNote = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
 const setCat = (text, bad, sub) => { $('cat').textContent = text; $('cat').classList.toggle('bad', !!bad); $('catSub').textContent = sub || ''; };
@@ -934,6 +961,7 @@ const calc = () => {
     }
   } else if (id === 'fgr') {
     const s = serial(), early = r.days && r.days < 224;
+    showDoppler(r.days);
     $('utBox').hidden = !!r.days && !early; $('cprBox').hidden = $('dropBox').hidden = !!r.days && !!early;
     $('d-drop').disabled = s.drop; $('d-drop').checked = s.drop || $('d-drop')._own === true;
     $('dropHint').textContent = s.drop ? L.dropAuto(serTxt(s)) : s.enough ? L.dropNo(serTxt(s)) : L.dropNone;
@@ -1054,7 +1082,7 @@ tablist.addEventListener('keydown', e => {
 const applyHashGA = () => { const { ga } = parseHash(); if (ga) { $('ga-w').value = ga[0]; $('ga-d').value = ga[1]; } };
 /* A link with a GA is about a real pregnancy, so the example measurements are cleared */
 if (parseHash().ga) ['bpd', 'hc', 'ac', 'fl'].forEach(id => { $(id).value = ''; });
-addEventListener('hashchange', () => { const { tab } = parseHash(); applyHashGA(); if (tab >= 0 && tab !== active) select(tab); else notes(); });
+addEventListener('hashchange', () => { const { tab } = parseHash(); applyHashGA(); readDoppler(); if (tab >= 0 && tab !== active) select(tab); else notes(); });
 
 /* ---------- Date fields (same as in the dating calculator): typed dd.mm.yyyy, the icon opens the native picker ---------- */
 const pad2 = n => String(n).padStart(2, '0');
@@ -1163,6 +1191,7 @@ sw.addEventListener('click', () => {
 });
 
 applyHashGA();
+readDoppler();
 applyLang();
 const start = parseHash().tab;
 select(start >= 0 ? start : 0, false, true);
