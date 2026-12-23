@@ -456,7 +456,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
           <div class="send" id="send">
             <a class="btn" id="toRast" href="../rast/index.html"><span data-i="send">Prenesi u Rast</span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></a>
             <p class="hint" data-i="sendHint"></p>
-            <a class="btn" id="toPe" href="../preeklampsija/index.html" hidden><span data-i="sendPe">Prenesi u Rizik preeklampsije</span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></a>
+            <a class="btn" id="toPe" href="../preeklampsija/index.html" hidden><span data-i="sendPe">Prenesi u Rizik za preeklampsiju</span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></a>
           </div>
         </div>
         <div class="empty" id="emptyState" hidden>
@@ -571,7 +571,7 @@ const T = {
     clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda',
     fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
     note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
-    dec: ',', send: 'Prenesi u Rast', sendPe: 'Prenesi u Rizik preeklampsije', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
+    dec: ',', send: 'Prenesi u Rast', sendPe: 'Prenesi u Rizik za preeklampsiju', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
     emp: ['Unesite gestacijsku dob i najmanje jedan Doppler nalaz.', 'Unesite gestacijsku dob (18+0 do 40+0) i MCA-PSV.', 'Unesite gestacijsku dob i MCA-PSV oba blizanca.'],
     unit: s => `Provjerite unos: ${s}.`, unitPsv: 'MCA-PSV se unosi u cm/s.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.',
     outIdx: (n, r) => `Van raspona krivulje ${n} (${r})`, outPsv: (n, r) => `Gestacijska dob je izvan raspona reference ${n} (${r}), pa se MoM ne računa.`, outKlar: 'Za 15+0 do 17+6 može se izabrati Klaritsch 2009.',
@@ -1121,7 +1121,7 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
   bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik preeklampsije', 'Drugo'],
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
   en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',

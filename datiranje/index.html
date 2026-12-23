@@ -488,7 +488,7 @@ const T = {
     crlHint: 'Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).',
     crlWarn: 'CRL je iznad 84 mm. Za datiranje koristite HC (tab UZ II tromjesečje).',
     fl: 'FL (opcionalno)', hcHint: 'Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.',
-    toPe: g => `Prenesi ${g} u Rizik preeklampsije`,
+    toPe: g => `Prenesi ${g} u Rizik za preeklampsiju`,
     result: 'Rezultat', edd: 'Termin poroda', gaToday: 'Gestacijska dob danas', gaOn: 'Gestacijska dob na dan', pickLbl: 'Izaberi datum', wd: 'sedm.+dana',
     eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
     fTitle: 'Formula', rTitle: 'Reference',
@@ -805,7 +805,7 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
   bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik preeklampsije', 'Drugo'],
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
   en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',

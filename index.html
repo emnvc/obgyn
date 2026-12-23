@@ -63,7 +63,9 @@ header .wrap{display:flex;align-items:flex-start;justify-content:space-between;g
 main{flex:1;padding-block:clamp(56px,11vh,120px) clamp(40px,8vh,88px)}
 h1{margin:0 0 clamp(24px,4vw,36px);font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
 
-.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+/* Rows: dating | growth, fluid | Doppler, preeclampsia */
+.cards>li:nth-child(2){grid-column-start:1}
 .cards>li{display:flex;container-type:inline-size}
 /* Strict 4:3, split into quarters: icon owns the top-left quarter, text the bottom half */
 .card{flex:1;position:relative;display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:0;background:var(--card);color:inherit;text-decoration:none;touch-action:manipulation;
@@ -99,7 +101,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);max-width:no
 .swap{transition:filter 140ms ease,opacity 140ms ease}
 .swapping .swap{filter:blur(2px);opacity:.35}
 
-@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Large screens: low cards with the icon beside the text, so all three rows fit a landscape screen. Phones and portrait tablets keep the strict 4:3 */
+@media (min-width:981px){
+  .card{aspect-ratio:auto;height:clamp(112px,18svh,168px);grid-template:minmax(0,1fr)/auto minmax(0,1fr);align-items:center;column-gap:26px;padding-inline:26px}
+  .ico{margin-left:0;width:64px}
+  .card .txt{grid-area:1/2;align-self:center;padding:0 22px 0 0}
+  .card h2{font-size:18px}
+  .card p{font-size:14.5px}
+}
+@media (min-width:981px) and (min-height:760px){.ico{width:96px}}
 @media (max-width:560px){
   .cards{grid-template-columns:minmax(0,1fr);gap:12px}
   .role{letter-spacing:0}
@@ -195,10 +205,10 @@ const T = {
     switchLabel: 'Jezik: bosanski. Prebaci na engleski', soon: 'Uskoro dostupno',
     cards: [
       ['Datiranje trudnoće', 'CRL, gestacijska dob i termin poroda.'],
-      ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
-      ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
       ['Rast fetusa', 'SGA, FGR i LGA.'],
-      ['Rizik preeklampsije', 'FMF 11–13+6, kriteriji za aspirin i sFlt-1/PlGF.']
+      ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
+      ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
+      ['Rizik za preeklampsiju', 'FMF 11–13+6, kriteriji za aspirin i sFlt-1/PlGF.']
     ]
   },
   en: {
@@ -209,19 +219,19 @@ const T = {
     switchLabel: 'Language: English. Switch to Bosnian', soon: 'Coming soon',
     cards: [
       ['Pregnancy dating', 'CRL, gestational age and due date.'],
-      ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
-      ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
       ['Fetal growth', 'SGA, FGR and LGA.'],
+      ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
+      ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
       ['Preeclampsia risk', 'FMF 11–13+6, aspirin criteria and sFlt-1/PlGF.']
     ]
   }
 };
 
-const ICONS = [ // 16×16 pixel icons: embryo from the Impeccable mockup; Doppler, fluid and growth from the UI Pro Max mockup
+const ICONS = [ // 16×16 pixel icons: embryo from the Impeccable mockup; growth, fluid and Doppler from the UI Pro Max mockup
   ['......####......', '....##....##....', '...#........#...', '...#..#......#..', '...#.........#..', '....#........#..', '.....###.....#..', '........#....#..', '.......##....#..', '........#...#...', '.........#.#....', '..........#.....', '................', '#..............#', '################', '#..............#'],
-  ['................', '................', '..#.......#.....', '..#.......#.....', '.#.#.....#.#....', '.#.#.....#.#....', '.#..#....#..#...', '#...#...#...#...', '#....#..#....#..', '......##......##', '................', '################', '................', '..#....#....#...', '................', '................'],
-  ['................', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '################', '................', '................', '................'],
   ['#...............', '#.............##', '#...........##..', '#.........##....', '#.......##....##', '#.....##....##..', '#....#....##....', '#...#...##....##', '#..#..##....##..', '#.#..#....##....', '##.#....##......', '#.#...##........', '##..##..........', '#.##............', '#...............', '################'],
+  ['................', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '################', '................', '................', '................'],
+  ['................', '................', '..#.......#.....', '..#.......#.....', '.#.#.....#.#....', '.#.#.....#.#....', '.#..#....#..#...', '#...#...#...#...', '#....#..#....#..', '......##......##', '................', '################', '................', '..#....#....#...', '................', '................'],
   ['.....######.....', '...##......##...', '..#..........#..', '.#.....#......#.', '.#..........#.#.', '#..#.......#...#', '#.........#....#', '#........#.....#', '#.......##...#.#', '#.......##.....#', '.#............#.', '.#...######...#.', '..#..........#..', '...##......##...', '.....######.....', '................']
 ];
 const ARROW = ['...####','.....##','....#.#','...#..#','..#....','.#.....','#......'];
@@ -235,7 +245,7 @@ const svg = (rows, cls) => {
 
 /* All five calculators exist; inside a Claude artifact the dating card opens the calculator artifact */
 const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'dopler/index.html', 'plodova-voda/index.html', 'rast/index.html', 'preeklampsija/index.html'];
+const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'rast/index.html', 'plodova-voda/index.html', 'dopler/index.html', 'preeklampsija/index.html'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `
@@ -325,7 +335,7 @@ cardsEl.addEventListener('click', e => {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
   bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik preeklampsije', 'Drugo'],
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
   en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
