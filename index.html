@@ -197,7 +197,8 @@ const T = {
       ['Datiranje trudnoće', 'CRL, gestacijska dob i termin poroda.'],
       ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
       ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
-      ['Rast fetusa', 'SGA, FGR i LGA.']
+      ['Rast fetusa', 'SGA, FGR i LGA.'],
+      ['Rizik preeklampsije', 'FMF 11–13+6, kriteriji za aspirin i sFlt-1/PlGF.']
     ]
   },
   en: {
@@ -210,7 +211,8 @@ const T = {
       ['Pregnancy dating', 'CRL, gestational age and due date.'],
       ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
       ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
-      ['Fetal growth', 'SGA, FGR and LGA.']
+      ['Fetal growth', 'SGA, FGR and LGA.'],
+      ['Preeclampsia risk', 'FMF 11–13+6, aspirin criteria and sFlt-1/PlGF.']
     ]
   }
 };
@@ -219,7 +221,8 @@ const ICONS = [ // 16×16 pixel icons: embryo from the Impeccable mockup; Dopple
   ['......####......', '....##....##....', '...#........#...', '...#..#......#..', '...#.........#..', '....#........#..', '.....###.....#..', '........#....#..', '.......##....#..', '........#...#...', '.........#.#....', '..........#.....', '................', '#..............#', '################', '#..............#'],
   ['................', '................', '..#.......#.....', '..#.......#.....', '.#.#.....#.#....', '.#.#.....#.#....', '.#..#....#..#...', '#...#...#...#...', '#....#..#....#..', '......##......##', '................', '################', '................', '..#....#....#...', '................', '................'],
   ['................', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '################', '................', '................', '................'],
-  ['#...............', '#.............##', '#...........##..', '#.........##....', '#.......##....##', '#.....##....##..', '#....#....##....', '#...#...##....##', '#..#..##....##..', '#.#..#....##....', '##.#....##......', '#.#...##........', '##..##..........', '#.##............', '#...............', '################']
+  ['#...............', '#.............##', '#...........##..', '#.........##....', '#.......##....##', '#.....##....##..', '#....#....##....', '#...#...##....##', '#..#..##....##..', '#.#..#....##....', '##.#....##......', '#.#...##........', '##..##..........', '#.##............', '#...............', '################'],
+  ['.....######.....', '...##......##...', '..#..........#..', '.#.....#......#.', '.#..........#.#.', '#..#.......#...#', '#.........#....#', '#........#.....#', '#.......##...#.#', '#.......##.....#', '.#............#.', '.#...######...#.', '..#..........#..', '...##......##...', '.....######.....', '................']
 ];
 const ARROW = ['...####','.....##','....#.#','...#..#','..#....','.#.....','#......'];
 
@@ -230,9 +233,9 @@ const svg = (rows, cls) => {
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" fill="currentColor" aria-hidden="true">${r}</svg>`;
 };
 
-/* All four calculators exist; inside a Claude artifact the dating card opens the calculator artifact */
+/* All five calculators exist; inside a Claude artifact the dating card opens the calculator artifact */
 const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'dopler/index.html', 'plodova-voda/index.html', 'rast/index.html'];
+const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'dopler/index.html', 'plodova-voda/index.html', 'rast/index.html', 'preeklampsija/index.html'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `
@@ -322,11 +325,11 @@ cardsEl.addEventListener('click', e => {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
   bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik preeklampsije', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
   en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };

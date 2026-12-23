@@ -228,6 +228,13 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+.to-pe{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin-top:16px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field);font-size:14px;text-decoration:none;touch-action:manipulation;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.to-pe[hidden]{display:none}
+.to-pe svg{flex:none;width:12px;height:12px;shape-rendering:crispEdges}
+.to-pe:active{transform:scale(.98)}
+.to-pe:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.to-pe:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.to-pe:active{transform:none}}
 /* Bug report: collapsed by default, one form at the bottom of every page */
 .bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
 .bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -400,6 +407,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
             <dt data-i="acc">Preciznost metode</dt><dd id="acc">najmanje precizna</dd>
           </dl>
           <p class="hint warn" id="rangeNote" hidden></p>
+          <a class="to-pe" id="toPe" href="../preeklampsija/index.html" hidden><span id="toPeTxt"></span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></a>
         </div>
         <div class="empty" id="emptyState" hidden>
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
@@ -480,6 +488,7 @@ const T = {
     crlHint: 'Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).',
     crlWarn: 'CRL je iznad 84 mm. Za datiranje koristite HC (tab UZ II tromjesečje).',
     fl: 'FL (opcionalno)', hcHint: 'Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.',
+    toPe: g => `Prenesi ${g} u Rizik preeklampsije`,
     result: 'Rezultat', edd: 'Termin poroda', gaToday: 'Gestacijska dob danas', gaOn: 'Gestacijska dob na dan', pickLbl: 'Izaberi datum', wd: 'sedm.+dana',
     eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
     fTitle: 'Formula', rTitle: 'Reference',
@@ -494,7 +503,7 @@ const T = {
       conc: ['Termin = datum + 266;  LMP = datum − 14', 'Datum koncepcije, inseminacije ili ovulacije uzima se kao dan koncepcije.'],
       et3: ['Termin = transfer + 263  (dan 3)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
       et5: ['Termin = transfer + 261  (dan 5)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
-      rob: ['GA (dani) = 8,052 × √(1,037 × CRL) + 23,73', 'Korigirana verzija s faktorom 1,037 (bez faktora termin je oko 1 dan kasniji). Termin = datum pregleda + (280 − GA). CRL u mm, do 84 mm.'],
+      rob: ['GA (dani) = 8,052 × √(1,037 × CRL) + 23,73', 'Korigirana verzija s faktorom 1,037 (bez faktora termin je oko 1 dan kasniji). Računaju se navršeni dani, bez decimala, kao u FMF kalkulatoru. Termin = datum pregleda + (280 − GA). CRL u mm, do 84 mm.'],
       ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm.'],
       hcig: ['ln GA = 0,03243 × (ln HC)² + 0,001644 × FL × ln HC + 3,813', 'GA u danima, HC i FL u mm. Bez FL: ln GA = 0,05970 × (ln HC)² + 0,000000006409 × HC³ + 3,3258.'],
       had: ['MA (sedm.) = 11,19 + 0,070 × HC × FL + 0,263 × HC', 'HC i FL u cm (Tabela 1 originalnog rada). Bez FL: MA = 8,96 + 0,540 × HC + 0,0003 × HC³.']
@@ -515,6 +524,7 @@ const T = {
     crlHint: 'If CRL was measured more than once, enter the mean. Above 84 mm use HC (Second-trimester US tab).',
     crlWarn: 'CRL is above 84 mm. Use HC for dating (Second-trimester US tab).',
     fl: 'FL (optional)', hcHint: 'Use only when there is no first-trimester scan. Warns when the estimated age is above 24 weeks.',
+    toPe: g => `Transfer ${g} to Preeclampsia risk`,
     result: 'Result', edd: 'Due date', gaToday: 'Gestational age today', gaOn: 'Gestational age on date', pickLbl: 'Choose date', wd: 'wk+days',
     eqLmp: 'Equivalent LMP', conc: 'Conception (estimate)', tri: 'Trimester', acc: 'Method accuracy',
     fTitle: 'Formula', rTitle: 'References',
@@ -529,7 +539,7 @@ const T = {
       conc: ['Due date = date + 266;  LMP = date − 14', 'The date of conception, insemination or ovulation is taken as the day of conception.'],
       et3: ['Due date = transfer + 263  (day 3)', 'The most precise method: 266 days from conception minus the embryo age.'],
       et5: ['Due date = transfer + 261  (day 5)', 'The most precise method: 266 days from conception minus the embryo age.'],
-      rob: ['GA (days) = 8.052 × √(1.037 × CRL) + 23.73', 'Corrected version with the 1.037 factor (without it the due date is about 1 day later). Due date = scan date + (280 − GA). CRL in mm, up to 84 mm.'],
+      rob: ['GA (days) = 8.052 × √(1.037 × CRL) + 23.73', 'Corrected version with the 1.037 factor (without it the due date is about 1 day later). Completed days are used, without decimals, as in the FMF calculator. Due date = scan date + (280 − GA). CRL in mm, up to 84 mm.'],
       ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm; ACOG recommends CRL dating up to 84 mm.'],
       hcig: ['ln GA = 0.03243 × (ln HC)² + 0.001644 × FL × ln HC + 3.813', 'GA in days, HC and FL in mm. Without FL: ln GA = 0.05970 × (ln HC)² + 0.000000006409 × HC³ + 3.3258.'],
       had: ['MA (wks) = 11.19 + 0.070 × HC × FL + 0.263 × HC', 'HC and FL in cm (Table 1 of the original paper). Without FL: MA = 8.96 + 0.540 × HC + 0.0003 × HC³.']
@@ -652,7 +662,7 @@ const todayDay = () => { const n = new Date(); return Date.UTC(n.getFullYear(), 
 const dateTxt = day => { const d = new Date(day * DAY); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`; };
 const wk = days => `${Math.floor(days / 7)}+${days - Math.floor(days / 7) * 7}`;
 const num = id => { const x = parseFloat(String($(id).value).replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
-/* Each method returns the equivalent first day of the last period (in days) or null; GA from a scan is rounded to whole days */
+/* Each method returns the equivalent first day of the last period (in days) or null; GA from a scan is rounded to whole days, Robinson CRL is cut to completed days as in the FMF calculator */
 const fromScan = (scan, ga) => scan === null || !isFinite(ga) ? null : scan - Math.round(ga);
 const METHOD = {
   lmp: () => { const l = toDay($('lmp-date').value), c = num('lmp-cycle'); return l === null || !c || c < 21 || c > 45 ? null : l + (Math.round(c) - 28); },
@@ -661,7 +671,7 @@ const METHOD = {
   crl: () => {
     const crl = num('crl-mm'); if (!crl) return null;
     /* Robinson & Fleming 1975, corrected form; INTERGROWTH-21st: Papageorghiou 2014 */
-    const ga = $('crl-ig').checked ? 40.9041 + 3.21585 * Math.sqrt(crl) + 0.348956 * crl : 8.052 * Math.sqrt(1.037 * crl) + 23.73;
+    const ga = $('crl-ig').checked ? 40.9041 + 3.21585 * Math.sqrt(crl) + 0.348956 * crl : Math.floor(8.052 * Math.sqrt(1.037 * crl) + 23.73);
     return fromScan(toDay($('crl-date').value), ga);
   },
   hc: () => {
@@ -701,6 +711,10 @@ const calc = () => {
   $('triV').textContent = now < 0 ? '—' : tx.triN[now < 98 ? 0 : now < 196 ? 1 : 2];
   const rn = now < 0 ? tx.fut : now > 294 ? tx.post : '';
   $('rangeNote').textContent = rn; $('rangeNote').hidden = !rn;
+  /* Transfer to the preeclampsia calculator at 11+0 to 14+1: GA on the scan day for CRL, otherwise today */
+  const peGa = t.id === 'crl' ? toDay($('crl-date').value) - lmp : now, pe = peGa >= 77 && peGa <= 99;
+  $('toPe').hidden = !pe;
+  if (pe) { $('toPe').href = `../preeklampsija/index.html#fmf&ga=${wk(peGa)}`; $('toPeTxt').textContent = tx.toPe(wk(peGa)); }
   /* second-trimester: warn above 24 weeks at the time of the scan */
   const hd = toDay($('hc-date').value), late = t.id === 'hc' && hd !== null && hd - lmp > 168;
   $('hcHint').textContent = late ? tx.hcWarn : tx.hcHint;
@@ -791,11 +805,11 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
   bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Drugo'],
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik preeklampsije', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
   en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Other'],
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
