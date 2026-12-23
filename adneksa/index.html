@@ -278,6 +278,8 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 #srBox{gap:0}
 #srBox>*+*{margin-top:18px}
 #srBox .gh+.hint{margin-top:8px}
+#srBox h3{transition:opacity 140ms ease}
+#srBox.locked h3{opacity:.45}
 /* ADNEX notice: always in view on that tab, before the inputs and the result */
 .cert{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px clamp(14px,2.4vw,28px);border:1px solid var(--warn);background:linear-gradient(var(--warn-zone-2),var(--warn-zone-2)),var(--field);font-size:14px;line-height:1.5}
 .cert:not([hidden]){animation:fade 140ms ease-out}
@@ -317,7 +319,8 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .how h2+*{margin-top:0}
 .how dl+p{margin-top:18px}
 @media (hover:hover) and (pointer:fine){.opt:not(.off):hover{border-color:var(--ink)}.btn.main:hover svg{transform:translateX(2px)}}
-@media (max-width:860px){.how .terms{grid-template-columns:minmax(0,1fr)}}
+/* One column: once a descriptor fits, the locked list steps aside so that the result stands right below */
+@media (max-width:860px){.how .terms{grid-template-columns:minmax(0,1fr)}#srBox.skip #sr{display:none}}
 @media (max-width:560px){.wide>svg{display:none}.quad.one{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:420px){.seg span{padding:0 8px}}
 @media (prefers-reduced-motion:reduce){.opt:active,.btn:active{transform:none}.opt input::after,.btn svg{transition:none}.btn.main:hover svg{transform:none}}
@@ -370,9 +373,9 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
           <p class="hint" data-i="bdHint"></p>
           <div class="opts" id="bd" role="radiogroup" aria-labelledby="bdH"></div>
           <p class="hint" id="bdOff" hidden></p>
-          <div class="fields" id="srBox" hidden>
+          <div class="fields locked" id="srBox">
             <h3 class="gh" data-i="srT">2. Simple Rules</h3>
-            <p class="hint" data-i="srHint"></p>
+            <p class="hint" id="srHint" data-i="srHint"></p>
             <div id="sr"></div>
           </div>
         </div>
@@ -551,9 +554,9 @@ const T = {
     certS: 'Nezavisan proračun, nije certificirano medicinsko sredstvo ni zvanični IOTA alat.',
     menoLbl: 'Menopauzalni status', pre: 'Premenopauza', post: 'Postmenopauza', dLbl: 'Najveći promjer lezije', dLbl2: 'Najveći promjer lezije',
     bdT: '1. Benigni deskriptori', bdHint: 'Izaberite opis koji odgovara. Svi važe samo za unilokularnu cistu manju od 100 mm.',
-    bd: { 1: ['Sadržaj kao mliječno staklo, premenopauza', 'Upućuje na endometriom'], 2: ['Miješana ehogenost i akustične sjene, premenopauza', 'Upućuje na dermoidnu cistu (zreli teratom)'], 3: ['Anehogen sadržaj, glatki unutrašnji zidovi', 'Upućuje na jednostavnu cistu ili cistadenom'], 4: ['Druga unilokularna cista, glatki unutrašnji zidovi', 'Svaki drugi sadržaj'], 0: ['Nijedan opis ne odgovara', 'Otvara Simple Rules'] },
+    bd: { 1: ['Sadržaj kao mliječno staklo, premenopauza', 'Upućuje na endometriom'], 2: ['Miješana ehogenost i akustične sjene, premenopauza', 'Upućuje na dermoidnu cistu (zreli teratom)'], 3: ['Anehogen sadržaj, glatki unutrašnji zidovi', 'Upućuje na jednostavnu cistu ili cistadenom'], 4: ['Druga unilokularna cista, glatki unutrašnji zidovi', 'Svaki drugi sadržaj'], 0: ['Nijedan opis ne odgovara', 'Otključava Simple Rules'] },
     bdBig: 'Lezija je 100 mm ili veća, pa deskriptori ne važe.', bdPost: 'Prva dva deskriptora važe samo u premenopauzi.',
-    srT: '2. Simple Rules', srHint: 'Označite sva obilježja koja vidite.', gB: 'Benigna obilježja', gM: 'Maligna obilježja', none: 'Nijedno od ovih obilježja',
+    srT: '2. Simple Rules', srHint: 'Označite sva obilježja koja vidite.', srLock: 'Zaključano dok ne odgovorite na deskriptore. Otključava se izborom „Nijedan opis ne odgovara“ ili kod lezije od 100 mm i veće.', srSkip: 'Nije potrebno, jer benigni deskriptor odgovara.', gB: 'Benigna obilježja', gM: 'Maligna obilježja', none: 'Nijedno od ovih obilježja',
     sr: { B1: 'Unilokularna cista', B2: 'Najveći solidni dio manji od 7 mm', B3: 'Akustične sjene', B4: 'Glatka multilokularna lezija manja od 100 mm', B5: 'Bez protoka na kolor dopleru (kolor skor 1)', M1: 'Nepravilna solidna lezija', M2: 'Ascites', M3: 'Najmanje 4 papilarne projekcije', M4: 'Nepravilna multilokularno-solidna lezija, 100 mm ili veća', M5: 'Vrlo jak protok (kolor skor 4)' },
     emp: { bd: 'Izaberite deskriptor koji odgovara, ili „Nijedan opis ne odgovara“.', meno: 'Označite menopauzalni status: ovaj deskriptor važi samo u premenopauzi.', d: 'Unesite najveći promjer: deskriptori važe samo za lezije manje od 100 mm.', dSr: 'Unesite najveći promjer: obilježja B4 i M4 zavise od granice 100 mm.', sr: 'Označite obilježja koja vidite, ili „Nijedno od ovih obilježja“.', adnex: 'Unesite dob, najveći promjer lezije, najveći solidni dio i vrstu ustanove.' },
     clash: (a, b) => `${a} i ${b} se po IOTA definicijama ne mogu javiti u istoj leziji. Ispravite izbor.`,
@@ -590,9 +593,9 @@ const T = {
     certS: 'Independent calculation, not a certified medical device and not an official IOTA tool.',
     menoLbl: 'Menopausal status', pre: 'Premenopausal', post: 'Postmenopausal', dLbl: 'Largest diameter of the lesion', dLbl2: 'Largest lesion diameter',
     bdT: '1. Benign descriptors', bdHint: 'Choose the description that fits. All apply only to a unilocular cyst smaller than 100 mm.',
-    bd: { 1: ['Ground-glass echogenicity, premenopausal', 'Suggests endometrioma'], 2: ['Mixed echogenicity and acoustic shadows, premenopausal', 'Suggests benign cystic teratoma'], 3: ['Anechoic fluid, smooth internal walls', 'Suggests simple cyst or cystadenoma'], 4: ['Other unilocular cyst, smooth internal walls', 'Any other content'], 0: ['No description fits', 'Opens the Simple Rules'] },
+    bd: { 1: ['Ground-glass echogenicity, premenopausal', 'Suggests endometrioma'], 2: ['Mixed echogenicity and acoustic shadows, premenopausal', 'Suggests benign cystic teratoma'], 3: ['Anechoic fluid, smooth internal walls', 'Suggests simple cyst or cystadenoma'], 4: ['Other unilocular cyst, smooth internal walls', 'Any other content'], 0: ['No description fits', 'Unlocks the Simple Rules'] },
     bdBig: 'The lesion is 100 mm or larger, so the descriptors do not apply.', bdPost: 'The first two descriptors apply only before menopause.',
-    srT: '2. Simple Rules', srHint: 'Mark every feature you see.', gB: 'Benign features', gM: 'Malignant features', none: 'None of these features',
+    srT: '2. Simple Rules', srHint: 'Mark every feature you see.', srLock: 'Locked until the descriptors are answered. “No description fits”, or a lesion of 100 mm or more, unlocks them.', srSkip: 'Not needed, because a benign descriptor fits.', gB: 'Benign features', gM: 'Malignant features', none: 'None of these features',
     sr: { B1: 'Unilocular cyst', B2: 'Largest solid component smaller than 7 mm', B3: 'Acoustic shadows', B4: 'Smooth multilocular lesion smaller than 100 mm', B5: 'No blood flow on color Doppler (color score 1)', M1: 'Irregular solid lesion', M2: 'Ascites', M3: 'At least 4 papillary projections', M4: 'Irregular multilocular-solid lesion, 100 mm or larger', M5: 'Very strong blood flow (color score 4)' },
     emp: { bd: 'Choose the descriptor that fits, or “No description fits”.', meno: 'Select the menopausal status: this descriptor applies only before menopause.', d: 'Enter the largest diameter: the descriptors apply only to lesions smaller than 100 mm.', dSr: 'Enter the largest diameter: features B4 and M4 depend on the 100 mm limit.', sr: 'Mark the features you see, or “None of these features”.', adnex: 'Enter age, largest lesion diameter, largest solid component and type of center.' },
     clash: (a, b) => `By the IOTA definitions, ${a} and ${b} cannot occur in the same lesion. Correct the selection.`,
@@ -699,14 +702,21 @@ const paintIota = () => {
   $('sr').innerHTML = [[AM.B, L.gB], [AM.M, L.gM]].map(([a, t]) => `<div class="fgrp"><h3>${esc(t)}</h3><div class="checks">${a.map(row).join('')}</div></div>`).join('') +
     `<div class="fgrp gh"><label class="check"><input type="checkbox" id="srNone"${S.none ? ' checked' : ''}><span>${esc(L.none)}</span></label></div>`;
 };
-/* Options that the diameter or menopause rules out are greyed; the reason stands under the list */
+/* Options that the diameter or menopause rules out are greyed; the reason stands under the list.
+   Simple Rules are always in view, but locked until no descriptor fits; marks made before are kept and come back on unlocking */
 const layout = () => {
   const L = tx(), d = diam(), meno = radio('meno'), big = d !== null && d >= 100;
   document.querySelectorAll('#bd input').forEach(el => { const ok = AM.bdOk(+el.value, meno, d); el.disabled = !ok; el.closest('.opt').classList.toggle('off', !ok); });
-  document.querySelectorAll('#sr input[data-f]').forEach(el => { const ok = AM.srOk(el.dataset.f, d); el.disabled = !ok; el.closest('.check').classList.toggle('off', !ok); });
+  const open = S.bd === 0;
+  document.querySelectorAll('#sr input').forEach(el => {
+    const f = el.dataset.f, ok = open && (!f || AM.srOk(f, d));
+    el.checked = open && (f ? S.f.has(f) : S.none);
+    el.disabled = !ok; el.closest('.check').classList.toggle('off', !ok);
+  });
   const why = big ? L.bdBig : meno === 'post' ? L.bdPost : '';
   setTxt('bdOff', why); $('bdOff').hidden = !why;
-  $('srBox').hidden = S.bd !== 0;
+  $('srBox').classList.toggle('locked', !open); $('srBox').classList.toggle('skip', S.bd > 0);
+  setTxt('srHint', open ? L.srHint : S.bd > 0 ? L.srSkip : L.srLock);
 };
 /* Runs when a field is left, not on every key, so that typing 120 does not clear a mark at "1" */
 const prune = () => {
@@ -714,7 +724,6 @@ const prune = () => {
   if (d !== null && d >= 100) S.bd = 0; else if (S.bd !== null && !AM.bdOk(S.bd, meno, d)) S.bd = null;
   [...S.f].forEach(k => { if (!AM.srOk(k, d)) S.f.delete(k); });
   document.querySelectorAll('#bd input').forEach(el => { el.checked = +el.value === S.bd; });
-  document.querySelectorAll('#sr input[data-f]').forEach(el => { el.checked = S.f.has(el.dataset.f); });
 };
 const calcIota = n => {
   const L = tx(), bad = [], d = get('dI', 'd', bad), meno = radio('meno');
@@ -863,9 +872,7 @@ $('panel').addEventListener('input', e => {
   if (el.name === 'bd') S.bd = +el.value;
   /* one diameter, two fields */
   if (el.id === 'dI') $('dA').value = el.value; else if (el.id === 'dA') $('dI').value = el.value;
-  const wasClosed = $('srBox').hidden;
   calc();
-  if (wasClosed && !$('srBox').hidden) $('srBox').animate([{ opacity: 0, transform: reduce.matches ? 'none' : 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
 });
 $('panel').addEventListener('change', e => { if (['dI', 'dA'].includes(e.target.id) || e.target.name === 'meno') { prune(); calc(); } });
 $('toAdnex').addEventListener('click', toAdnex);
