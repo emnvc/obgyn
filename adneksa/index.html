@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adneksalne mase</title>
+<meta name="claude:search" content="Kalkulator za adneksalne mase: IOTA benigni deskriptori i Simple Rules, te ADNEX rizik maligniteta s CA-125 ili bez njega (borderline, stadij I, stadij II–IV, metastaza). Ispod su formula, IOTA pojmovi i reference.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAA3IAA4AAAAAOBgAAA1xAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGlIbhAAcbAZgAIQ+EQgKzxS6dAuDNgABNgIkA4ZoBCAFhEYHhEwbSyujopj9oigdjL/FXx1wAlexnQcwCW20L3e5YtAXv+svBPpyDmTChMmLt7j6YUEoWaoQjUQLDUUTBmOMzGPbA57+vSTlrIxGve3DRHn+/49++9z7h8ZJizgOcPRpsJa3wggDDzyMWl788r+/ub7AN9wyhlwEqMo6vKhNLfxHe99dEiMQDoRDxgiMKfWtmfk/mUPpGqcj7X+UXcpc2v9NM6lGu96rjV5ag+HKARhAQ4j3//n6nhlpi+SmXbuvrxaWotHal7HS9pzS0AWgCwwtpUO/AHSABOAAGkRyBy8wEAegmJqWoJRbpdiBDcYgmAmXoAWBW1LwV0pbxuYz+LmMUKkSX9cZCEMfAAAxGCJEgIjoIvrikAT5SKmuyFnnsS66hEUIIEYEzjrnvPrrCSDFi0LHaTklEOMA0GoxAMKccw6mV5oF4snreiEAw4OQkCEiBVBWZiVKb+gSJCp+8cvQjMYBiBhlZCJQqqBLEzW1kJrvaiE3WRVPB61jGn0Ulfh4jMFf3xvoJ9189Nqa4KldMrIodc0DsLfd5xEfuRVPOb7cbbWDGGUKF0Y46l29djPWKNtbwzdVJ9ND6HzllwRyol9J7FXrFQsW//fGRGLBAmVTthvmPncFcK8rAqGzJ0+MyQZOeQCcmLA15l2Il1GPmM3V6cXr/VPw6PZ8fMr/zw49iEEawN3T38QHw5wU4QzHmqEPhj6hoTTdyzDt+xNGT71xdTATCYB5qwoA2Ydr0ymC/LY9fCAoAFLrWnqSnYeD9A6POKFWCLC/fgMIAPqjvQAeC2CA7jDFouuBKy+ABx5HTI+/SP1pqZg5XnebWI4V8zu8NW/PO/FufBS/1tFJC6CHFyDKwhThu8D2Hdu8JW87FPnJvQHpAAD/N/5z+288eiQAD+8rd2n0YCoCuAGSnA4Q0lX0SoPF/+Ew0gTrTbfXGZtsMN8C0xw0xiyjzTDWOMcccdQkGxEJKV36TJgyY86GLTv2HDjy5M2HLz/+QoQKEy7SYjMtcco8V0VJkixVuhy58uQrUapMuQpVmrSQkVNSaddBR510tdBOi5wwykS77bfHAbtsccVW3ax20mzb3LTDcYMNcc1pm01xyyDdrSFrmKGGm0yAsIxI5cw9AxUj1ixYsqLnlysnzty5OMRNsACBgkTwohAnWowEseIlSpEtQ6YsxQoUKpKmUp1qNRrUOqxeGzWNVp0168JDo5VWWWq5FZYhOCgBvoF8Qk4BS++wsgOoJYB8AAoNmAzsGGG8XkIIju0akMCKaITYANKA8Y6VAc1BCT5etljyKyFilz7kIsKrbDIGtSYKggxG9hJso2hu0p1joEe+OCiwyIcexFEc3cTGYgHEK7lzlrzdeyIu7lJnXp7dS35QOR9xaVFFUlVVHw6L+hHPKtEXVe2J+AIfNVzUo1W75bmlnviJ0PjqXIoi9OuLyQ2FUVrXY6K5pKAubFnxKPx4Wvm9bEpJ37+ySpxT71U+pVMjp2xXFfFWcXAayWGv0J9nr78RzxCkX88DJ9WP4Xy9ERdmPPUR09zffyNLQhrGamxoYKWo0Lo6RNFX1gO87U7wFKoX/ivaCNVcsioYcjxAGRvnWpIE2IaOoKjGS48PnUXZyABjULFXgBwUO2Cc2D0nqC6qZxV9zcjNsywmfYHQlilSGdElNrRGjymDmlETZ+A4BSt6sc20L+wQSKNzzzXWkzMkCtcglXuvAxHn4QnT8YxEgWpMHFBg487BDKNPt6KjwepFu5VTj8O0CdANkAcmSDTjmmBKmA24604KS6BG5oloKC5HDXdzJqDm/w/LMybHzFRPcJORIxETsIqwUM/+9s+lnX6JAEy3InmW0eyjcwB7RnrGi0Zllce8Ub8cdBMT2NZYcpLR1ufbCAyZGLl5jolI1gxZ15woKx0uMfi2TDGPxx0SRlyhYmEHP6VE2bqYOH8JGdOpRbWYZo9pEwsbQazqWJUhdY0Q/ZcqpZI222MrtJdidNDTa75Yc35YmwELC71KugdkohRFbFEhpFoCJxreKTYbzVc3jXAMH3hyC58sIDsv+/mUTzw7w4UHAfc42MkS6onO+KmTyTVrIegrKyXNTU25KRWs42KB9KSXLQ9xlzWP7qDmBHd6H10ntwkGmra7mtLmADMaZyag8yUf44LWyO8kMALaIQe06HoNx8wHS07gnx01MSzBJgqH9aRoc4AyKnl0utElys6vRYgVNl6vnlmaC9n+Vk5PXpfQbnH2AXLF0urUuHvVqzhY9QoSct8cu60MSrSzjNpA0pCF71Y3hqslwcwutOZvQxwtYKLV3ak1ZbU6d0mgWbdkgzVGoMk7RFYpw2l9GoW1NN+eoiNmsak+lRF+2cIvofVWLumjC22PG238jf1Gji4SscCwsJ0+WHUCRnzNOnH501v9OHbeNtFMEy3h0JGyIHp80zRODoiRkNDxne+572qG2AJEsHUSXPhV7RKZ5RpmQdKTJz3R6kkyY8yeHcXXwzYO63OHZi0WzwywdkAL7olOqS9lifFuJJGPM2hOdjfKXkr8VL9ym2GRGL30YE/qHWRbITu5c8jDAZ2Am2XAO+EDB81C1QLEv73sze7gGDIsusIdCphZFsIijRIYLXxWyS2jYn+q21iwAx070TolvIkGaG8HE9GBHMiMoFPx1WFbmiaBtn+ZuFoxCAYvgTiwg1bt17X6NOTGKnU7XeU7Fy9vdfsk4WosQi/Bq3mKQ8Bsy/ubRrMNdHvWqgNCMi935qsu/TIdAV+0QDNMNNRvEs2dZ22q5qBeqrQT3xJrn+ViyWIohc+o1uvStTlGa3AuL9zN6Ct+9QRragy0nNhddZ3GVM3AIwCc60Whfkia562pOxvtU0SSPqc6yS7jDixhNrcW0ls+IeYsneLMfTaJCTlBXkHEgFBt5pgdUN9SvxTeXFNNsCgTprlEAIHWmBvsT3gz42eHxNiejfLyUOSKGjC7w1Z6NIwS6awsb0+qgKgND4t6T1ealCYz7Vh/TcTqWYy0hlXojjiqXAEG9hV3vWL8NVuB3AW8ueYVG+21oGCVo0tOBJ6Y5yeZVLyVvChEUX54rLQka+z0Gja2ygTOEuxt6PiKL3zhHGc8Pe5R3Rv3cqaG/gKbjec0vDW0Jj/6zgUnqx7xyFHpLe/Iql06zYlto66ie4p61a+tDjBAZuOym+S1aPvMMmK+VCw9IxxbsYjizWmlzdObaIbkJVA3ikhqxU4SoBKeQ+NdpxnFXJdlYbhWu2C08a+asvCd12W5fa0Rdu4suFywWFr2E3HTbxM4LelmF43mWfVpb3cZ0X9PZTICU5MGdD7OHzy7hQQIdV4Intt8URXp5ss/HH0T0YEL0oGzerPrnFQxD57fcuGNJP9N1RzVyCHcx3UMrDr6F1VH/6LqGFbu3PV3CPoH/YP+IvyESOd13WpRLNTOcYybnE0wPZgeTA+muxWj1qq41s5xoKsCg6q4U+8VR50iH8cbiDTr/0lJWqQL9YfuSNGlQf4iJFejRw/3+fjp40fcfekSAAA8AAAOB4HEjH552PhfONxA3EzLLqs1pJIeKV8zht+u/t4/rERTVwZzfbq7t91Wftiwv/+jkcq6psS5pr7V2fskkSpLeuNrd+v/d8QQ0iAAAUjSZcSl/gxi/sUG7EsAdh38NgCA+1/zp9pUQk5WTgoxYJVTAS3uB9n4hDcA2Tq3q1PwMtlLaY3yzJ2IwYn0oBrYye/EtPxwhoKdWOxvLmY320Ev/7DFnbPLCthAvtaxiYzMY7UJil5gOkAgp1CUSv+OFkGb2n3zZXA+nEVWWLWdLZCLlaQ1hOUCQrGhf3JuJ7LvhKSXBswZMQxVTvk9YQQC3OZCUK8g2w9jEEBMjkUTCYDN8RPuIqaxvouhH927WFEu38Vxsf4ugRJVSqgOhSn95Rig1HW/b0ddRPFfry6adabSUVdd+OlCpZWfDjpT8JcvTY5iLdZYfouMTDtfRWQUumnVqLMyMp1dVAfks3iB/AQIECgaH53JNdbprjpMzVzYFc9Dd1xFFBXC7hvOV6iWN2/iGX4I3g47VipPdnnu0X3bUn+bSZ7sMb1yMooEp3lBkRmvRPZky+lVFQhZB+pmms0mMQGjzNd0WQrvSFdBhWXdNC3Hm3XQptWr6GBa540gYbhfvn9x9KInxvaY2rmC/N63AS5OOaHJOs3Wm8iVmxbuXvEgc9JpZ3jy4s1nGi6+MCkFw3flgqbjPlrhikk22CjYuxmq945w1TVK10WKmkISb35bChWNVmrt2iyUKk0H6V7L0DEV02k+KcuWs57sroduM1c4r6R6ti/upY++elukn02KvZ/GMqPae/U30CADVKqaasre2t1m5pk/+0VzU9p6Buw/PAyxxOGrb75HADZCGDFgx94anCWcLHbECHqEjMUzjAibbZFEh646DeIkOOqYrbbZbodVVtvvAAEpZxIjDTfGaGMNUe+lofYRRYxhptP30U48Rw6maLRUYiQQR0o6pEt6pE8GZGi8ZOPcdMtt9+fd2lUBAUmRh6GgXjCTXPRmLDGAkhTuJz3KNU0KpauDAyIk/8Tsatnf1HpC0tjcrWsj4G2CJF1VrS1yFFKToHAA) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --warn-zone:rgb(138 75 15 / .16);
+  --warn-zone-2:rgb(138 75 15 / .07);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+/* Tabs: a second, inked copy of the list sits on top and is clipped to the active tab,
+   so text and background change colour in one motion (clip-path tab technique) */
+.tabs-scroll{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.tabs-scroll::-webkit-scrollbar{display:none}
+.tabs{position:relative;width:max-content;min-width:100%;border:1px solid var(--line-strong);background:var(--card)}
+.tabs ul{list-style:none;margin:0;padding:0;display:flex}
+.tabs li{flex:1 0 auto}
+.tab{display:block;width:100%;min-height:46px;padding:12px 18px;border:0;background:none;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;text-align:center}
+.tabs ul+ul .tab{color:var(--ink-2)}
+.tabs li+li .tab{border-left:1px solid var(--line)}
+.tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.ink{position:absolute;inset:0;pointer-events:none;background:var(--ink);clip-path:inset(0 100% 0 0);transition:clip-path 240ms var(--ease-out)}
+.ink .tab{color:var(--paper);border-left-color:transparent}
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sub[hidden]{display:none}
+.fields{display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.hint.warn{color:var(--warn)}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.f legend{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;min-height:48px;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;display:flex;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+.check{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding-top:4px;font-size:14px;cursor:pointer}
+.check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer;transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
+.check input:checked{background:var(--ink);border-color:var(--ink)}
+.check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check input:active{transform:scale(.9)}
+
+/* Result: category first and largest, then the zone bar and details */
+.result{position:sticky;top:20px}
+.lbl{font-size:13px;color:var(--ink-2)}
+.top{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.cat.bad{color:var(--warn)}
+.val{margin:0;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.val b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* Zone bar: tinted risk zone, a pin marks the value; the pin moves with transform only */
+.zbar{margin-top:14px}
+.ztrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field)}
+.ztrack u{position:absolute;top:0;bottom:0;background:var(--warn-zone)}
+.ztrack u.soft{background:var(--warn-zone-2)}
+.ztrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.zpin-clip{position:absolute;inset:-6px -1px;overflow:hidden;pointer-events:none}
+.zpin{position:absolute;inset:0;transform:translateX(calc(var(--p,0) * (100% - 2px)));transition:transform 300ms var(--ease-in-out)}
+.zpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.zscale{position:relative;height:18px;margin-top:6px;font-size:12px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.zscale span{position:absolute;top:0;transform:translateX(-50%)}
+.zscale span:first-child{transform:none}
+.zscale span:last-child{transform:translateX(-100%)}
+.zbar[hidden],.zbar .zpin-clip[hidden]{display:none}
+.flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
+.flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
+.flag[hidden]{display:none}
+.rnotes{display:grid;gap:8px;margin-top:14px}
+.rnotes .hint[hidden]{display:none}
+.rnotes .hint{font-size:13.5px;color:var(--ink-2)}
+.rnotes .hint.warn{color:var(--warn)}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+#filled[hidden],.empty[hidden]{display:none}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.cats dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cats dd{margin:0;color:var(--ink-2)}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.wide{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.wide svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.wide p{margin:0}
+.how h3{margin:18px 0 0;font-size:13px;font-weight:500;color:var(--ink-2)}
+
+.catsub{margin:0;font-size:14px;color:var(--ink-2)}
+.catsub:empty{display:none}
+.znames{display:grid;margin-top:2px;font-size:12px;line-height:1.2;color:var(--ink-2);text-align:center}
+.zbar .lbl{display:block;margin-bottom:12px}
+.checks{display:grid;gap:2px}
+.btn{min-height:48px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field);font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;font-size:13px;color:var(--ink-2);text-align:left;padding:6px 8px 6px 0}
+.tbl td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}
+.tbl :is(th,td):not(:first-child){text-align:right}
+.tbl :is(th,td):last-child{padding-right:0}
+.tbl .bad{color:var(--warn);font-weight:600}
+.formula{white-space:pre}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new inputs only fade, fast enough for repeated use */
+.sub:not([hidden]){animation:fade 140ms ease-out}
+/* Notes and warnings slide in from where they are anchored (only when they appear, never on typing) */
+.hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:drop 200ms var(--ease-out)}
+/* Language swap: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.check){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.opt,.check){filter:blur(2px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  .ink,.zpin{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.opt,.check){filter:none}
+  .check input:active,.seg label:active span{transform:none}
+  .back svg,.thumb{transition:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+
+/* Adnexal mass calculator additions */
+.gh{margin:6px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.gh+.hint{margin-top:-10px}
+.fgrp h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.fgrp+.fgrp{margin-top:16px}
+/* Descriptors: one answer out of five, each a full-width target */
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:2px 12px;align-items:start;min-height:48px;padding:12px 14px;border:1px solid var(--line-strong);background:var(--field);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,box-shadow 150ms ease,opacity 140ms ease,filter 140ms ease}
+.opt input{grid-row:1/3;appearance:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:inherit;transition:border-color 120ms ease}
+.opt input::after{content:"";width:10px;height:10px;background:var(--ink);transform:scale(.6);opacity:0;transition:transform 140ms var(--ease-out),opacity 100ms ease}
+.opt input:checked{border-color:var(--ink)}
+.opt input:checked::after{transform:none;opacity:1}
+.opt input:focus-visible{outline:none}
+.opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt b{grid-column:2;font-size:14.5px;line-height:1.4;font-weight:500}
+.opt span{grid-column:2;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.opt:active{transform:scale(.99)}
+.off{opacity:.45;cursor:not-allowed}
+.opt.off:active{transform:none}
+.check.off input{cursor:not-allowed}
+.check{line-height:1.45;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.check .cd{flex:none;width:22px;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:22px;font-weight:400}
+.check>span:last-child{padding-top:1px}
+#srBox{gap:0}
+#srBox>*+*{margin-top:18px}
+#srBox .gh+.hint{margin-top:8px}
+/* ADNEX notice: always in view on that tab, before the inputs and the result */
+.cert{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px clamp(14px,2.4vw,28px);border:1px solid var(--warn);background:linear-gradient(var(--warn-zone-2),var(--warn-zone-2)),var(--field);font-size:14px;line-height:1.5}
+.cert:not([hidden]){animation:fade 140ms ease-out}
+.cert svg{flex:none;width:16px;height:16px;margin-top:3px;shape-rendering:crispEdges;color:var(--warn)}
+.cert p{margin:0;max-width:112ch}
+.cert b{font-weight:600}
+/* Five outcomes: value, bar, and a mark for the average in the study; no motion, so typing never shows values in between */
+.dist{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+.flag[hidden]~#distBox .dist{padding-top:0;border-top:0}
+.dist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:14.5px;color:var(--ink-2)}
+.dist li b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.dist .trk{grid-column:1/-1;position:relative;height:8px;background:rgb(22 24 29 / .07)}
+.dist .fil{position:absolute;inset:0;overflow:hidden}
+.dist .fil i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.dist li.ben .fil i{background:var(--ink-3);opacity:.55}
+.dist .avg{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--warn);box-shadow:0 0 0 1px var(--paper)}
+.key{display:flex;gap:8px;align-items:center;margin:12px 0 0;font-size:13px;color:var(--ink-2)}
+.key i{flex:none;width:2px;height:14px;background:var(--warn)}
+#tbls .tbl{margin:16px 0 0}
+#tbls .tbl td{color:var(--ink-2)}
+#tbls .tbl tr.main td{color:var(--ink);font-weight:600}
+#tbls .tbl tr.main td:first-child{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
+.src{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.send{padding:16px 0 0}
+.btn.main{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.btn svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.coef{overflow-x:auto;margin:0 0 12px;overscroll-behavior-x:contain}
+.coef .tbl{margin:0;font-size:13px;min-width:430px}
+.coef .tbl :is(th,td){padding-block:6px}
+.coef .tbl th{font-size:12px}
+.how{flex:1}
+.how .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:12px 0 0;font-size:14px}
+.how .terms dt{font-weight:500;color:var(--ink)}
+.how .terms dd{margin:0;color:var(--ink-2)}
+.how>p{max-width:78ch;font-size:14px;color:var(--ink-2)}
+.how>p+p{margin-top:8px}
+.how h2+*{margin-top:0}
+.how dl+p{margin-top:18px}
+@media (hover:hover) and (pointer:fine){.opt:not(.off):hover{border-color:var(--ink)}.btn.main:hover svg{transform:translateX(2px)}}
+@media (max-width:860px){.how .terms{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.wide>svg{display:none}.quad.one{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.seg span{padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.opt:active,.btn:active{transform:none}.opt input::after,.btn svg{transition:none}.btn.main:hover svg{transform:none}}
+</style>
+</head>
+<body data-module="6">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Adneksalne mase</h1>
+
+    <div class="tabs-scroll enter d2" id="tabsScroll">
+      <div class="tabs" id="tabs">
+        <ul role="tablist" aria-label="Metoda" id="tablist"></ul>
+        <div class="ink" aria-hidden="true"><ul id="inklist"></ul></div>
+      </div>
+    </div>
+
+    <aside class="cert" id="cert" role="note" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="certIco"></svg><p><b data-i="certB"></b> <span data-i="certT"></span></p></aside>
+
+    <div class="calc">
+      <section class="panel enter d3" role="tabpanel" id="panel">
+        <h2 data-i="inputs">Unos</h2>
+
+        <!-- IOTA: benign descriptors, then Simple Rules -->
+        <div class="sub fields" id="s-iota">
+          <fieldset class="f"><legend data-i="menoLbl">Menopauzalni status</legend>
+            <div class="seg">
+              <label><input type="radio" name="meno" value="pre"><span data-i="pre">Premenopauza</span></label>
+              <label><input type="radio" name="meno" value="post"><span data-i="post">Postmenopauza</span></label>
+            </div>
+          </fieldset>
+          <label class="f"><span data-i="dLbl">Najveći promjer lezije</span><span class="in"><input type="text" id="dI" inputmode="decimal"><i>mm</i></span></label>
+          <h3 class="gh" id="bdH" data-i="bdT">1. Benigni deskriptori</h3>
+          <p class="hint" data-i="bdHint"></p>
+          <div class="opts" id="bd" role="radiogroup" aria-labelledby="bdH"></div>
+          <p class="hint" id="bdOff" hidden></p>
+          <div class="fields" id="srBox" hidden>
+            <h3 class="gh" data-i="srT">2. Simple Rules</h3>
+            <p class="hint" data-i="srHint"></p>
+            <div id="sr"></div>
+          </div>
+        </div>
+
+        <!-- ADNEX -->
+        <div class="sub fields" id="s-adnex" hidden>
+          <p class="hint" id="carried" hidden></p>
+          <div class="quad">
+            <label class="f"><span data-i="age">Dob</span><span class="in"><input type="text" id="age" inputmode="decimal"><i data-i="yr">god.</i></span></label>
+            <label class="f"><span data-i="caLbl">CA-125 (opciono)</span><span class="in"><input type="text" id="ca" inputmode="decimal"><i>U/mL</i></span></label>
+          </div>
+          <div class="quad">
+            <label class="f"><span data-i="dLbl2">Najveći promjer lezije</span><span class="in"><input type="text" id="dA" inputmode="decimal"><i>mm</i></span></label>
+            <label class="f"><span data-i="solLbl">Najveći solidni dio</span><span class="in"><input type="text" id="sol" inputmode="decimal"><i>mm</i></span></label>
+          </div>
+          <p class="hint" data-i="solHint"></p>
+          <fieldset class="f"><legend data-i="papLbl">Broj papilarnih projekcija</legend>
+            <div class="seg">
+              <label><input type="radio" name="pap" value="0" checked><span>0</span></label>
+              <label><input type="radio" name="pap" value="1"><span>1</span></label>
+              <label><input type="radio" name="pap" value="2"><span>2</span></label>
+              <label><input type="radio" name="pap" value="3"><span>3</span></label>
+              <label><input type="radio" name="pap" value="4"><span>&gt; 3</span></label>
+            </div>
+          </fieldset>
+          <div class="checks">
+            <label class="check"><input type="checkbox" id="loc"><span data-i="loc">Više od 10 lokula</span></label>
+            <label class="check"><input type="checkbox" id="sha"><span data-i="sha">Akustične sjene</span></label>
+            <label class="check"><input type="checkbox" id="asc"><span data-i="asc">Ascites (tečnost izvan Douglasovog prostora)</span></label>
+          </div>
+          <fieldset class="f"><legend data-i="ocLbl">Ustanova u kojoj se radi pregled</legend>
+            <div class="seg">
+              <label><input type="radio" name="oc" value="1"><span data-i="oc1">Onkološki centar</span></label>
+              <label><input type="radio" name="oc" value="0"><span data-i="oc0">Druga ustanova</span></label>
+            </div>
+          </fieldset>
+          <p class="hint" data-i="ocHint"></p>
+        </div>
+      </section>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <div class="top bare">
+            <span class="lbl" id="catLbl"></span>
+            <p class="cat" id="cat">—</p>
+            <p class="catsub" id="catSub"></p>
+            <div class="zbar" id="bar" hidden></div>
+          </div>
+          <p class="flag" id="flag" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="flagTxt"></span></p>
+          <div id="tbls"></div>
+          <div id="distBox" hidden><ul class="dist" id="dist"></ul><p class="key"><i></i><span data-i="avgKey"></span></p></div>
+          <div class="send" id="send" hidden><button type="button" class="btn main" id="toAdnex"><span data-i="toAdnex">Izračunaj ADNEX</span><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg></button></div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p id="emptyTxt"></p>
+        </div>
+        <div class="rnotes">
+          <p class="hint warn" id="nBad" hidden></p>
+          <p class="hint warn" id="nWarn" hidden></p>
+          <p class="hint" id="nInfo" hidden></p>
+          <p class="hint" id="nDef" hidden></p>
+          <p class="hint" id="nCert" hidden></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <div id="fNote"></div>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note wide">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="howIco"></svg>
+        <div class="how" id="howTxt"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* MODEL:START  Pure functions, no DOM; the tests run exactly this block */
+const AM = (() => {
+  /* ADNEX, Van Calster 2020 (BMJ), Appendix 4: z1 borderline, z2 stage I, z3 stage II-IV, z4 secondary metastatic.
+     Order: intercept, age, log2(CA-125), log2(lesion), solid, solid^2, > 10 locules, papillary, shadows, ascites, oncology centre */
+  const COEF = {
+    ca: [
+      [-7.577663, 0.004506, 0.111642, 0.372046, 6.967853, -5.65588, 1.375079, 0.604238, -2.04157, 0.971061, 0.953043],
+      [-12.276041, 0.01726, 0.197249, 0.87353, 9.583053, -5.83319, 0.791873, 0.400369, -1.87763, 0.452731, 0.452484],
+      [-14.91583, 0.051239, 0.765456, 0.430477, 10.37696, -5.70975, 0.273692, 0.389874, -2.35516, 1.348408, 0.459021],
+      [-11.909267, 0.033601, 0.276166, 0.449025, 6.644939, -2.3033, 0.89998, 0.215645, -2.49845, 1.636407, 0.808887]
+    ],
+    noCa: [
+      [-7.412534, 0.003489, 0, 0.430701, 7.117925, -5.74135, 1.343699, 0.607211, -2.11885, 1.167767, 0.983227],
+      [-12.201607, 0.017607, 0, 0.98728, 10.07145, -6.17742, 0.763081, 0.410449, -1.98073, 0.77054, 0.543677],
+      [-12.826207, 0.045172, 0, 0.759002, 11.83296, -6.64336, 0.316444, 0.390959, -2.94082, 2.691276, 0.929483],
+      [-11.424379, 0.033407, 0, 0.560396, 7.264105, -2.77392, 0.983394, 0.199164, -2.63702, 2.185574, 0.906249]
+    ]
+  };
+  /* age years, ca U/mL or null, d and sol mm, pap 0-4 (4 = more than 3), loc/sha/asc/oc true or false. Returns [benign, borderline, I, II-IV, metastatic] */
+  const adnex = q => {
+    const s = q.sol / q.d, x = [1, q.age, q.ca === null ? 0 : Math.log2(q.ca), Math.log2(q.d), s, s * s, +q.loc, q.pap, +q.sha, +q.asc, +q.oc];
+    const e = COEF[q.ca === null ? 'noCa' : 'ca'].map(c => Math.exp(c.reduce((a, b, i) => a + b * x[i], 0)));
+    const sum = 1 + e.reduce((a, b) => a + b);
+    return [1, ...e].map(v => v / sum);
+  };
+  /* Average of each outcome in the 5909 patients: Van Calster 2015, Table I */
+  const AVG = [0.682, 0.063, 0.074, 0.141, 0.04];
+
+  /* Modified benign descriptors, Landolfo 2023: all need a largest diameter below 100 mm, 1 and 2 also premenopause */
+  const BD_MAL = { 1: [0.4], 2: [0.1, true], 3: [0.4], 4: [1.7] };
+  const bdOk = (k, meno, d) => k === 0 || !(d !== null && d >= 100) && !(k < 3 && meno === 'post');
+
+  /* Simple Rules, Timmerman 2008, and the share of malignant masses by finding, Timmerman 2016 Table 10 */
+  const B = ['B1', 'B2', 'B3', 'B4', 'B5'], M = ['M1', 'M2', 'M3', 'M4', 'M5'];
+  const srOk = (k, d) => d === null || (k === 'B4' ? d < 100 : k === 'M4' ? d >= 100 : true);
+  /* Pairs that the IOTA definitions make impossible in one mass */
+  const CLASH = [['B1', 'B2'], ['B1', 'B4'], ['B1', 'M1'], ['B1', 'M3'], ['B1', 'M4'], ['B4', 'M1'], ['B4', 'M3'], ['B4', 'M4'], ['M1', 'M4'], ['B5', 'M5']];
+  const SR_MAL = [[1, 175], [20, 1560], [60, 722], [451, 1096], [1133, 1295]];
+  const rules = f => {
+    const b = B.filter(k => f.includes(k)).length, m = M.filter(k => f.includes(k)).length;
+    return { b, m, cls: b && !m ? 'ben' : m && !b ? 'mal' : 'inc', grp: m ? (m > b ? 4 : 3) : b > 2 ? 0 : b === 2 || f.includes('B1') ? 1 : b ? 2 : 3 };
+  };
+  return { COEF, adnex, AVG, BD_MAL, bdOk, B, M, srOk, CLASH, SR_MAL, rules };
+})();
+/* MODEL:END */
+
+const REF = {
+  landolfo: ['Landolfo C et al. Benign descriptors and ADNEX in two-step strategy to estimate risk of malignancy in ovarian tumors: retrospective validation in IOTA5 multicenter cohort. Ultrasound Obstet Gynecol 2023.', 'https://doi.org/10.1002/uog.26080'],
+  sr08: ['Timmerman D et al. Simple ultrasound-based rules for the diagnosis of ovarian cancer. Ultrasound Obstet Gynecol 2008.', 'https://doi.org/10.1002/uog.5365'],
+  sr10: ['Timmerman D et al. Simple ultrasound rules to distinguish between benign and malignant adnexal masses before surgery: prospective validation by IOTA group. BMJ 2010.', 'https://doi.org/10.1136/bmj.c6839'],
+  sr16: ['Timmerman D et al. Predicting the risk of malignancy in adnexal masses based on the Simple Rules from the International Ovarian Tumor Analysis group. Am J Obstet Gynecol 2016.', 'https://doi.org/10.1016/j.ajog.2016.01.007'],
+  terms: ['Timmerman D et al. Terms, definitions and measurements to describe the sonographic features of adnexal tumors: a consensus opinion from the IOTA group. Ultrasound Obstet Gynecol 2000.', 'https://doi.org/10.1046/j.1469-0705.2000.00287.x'],
+  adnex14: ['Van Calster B et al. Evaluating the risk of ovarian cancer before surgery using the ADNEX model. BMJ 2014.', 'https://doi.org/10.1136/bmj.g5920'],
+  adnex15: ['Van Calster B et al. Practical guidance for applying the ADNEX model from the IOTA group to discriminate between different subtypes of adnexal tumors. Facts Views Vis Obgyn 2015.', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4402441/'],
+  adnex20: ['Van Calster B et al. Validation of models to diagnose ovarian cancer in patients managed surgically or conservatively: multicentre cohort study. BMJ 2020.', 'https://doi.org/10.1136/bmj.m2614'],
+  preg24: ['Barcroft J et al. Evaluating use of two-step International Ovarian Tumor Analysis strategy to classify adnexal masses identified in pregnancy: pilot study. Ultrasound Obstet Gynecol 2024.', 'https://doi.org/10.1002/uog.27707'],
+  preg26: ['Cooper N et al. Diagnostic imaging of adnexal lesions in pregnancy: systematic review. Ultrasound Obstet Gynecol 2026.', 'https://doi.org/10.1002/uog.70296'],
+  esgo: ['Timmerman D et al. ESGO/ISUOG/IOTA/ESGE Consensus Statement on pre-operative diagnosis of ovarian tumors. Int J Gynecol Cancer 2021.', 'https://doi.org/10.1136/ijgc-2021-002565']
+};
+const VIEW_REFS = { iota: ['landolfo', 'sr08', 'sr10', 'sr16', 'terms', 'esgo', 'preg24', 'preg26'], adnex: ['adnex14', 'adnex15', 'adnex20', 'esgo', 'terms', 'preg24', 'preg26'] };
+
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Adneksalne mase',
+    tabs: ['IOTA pravila', 'ADNEX'], inputs: 'Unos', result: 'Rezultat', yr: 'god.', dec: ',', and: 'i',
+    certB: 'Ovo nije certificirano medicinsko sredstvo.', certT: 'Nezavisan proračun prema objavljenoj formuli ADNEX (Van Calster i sar., BMJ 2014). Nije zvanični IOTA alat, niti ga je IOTA odobrila. Namijenjen je ljekarima obučenim za IOTA terminologiju i ne zamjenjuje kliničku procjenu.',
+    certS: 'Nezavisan proračun, nije certificirano medicinsko sredstvo ni zvanični IOTA alat.',
+    menoLbl: 'Menopauzalni status', pre: 'Premenopauza', post: 'Postmenopauza', dLbl: 'Najveći promjer lezije', dLbl2: 'Najveći promjer lezije',
+    bdT: '1. Benigni deskriptori', bdHint: 'Izaberite opis koji odgovara. Svi važe samo za unilokularnu cistu manju od 100 mm.',
+    bd: { 1: ['Sadržaj kao mliječno staklo, premenopauza', 'Upućuje na endometriom'], 2: ['Miješana ehogenost i akustične sjene, premenopauza', 'Upućuje na dermoidnu cistu (zreli teratom)'], 3: ['Anehogen sadržaj, glatki unutrašnji zidovi', 'Upućuje na jednostavnu cistu ili cistadenom'], 4: ['Druga unilokularna cista, glatki unutrašnji zidovi', 'Svaki drugi sadržaj'], 0: ['Nijedan opis ne odgovara', 'Otvara Simple Rules'] },
+    bdBig: 'Lezija je 100 mm ili veća, pa deskriptori ne važe.', bdPost: 'Prva dva deskriptora važe samo u premenopauzi.',
+    srT: '2. Simple Rules', srHint: 'Označite sva obilježja koja vidite.', gB: 'Benigna obilježja', gM: 'Maligna obilježja', none: 'Nijedno od ovih obilježja',
+    sr: { B1: 'Unilokularna cista', B2: 'Najveći solidni dio manji od 7 mm', B3: 'Akustične sjene', B4: 'Glatka multilokularna lezija manja od 100 mm', B5: 'Bez protoka na kolor dopleru (kolor skor 1)', M1: 'Nepravilna solidna lezija', M2: 'Ascites', M3: 'Najmanje 4 papilarne projekcije', M4: 'Nepravilna multilokularno-solidna lezija, 100 mm ili veća', M5: 'Vrlo jak protok (kolor skor 4)' },
+    emp: { bd: 'Izaberite deskriptor koji odgovara, ili „Nijedan opis ne odgovara“.', meno: 'Označite menopauzalni status: ovaj deskriptor važi samo u premenopauzi.', d: 'Unesite najveći promjer: deskriptori važe samo za lezije manje od 100 mm.', dSr: 'Unesite najveći promjer: obilježja B4 i M4 zavise od granice 100 mm.', sr: 'Označite obilježja koja vidite, ili „Nijedno od ovih obilježja“.', adnex: 'Unesite dob, najveći promjer lezije, najveći solidni dio i vrstu ustanove.' },
+    clash: (a, b) => `${a} i ${b} se po IOTA definicijama ne mogu javiti u istoj leziji. Ispravite izbor.`,
+    bdLbl: k => `Benigni deskriptor ${k}`, ben: 'Benigno', mal: 'Maligno', inc: 'Neodređeno',
+    bdSub: (a, k) => `Malignih u studiji: ${a} za deskriptor ${k}, 0,7\u00a0% za sva četiri zajedno.`, bdDef: 'Simple Rules i ADNEX nisu potrebni. Kontrola ili operacija prema simptomima i lokalnom protokolu.', bd4: 'IOTA sva četiri deskriptora vodi kao rizik ispod 1\u00a0%. Za četvrti je u studiji bio nešto viši.',
+    srLbl: 'Simple Rules', srSub: (b, m, g) => `Benignih obilježja: ${b}, malignih: ${m}. ${g}.`,
+    grp: ['Vrlo nizak rizik', 'Nizak rizik', 'Srednji rizik', 'Povišen rizik', 'Vrlo visok rizik'],
+    thF: 'Nalaz', thM: 'Malignih', rows: ['Bez M, više od dva B', 'Bez M, dva B ili samo B1', 'Bez M, jedno B osim B1', 'Nijedno, jednako B i M, ili više B', 'Više M nego B'], srSrc: 'Udio malignih u studiji od 4848 operisanih pacijentica (Timmerman 2016).',
+    nx: { low: 'Kontrola ili operacija prema simptomima i lokalnom protokolu.', mid: 'Pravila daju benigno, ali je s ovakvim nalazom u studiji bilo malignih 8,3\u00a0%. Izračunajte ADNEX ili zatražite ekspertni ultrazvuk.', inc: 'Pravila ne daju odgovor. Izračunajte ADNEX ili zatražite ekspertni ultrazvuk.', high: 'Uputiti ginekološkom onkologu. ADNEX može pomoći u procjeni vrste tumora.' },
+    toAdnex: 'Izračunaj ADNEX', yes: 'da', no: 'ne', car: s => `Preneseno iz IOTA pravila: ${s}. Provjerite i dopunite ostalo.`, carN: { d: 'promjer', sha: 'akustične sjene', asc: 'ascites', sol: 'solidni dio 0 mm', pap: 'papilarne projekcije > 3' },
+    age: 'Dob', caLbl: 'CA-125 (opciono)', solLbl: 'Najveći solidni dio', solHint: 'Najveći promjer najvećeg solidnog dijela; 0 ako ga nema. Papilarna projekcija je solidni dio.', papLbl: 'Broj papilarnih projekcija', loc: 'Više od 10 lokula', sha: 'Akustične sjene', asc: 'Ascites (tečnost izvan Douglasovog prostora)',
+    ocLbl: 'Ustanova u kojoj se radi pregled', oc1: 'Onkološki centar', oc0: 'Druga ustanova', ocHint: 'Onkološki centar je tercijarna ustanova s posebnim odjelom za ginekološku onkologiju.',
+    lim: { age: 'dob (14–100)', ca: 'CA-125 (1–50000)', d: 'najveći promjer (5–500 mm)', sol: 'solidni dio (0–500 mm)' }, bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`, noSep: s => `${s}, hiljade pišite bez tačke, npr. 1250`, solBig: 'solidni dio je veći od lezije', papSol: 'papilarna projekcija je solidni dio visine najmanje 3 mm, pa i najveći solidni dio mora biti najmanje 3 mm',
+    adLbl: 'Ukupan rizik maligniteta', adHi: 'Povišen rizik, prag je 10\u00a0%.', adLo: 'Ispod praga od 10\u00a0%.', zn: ['ispod praga', '10\u00a0% ili više'], barAria: 'Položaj rizika prema pragu od 10\u00a0%',
+    out: ['Benigna lezija', 'Borderline tumor', 'Invazivni tumor, stadij I', 'Invazivni tumor, stadij II–IV', 'Metastaza u jajnik'], avgKey: 'Oznaka na traci: prosjek u studiji (5909 operisanih pacijentica).', avg: 'prosjek',
+    adFlag: 'Uputiti ginekološkom onkologu ili na ekspertni ultrazvuk.', noCa: 'CA-125 nije unesen, pa se koristi model bez njega. On slabije razlikuje stadij II–IV od drugih maligniteta.', met: 'Rizik metastaze je 10\u00a0% ili više: tražiti primarni tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'Prag od 10\u00a0% je najčešći, ali nije univerzalan: bira ga ustanova. Model je razvijen na operisanim pacijenticama, bez trudnica.',
+    fTitle: 'Formula', rTitle: 'Reference', note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    f: { iota: 'deskriptor odgovara → benigno\nsamo B → benigno\nsamo M → maligno\nB i M, ili nijedno → neodređeno', adnex: 'p(benigno) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrizik maligniteta = 1 − p(benigno)' },
+    fn: { iota: ['Benigni deskriptori su modificirana verzija (Landolfo 2023). U studiji s 4905 pacijentica neki deskriptor je odgovarao kod 37\u00a0%, a malignih je među njima bilo 0,7\u00a0% (95\u00a0% CI 0,4–1,1).', 'Procenat uz Simple Rules je udio malignih u studiji s istim nalazom, a ne lični rizik pacijentice.'],
+      adnex: ['Koeficijenti: Van Calster i sar., BMJ 2020, Appendix 4 (CC BY 4.0). Solidno = najveći solidni dio / najveći promjer lezije. Papilarne projekcije: 0, 1, 2, 3, a više od 3 računa se kao 4.', 'Primjer iz BMJ 2014 (55 god., CA-125 42 U/mL, lezija 120 mm, solidni dio 20 mm, više od 10 lokula, ascites, onkološki centar) daje 67,6\u00a0%, isto kao u radu.'] },
+    cf: { ca: 'Model s CA-125', noCa: 'Model bez CA-125', h: ['', 'borderline', 'stadij I', 'stadij II–IV', 'metastaza'], r: ['Konstanta', 'Dob', 'log₂ CA-125', 'log₂ promjer', 'Solidno', 'Solidno²', '> 10 lokula', 'Papilarne', 'Sjene', 'Ascites', 'Onkološki centar'] },
+    how: {
+      t: 'IOTA pojmovi',
+      d: { uni: ['Unilokularna', 'Bez septi, solidnih dijelova i papilarnih projekcija.'], multi: ['Multilokularna', 'Najmanje jedna septa, bez mjerljivog solidnog dijela i papilarnih projekcija.'], multisol: ['Multilokularno-solidna', 'Multilokularna s mjerljivim solidnim dijelom ili bar jednom papilarnom projekcijom.'], solid: ['Solidna', 'Solidni dio čini 80\u00a0% lezije ili više.'], irr: ['Nepravilna', 'Neravnina na unutrašnjem zidu ciste, vanjskom zidu solidne lezije ili površini solidnog dijela.'], pap: ['Papilarna projekcija', 'Solidna izbočina iz zida u cistu, visine 3 mm ili više. Rokitansky čvor u dermoidu se ne računa.'], shadow: ['Akustične sjene', 'Gubitak eha iza strukture koja upija zvuk.'], asc: ['Ascites', 'Tečnost izvan Douglasovog prostora.'], color: ['Kolor skor', '1 bez protoka, 2 slab, 3 umjeren, 4 vrlo jak protok, za cijelu leziju.'] },
+      iota: ['Kod više lezija procjenjuje se ona s najsloženijom morfologijom, a ako su slične, najveća ili najdostupnija. Fiziološke ciste (folikul, žuto tijelo) nisu predmet ovih pravila.', 'Trudnoća: deskriptori su primjenjivi, a ako nijedan ne odgovara, potreban je ekspertni ultrazvuk (Barcroft 2024). Decidualizirani endometriom može izgledati kao maligna lezija (Cooper 2026).'],
+      adnex: ['Pri pragu od 10\u00a0% osjetljivost je 91\u00a0%, a specifičnost 85\u00a0% (BMJ 2020, 4905 pacijentica, model s CA-125).', 'Kod više lezija unosi se ona s najsloženijom morfologijom.', 'Trudnoća: trudnice nisu bile uključene u razvoj modela, pa je potreban ekspertni ultrazvuk (Barcroft 2024). Decidualizirani endometriom može dati lažno visok rizik (Cooper 2026).'],
+      off: ['IOTA je svoje online kalkulatore obustavila zbog evropskih propisa o medicinskim sredstvima i upućuje na ADNEX ugrađen u ultrazvučne aparate: ', '.']
+    }
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Adnexal masses',
+    tabs: ['IOTA rules', 'ADNEX'], inputs: 'Input', result: 'Result', yr: 'yr', dec: '.', and: 'and',
+    certB: 'This is not a certified medical device.', certT: 'An independent calculation based on the published ADNEX formula (Van Calster et al., BMJ 2014). It is not an official IOTA tool and IOTA has not endorsed it. It is intended for clinicians trained in IOTA terminology and does not replace clinical assessment.',
+    certS: 'Independent calculation, not a certified medical device and not an official IOTA tool.',
+    menoLbl: 'Menopausal status', pre: 'Premenopausal', post: 'Postmenopausal', dLbl: 'Largest diameter of the lesion', dLbl2: 'Largest lesion diameter',
+    bdT: '1. Benign descriptors', bdHint: 'Choose the description that fits. All apply only to a unilocular cyst smaller than 100 mm.',
+    bd: { 1: ['Ground-glass echogenicity, premenopausal', 'Suggests endometrioma'], 2: ['Mixed echogenicity and acoustic shadows, premenopausal', 'Suggests benign cystic teratoma'], 3: ['Anechoic fluid, smooth internal walls', 'Suggests simple cyst or cystadenoma'], 4: ['Other unilocular cyst, smooth internal walls', 'Any other content'], 0: ['No description fits', 'Opens the Simple Rules'] },
+    bdBig: 'The lesion is 100 mm or larger, so the descriptors do not apply.', bdPost: 'The first two descriptors apply only before menopause.',
+    srT: '2. Simple Rules', srHint: 'Mark every feature you see.', gB: 'Benign features', gM: 'Malignant features', none: 'None of these features',
+    sr: { B1: 'Unilocular cyst', B2: 'Largest solid component smaller than 7 mm', B3: 'Acoustic shadows', B4: 'Smooth multilocular lesion smaller than 100 mm', B5: 'No blood flow on color Doppler (color score 1)', M1: 'Irregular solid lesion', M2: 'Ascites', M3: 'At least 4 papillary projections', M4: 'Irregular multilocular-solid lesion, 100 mm or larger', M5: 'Very strong blood flow (color score 4)' },
+    emp: { bd: 'Choose the descriptor that fits, or “No description fits”.', meno: 'Select the menopausal status: this descriptor applies only before menopause.', d: 'Enter the largest diameter: the descriptors apply only to lesions smaller than 100 mm.', dSr: 'Enter the largest diameter: features B4 and M4 depend on the 100 mm limit.', sr: 'Mark the features you see, or “None of these features”.', adnex: 'Enter age, largest lesion diameter, largest solid component and type of center.' },
+    clash: (a, b) => `By the IOTA definitions, ${a} and ${b} cannot occur in the same lesion. Correct the selection.`,
+    bdLbl: k => `Benign descriptor ${k}`, ben: 'Benign', mal: 'Malignant', inc: 'Inconclusive',
+    bdSub: (a, k) => `Malignant in the study: ${a} for descriptor ${k}, 0.7% for all four together.`, bdDef: 'Simple Rules and ADNEX are not needed. Follow-up or surgery according to symptoms and local protocol.', bd4: 'IOTA treats all four descriptors as a risk below 1%. For the fourth it was somewhat higher in the study.',
+    srLbl: 'Simple Rules', srSub: (b, m, g) => `Benign features: ${b}, malignant: ${m}. ${g}.`,
+    grp: ['Very low risk', 'Low risk', 'Intermediate risk', 'Elevated risk', 'Very high risk'],
+    thF: 'Finding', thM: 'Malignant', rows: ['No M, more than two B', 'No M, two B or only B1', 'No M, one B other than B1', 'None, equal B and M, or more B', 'More M than B'], srSrc: 'Share of malignant masses in a study of 4848 operated patients (Timmerman 2016).',
+    nx: { low: 'Follow-up or surgery according to symptoms and local protocol.', mid: 'The rules say benign, but 8.3% of masses with this finding were malignant in the study. Calculate ADNEX or ask for an expert ultrasound.', inc: 'The rules give no answer. Calculate ADNEX or ask for an expert ultrasound.', high: 'Refer to a gynecologic oncologist. ADNEX can help estimate the type of tumor.' },
+    toAdnex: 'Calculate ADNEX', yes: 'yes', no: 'no', car: s => `Transferred from the IOTA rules: ${s}. Check it and fill in the rest.`, carN: { d: 'diameter', sha: 'acoustic shadows', asc: 'ascites', sol: 'solid component 0 mm', pap: 'papillary projections > 3' },
+    age: 'Age', caLbl: 'CA-125 (optional)', solLbl: 'Largest solid component', solHint: 'Largest diameter of the largest solid component; 0 if there is none. A papillary projection is a solid component.', papLbl: 'Number of papillary projections', loc: 'More than 10 locules', sha: 'Acoustic shadows', asc: 'Ascites (fluid outside the pouch of Douglas)',
+    ocLbl: 'Center where the scan is done', oc1: 'Oncology center', oc0: 'Other hospital', ocHint: 'An oncology center is a tertiary referral center with a specific gynecologic oncology unit.',
+    lim: { age: 'age (14–100)', ca: 'CA-125 (1–50000)', d: 'largest diameter (5–500 mm)', sol: 'solid component (0–500 mm)' }, bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`, noSep: s => `${s}, write thousands without a comma, e.g. 1250`, solBig: 'the solid component is larger than the lesion', papSol: 'a papillary projection is a solid component at least 3 mm high, so the largest solid component must be at least 3 mm',
+    adLbl: 'Total risk of malignancy', adHi: 'Elevated risk, the threshold is 10%.', adLo: 'Below the 10% threshold.', zn: ['below threshold', '10% or more'], barAria: 'Position of the risk relative to the 10% threshold',
+    out: ['Benign lesion', 'Borderline tumor', 'Invasive cancer, stage I', 'Invasive cancer, stage II–IV', 'Metastasis to the ovary'], avgKey: 'Mark on the bar: average in the study (5909 operated patients).', avg: 'average',
+    adFlag: 'Refer to a gynecologic oncologist or for an expert ultrasound.', noCa: 'CA-125 was not entered, so the model without it is used. It separates stage II–IV from other malignancies less well.', met: 'The risk of metastasis is 10% or more: look for a primary tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'The 10% threshold is the most common one but not universal: each center chooses its own. The model was developed on operated patients and excluded pregnancy.',
+    fTitle: 'Formula', rTitle: 'References', note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    f: { iota: 'descriptor fits → benign\nonly B → benign\nonly M → malignant\nB and M, or none → inconclusive', adnex: 'p(benign) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrisk of malignancy = 1 − p(benign)' },
+    fn: { iota: ['The benign descriptors are the modified version (Landolfo 2023). In a study of 4905 patients a descriptor applied in 37%, and 0.7% of those masses were malignant (95% CI 0.4–1.1).', 'The percentage next to the Simple Rules is the share of malignant masses with the same finding in the study, not the patient’s individual risk.'],
+      adnex: ['Coefficients: Van Calster et al., BMJ 2020, Appendix 4 (CC BY 4.0). Solid = largest solid component / largest lesion diameter. Papillary projections: 0, 1, 2, 3, and more than 3 counts as 4.', 'The example from BMJ 2014 (age 55, CA-125 42 U/mL, lesion 120 mm, solid component 20 mm, more than 10 locules, ascites, oncology center) gives 67.6%, the same as in the paper.'] },
+    cf: { ca: 'Model with CA-125', noCa: 'Model without CA-125', h: ['', 'borderline', 'stage I', 'stage II–IV', 'metastasis'], r: ['Intercept', 'Age', 'log₂ CA-125', 'log₂ diameter', 'Solid', 'Solid²', '> 10 locules', 'Papillary', 'Shadows', 'Ascites', 'Oncology center'] },
+    how: {
+      t: 'IOTA terms',
+      d: { uni: ['Unilocular', 'No septa, solid parts or papillary projections.'], multi: ['Multilocular', 'At least one septum, no measurable solid component or papillary projection.'], multisol: ['Multilocular-solid', 'Multilocular with a measurable solid component or at least one papillary projection.'], solid: ['Solid', 'Solid components make up 80% of the lesion or more.'], irr: ['Irregular', 'Any irregularity of the inner cyst wall, the outer wall of a solid lesion or the surface of a solid component.'], pap: ['Papillary projection', 'Solid projection from the wall into the cyst, 3 mm high or more. The Rokitansky nodule in a dermoid does not count.'], shadow: ['Acoustic shadows', 'Loss of echo behind a sound-absorbing structure.'], asc: ['Ascites', 'Fluid outside the pouch of Douglas.'], color: ['Color score', '1 no flow, 2 minimal, 3 moderate, 4 very strong flow, for the whole lesion.'] },
+      iota: ['With several lesions, assess the one with the most complex morphology; if they are similar, the largest or most accessible. Physiological cysts (follicle, corpus luteum) are outside these rules.', 'Pregnancy: the descriptors can be used, and if none fits an expert ultrasound is needed (Barcroft 2024). A decidualized endometrioma can look like a malignant lesion (Cooper 2026).'],
+      adnex: ['At the 10% threshold, sensitivity is 91% and specificity 85% (BMJ 2020, 4905 patients, model with CA-125).', 'With several lesions, enter the one with the most complex morphology.', 'Pregnancy: pregnant women were excluded when the model was developed, so an expert ultrasound is needed (Barcroft 2024). A decidualized endometrioma can give a falsely high risk (Cooper 2026).'],
+      off: ['IOTA suspended its online calculators because of European medical device rules and points to ADNEX built into ultrasound machines: ', '.']
+    }
+  }
+};
+const TABS = [{ id: 'iota', hash: 'iota' }, { id: 'adnex', hash: 'adnex' }];
+const TERMS = { iota: ['uni', 'multi', 'multisol', 'solid', 'irr', 'pap', 'shadow', 'asc', 'color'], adnex: ['pap', 'shadow', 'asc', 'solid'] };
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const px = rows => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+const MASS = ['................', '.###........###.', '#...#......#...#', '#....######....#', '.#............#.', '..###......###..', '.#.#.#....#.###.', '#...#.#..#.#####', '#...#.#..#.#####', '.###..#..#..###.', '......#..#......', '......#..#......', '......#..#......', '.....#....#.....', '.....######.....', '................'];
+$('emptyIco').innerHTML = $('howIco').innerHTML = px(MASS);
+$('flagIco').innerHTML = $('certIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+
+let lang = 'bs', active = 0, carried = null;
+/* Answers of the IOTA tab: chosen descriptor (0 = none fits, null = not answered) and marked features */
+const S = { bd: null, f: new Set(), none: false };
+const tx = () => T[lang];
+const view = () => TABS[active].id;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+const radio = n => { const el = document.querySelector(`input[name=${n}]:checked`); return el ? el.value : null; };
+
+/* ---------- Numbers ---------- */
+/* Accept decimal comma or point; empty = null; negative or text = NaN */
+const read = id => {
+  const s = String($(id).value).trim().replace(',', '.');
+  if (s === '') return null;
+  const x = Number(s);
+  return isFinite(x) && x >= 0 ? x : NaN;
+};
+/* Plausible limits; a value outside them stops the calculation instead of being ignored */
+const LIM = { age: [14, 100], ca: [1, 50000], d: [5, 500], sol: [0, 500] };
+const get = (id, k, bad) => {
+  const v = read(id); if (v === null) return null;
+  /* 1.250 or 1,250 U/mL is ambiguous (1250 or 1.25), so it is refused */
+  if (k === 'ca' && /^\d{1,3}[.,]\d{3}$/.test($(id).value.trim())) { bad.push(tx().noSep('CA-125')); return null; }
+  if (isNaN(v) || v < LIM[k][0] || v > LIM[k][1]) { bad.push(tx().lim[k]); return null; }
+  return v;
+};
+const num = v => String(v).replace('.', tx().dec);
+const pcSign = () => lang === 'en' ? '%' : '\u00a0%';
+const pct1 = v => num(v.toFixed(1)) + pcSign();
+/* A probability in percent; the extremes never read 0 or 100 */
+const pc = p => p < 0.0005 ? '< ' + pct1(0.1) : p >= 0.9995 ? '> ' + pct1(99.9) : pct1(100 * p);
+const diam = () => { const v = read('dI'); return v === null || isNaN(v) || v < LIM.d[0] || v > LIM.d[1] ? null : v; };
+
+/* ---------- Output helpers ---------- */
+const setTxt = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+const setCat = (lbl, text, bad, sub) => { setTxt('catLbl', lbl); setTxt('cat', text); $('cat').classList.toggle('bad', !!bad); setTxt('catSub', sub || ''); };
+const setFlag = t => { setTxt('flagTxt', t); $('flag').hidden = !t; };
+/* Zone bar: cuts on the given scale, marks under the inner cuts; the pin moves with transform only */
+const bar = (cuts, marks, names, tint, v, aria) => {
+  const el = $('bar'), key = [cuts, marks, names].join('|'), w = 100 / (cuts.length - 1);
+  if (el.dataset.k !== key) {
+    el.dataset.k = key;
+    el.innerHTML = `<div class="ztrack" role="img">${tint.map((t, i) => t ? `<u style="left:${i * w}%;width:${w}%"></u>` : '').join('')}${cuts.slice(1, -1).map((_, i) => `<i style="left:${(i + 1) * w}%"></i>`).join('')}<span class="zpin-clip"><span class="zpin"></span></span></div>` +
+      `<div class="zscale" aria-hidden="true"><span></span>${marks.map((m, i) => `<span style="left:${(i + 1) * w}%">${esc(m)}</span>`).join('')}<span></span></div><div class="znames" aria-hidden="true" style="grid-template-columns:repeat(${names.length},1fr)">${names.map(n => `<span>${esc(n)}</span>`).join('')}</div>`;
+  }
+  let i = 0; while (i < cuts.length - 2 && v >= cuts[i + 1]) i++;
+  const pos = w * (i + Math.max(0, Math.min(1, (v - cuts[i]) / (cuts[i + 1] - cuts[i]))));
+  el.querySelector('.zpin').style.setProperty('--p', (pos / 100).toFixed(4));
+  el.firstElementChild.setAttribute('aria-label', aria);
+  el.hidden = false;
+};
+
+/* ---------- IOTA tab ---------- */
+const paintIota = () => {
+  const L = tx();
+  $('bd').innerHTML = [1, 2, 3, 4, 0].map(k => `<label class="opt"><input type="radio" name="bd" value="${k}"${S.bd === k ? ' checked' : ''}><b>${esc(L.bd[k][0])}</b><span>${esc(L.bd[k][1])}</span></label>`).join('');
+  const row = k => `<label class="check"><input type="checkbox" data-f="${k}"${S.f.has(k) ? ' checked' : ''}><span class="cd">${k}</span><span>${esc(L.sr[k])}</span></label>`;
+  $('sr').innerHTML = [[AM.B, L.gB], [AM.M, L.gM]].map(([a, t]) => `<div class="fgrp"><h3>${esc(t)}</h3><div class="checks">${a.map(row).join('')}</div></div>`).join('') +
+    `<div class="fgrp gh"><label class="check"><input type="checkbox" id="srNone"${S.none ? ' checked' : ''}><span>${esc(L.none)}</span></label></div>`;
+};
+/* Options that the diameter or menopause rules out are greyed; the reason stands under the list */
+const layout = () => {
+  const L = tx(), d = diam(), meno = radio('meno'), big = d !== null && d >= 100;
+  document.querySelectorAll('#bd input').forEach(el => { const ok = AM.bdOk(+el.value, meno, d); el.disabled = !ok; el.closest('.opt').classList.toggle('off', !ok); });
+  document.querySelectorAll('#sr input[data-f]').forEach(el => { const ok = AM.srOk(el.dataset.f, d); el.disabled = !ok; el.closest('.check').classList.toggle('off', !ok); });
+  const why = big ? L.bdBig : meno === 'post' ? L.bdPost : '';
+  setTxt('bdOff', why); $('bdOff').hidden = !why;
+  $('srBox').hidden = S.bd !== 0;
+};
+/* Runs when a field is left, not on every key, so that typing 120 does not clear a mark at "1" */
+const prune = () => {
+  const d = diam(), meno = radio('meno');
+  if (d !== null && d >= 100) S.bd = 0; else if (S.bd !== null && !AM.bdOk(S.bd, meno, d)) S.bd = null;
+  [...S.f].forEach(k => { if (!AM.srOk(k, d)) S.f.delete(k); });
+  document.querySelectorAll('#bd input').forEach(el => { el.checked = +el.value === S.bd; });
+  document.querySelectorAll('#sr input[data-f]').forEach(el => { el.checked = S.f.has(el.dataset.f); });
+};
+const calcIota = n => {
+  const L = tx(), bad = [], d = get('dI', 'd', bad), meno = radio('meno');
+  if (bad.length) { n.nBad = L.bad(bad.join(', ')); return L.emp.bd; }
+  if (S.bd === null || !AM.bdOk(S.bd, meno, d)) return L.emp.bd;
+  if (S.bd > 0) {
+    if (S.bd < 3 && !meno) return L.emp.meno;
+    if (d === null) return L.emp.d;
+    const [v, less] = AM.BD_MAL[S.bd];
+    setCat(L.bdLbl(S.bd), L.ben, false, L.bdSub((less ? '< ' : '') + pct1(v), S.bd));
+    if (S.bd === 4) n.nInfo = L.bd4;
+    n.nDef = L.bdDef;
+    return '';
+  }
+  const f = [...S.f].filter(k => AM.srOk(k, d)), c = AM.CLASH.find(([a, b]) => f.includes(a) && f.includes(b));
+  if (c) { n.nBad = L.clash(...c); return L.emp.sr; }
+  if (!f.length && !S.none) return L.emp.sr;
+  if (d === null && (f.includes('B4') || f.includes('M4'))) return L.emp.dSr;
+  const r = AM.rules(f);
+  setCat(L.srLbl, L[r.cls], r.cls === 'mal' || r.grp === 4, L.srSub(r.b, r.m, L.grp[r.grp]));
+  $('tbls').innerHTML = `<table class="tbl"><thead><tr><th scope="col">${esc(L.thF)}</th><th scope="col">${esc(L.thM)}</th></tr></thead><tbody>${L.rows.map((t, i) => `<tr${i === r.grp ? ' class="main" aria-current="true"' : ''}><td>${esc(t)}</td><td>${esc(pct1(100 * AM.SR_MAL[i][0] / AM.SR_MAL[i][1]))}</td></tr>`).join('')}</tbody></table><p class="src">${esc(L.srSrc)}</p>`;
+  if (r.grp === 4) setFlag(L.nx.high); else n[r.grp < 2 ? 'nDef' : 'nInfo'] = L.nx[r.grp < 2 ? 'low' : r.grp === 2 ? 'mid' : 'inc'];
+  $('send').hidden = false;
+  return '';
+};
+/* Take over what the IOTA tab already answers; a unilocular mass, or a smooth multilocular one without B2, has no solid part */
+const toAdnex = () => {
+  const f = [...S.f], d = diam(), cystic = f.includes('B1') || f.includes('B4'), noSolid = cystic && !f.includes('B2');
+  carried = { d: d !== null, sha: f.includes('B3'), asc: f.includes('M2'), sol: noSolid, pap: f.includes('M3') };
+  $('sha').checked = carried.sha; $('asc').checked = carried.asc;
+  if (noSolid) $('sol').value = '0';
+  if (f.includes('B1')) $('loc').checked = false;
+  if (cystic || carried.pap) document.querySelector(`input[name=pap][value="${carried.pap ? 4 : 0}"]`).checked = true;
+  select(1, true);
+  const y = $('tabsScroll').getBoundingClientRect().top + scrollY - 16;
+  if (y < scrollY) scrollTo({ top: y });
+};
+
+/* ---------- ADNEX tab ---------- */
+const paintCarried = () => {
+  const L = tx(), c = carried, N = L.carN;
+  setTxt('carried', c ? L.car([c.d ? N.d : '', `${N.sha} ${c.sha ? L.yes : L.no}`, `${N.asc} ${c.asc ? L.yes : L.no}`, c.sol ? N.sol : '', c.pap ? N.pap : ''].filter(Boolean).join(', ')) : '');
+  $('carried').hidden = !c;
+};
+let shownModel = '';
+const calcAdnex = n => {
+  const L = tx(), bad = [], q = { age: get('age', 'age', bad), ca: get('ca', 'ca', bad), d: get('dA', 'd', bad), sol: get('sol', 'sol', bad), pap: +radio('pap'), loc: $('loc').checked, sha: $('sha').checked, asc: $('asc').checked }, oc = radio('oc');
+  if (q.d !== null && q.sol !== null && q.sol > q.d) bad.push(L.solBig);
+  if (q.pap > 0 && q.sol !== null && q.sol < 3) bad.push(L.papSol);
+  const model = q.ca === null ? 'noCa' : 'ca'; if (model !== shownModel) paintCoef(model);
+  n.nCert = L.certS;
+  if (bad.length) { n.nBad = L.bad(bad.join('; ')); return L.emp.adnex; }
+  if (q.age === null || q.d === null || q.sol === null || oc === null) return L.emp.adnex;
+  q.oc = oc === '1';
+  /* the threshold is read from the rounded value on screen, so 10.0 % is never "below 10 %" */
+  const p = AM.adnex(q), total = 1 - p[0], r1 = x => Math.round(x * 1000) / 1000, hi = r1(total) >= 0.1;
+  setCat(L.adLbl, pc(total), hi, hi ? L.adHi : L.adLo);
+  bar([0, 0.1, 1], ['10' + pcSign()], L.zn, ['', 'full'], total, `${L.barAria}: ${pc(total)}`);
+  if (!$('dist').children.length) $('dist').innerHTML = p.map((_, i) => `<li${i ? '' : ' class="ben"'}><span></span><b></b><span class="trk" role="img"><span class="fil"><i></i></span><span class="avg" style="left:${100 * AM.AVG[i]}%"></span></span></li>`).join('');
+  [...$('dist').children].forEach((li, i) => {
+    li.children[0].textContent = L.out[i]; li.children[1].textContent = pc(p[i]);
+    li.querySelector('.fil i').style.setProperty('--p', p[i].toFixed(4));
+    li.children[2].setAttribute('aria-label', `${L.avg} ${pct1(100 * AM.AVG[i])}`);
+  });
+  $('distBox').hidden = false;
+  setFlag(hi ? L.adFlag : '');
+  n.nWarn = r1(p[4]) >= 0.1 ? L.met : '';
+  n.nInfo = q.ca === null ? L.noCa : '';
+  n.nDef = (hi ? '' : L.nx.low + ' ') + L.adDef;
+  return '';
+};
+
+const calc = () => {
+  const n = { nBad: '', nWarn: '', nInfo: '', nDef: '', nCert: '' };
+  layout(); paintCarried();
+  ['bar', 'distBox', 'send'].forEach(k => { $(k).hidden = true; });
+  $('tbls').innerHTML = ''; setFlag('');
+  const empty = active ? calcAdnex(n) : calcIota(n);
+  $('filled').hidden = !!empty; $('emptyState').hidden = !empty;
+  if (empty) setTxt('emptyTxt', empty);
+  Object.entries(n).forEach(([k, v]) => { setTxt(k, v); $(k).hidden = !v; });
+};
+
+/* ---------- Formula, terms and references ---------- */
+const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+/* The table is written from the same numbers that the calculation uses */
+const paintCoef = model => {
+  const el = $('coef'); if (!el) return;
+  const C = tx().cf, sg = v => (v < 0 ? '−' : '') + num(Math.abs(v));
+  shownModel = model;
+  el.innerHTML = `<table class="tbl"><thead><tr><th scope="col">${esc(C[model])}</th>${C.h.slice(1).map((h, i) => `<th scope="col">z${'₁₂₃₄'[i]} ${esc(h)}</th>`).join('')}</tr></thead><tbody>${C.r.map((r, i) => model === 'noCa' && i === 2 ? '' : `<tr><td>${esc(r)}</td>${AM.COEF[model].map(c => `<td>${sg(c[i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+};
+const notes = () => {
+  const L = tx(), id = view(), H = L.how;
+  $('cert').hidden = id !== 'adnex';
+  $('formula').textContent = L.f[id];
+  $('fNote').innerHTML = (id === 'adnex' ? '<div class="coef" id="coef" tabindex="0"></div>' : '') + L.fn[id].map(p => `<p>${esc(p)}</p>`).join('');
+  if (id === 'adnex') { $('coef').setAttribute('aria-label', L.fTitle); shownModel = ''; }
+  $('refs').innerHTML = VIEW_REFS[id].map(k => `<li>${link(REF[k][1], REF[k][0])}</li>`).join('');
+  $('howTxt').innerHTML = `<h2>${esc(H.t)}</h2><dl class="terms">${TERMS[id].map(k => `<div><dt>${esc(H.d[k][0])}</dt><dd>${esc(H.d[k][1])}</dd></div>`).join('')}</dl>` + H[id].map(t => `<p>${esc(t)}</p>`).join('') +
+    (id === 'adnex' ? `<p>${esc(H.off[0])}${link('https://www.iotaplus.org/iota-models', 'iotaplus.org')}${esc(H.off[1])}</p>` : '');
+  calc();
+};
+
+/* ---------- Tabs ---------- */
+const tablist = $('tablist'), inklist = $('inklist');
+const renderTabs = () => {
+  const L = tx().tabs;
+  tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
+  inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
+};
+const tabsEl = $('tabs'), ink = tabsEl.querySelector('.ink');
+const placeInk = (instant) => {
+  const b = tablist.children[active]?.firstElementChild; if (!b) return;
+  const W = tabsEl.clientWidth, l = b.offsetLeft, r = W - (l + b.offsetWidth);
+  if (instant) ink.style.transition = 'none';
+  ink.style.clipPath = `inset(0 ${r}px 0 ${l}px)`;
+  if (instant) { ink.offsetWidth; ink.style.transition = ''; }
+};
+/* Hash: #iota or #adnex. No patient data goes into the address */
+const hashTab = () => TABS.findIndex(t => t.hash === location.hash.slice(1).toLowerCase());
+const select = (i, focus, instant) => {
+  active = i;
+  TABS.forEach((t, n) => { $('s-' + t.id).hidden = n !== i; });
+  $('panel').setAttribute('aria-labelledby', 't-' + TABS[i].id);
+  [...tablist.querySelectorAll('.tab')].forEach((b, n) => { b.setAttribute('aria-selected', n === i); b.tabIndex = n === i ? 0 : -1; });
+  const b = tablist.children[i].firstElementChild;
+  if (focus) b.focus({ preventScroll: true });
+  placeInk(instant);
+  notes();
+  if (hashTab() !== i) history.replaceState(null, '', '#' + TABS[i].hash);
+};
+tablist.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) select(+b.dataset.n); });
+tablist.addEventListener('keydown', e => {
+  const k = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key]; if (k === undefined) return;
+  e.preventDefault();
+  select(Math.max(0, Math.min(TABS.length - 1, k === -99 ? 0 : k === 99 ? TABS.length - 1 : active + k)), true);
+});
+addEventListener('hashchange', () => { const t = hashTab(); if (t >= 0) select(t); });
+
+/* ---------- Inputs ---------- */
+$('panel').addEventListener('input', e => {
+  const el = e.target, f = el.dataset.f;
+  if (f) { if (el.checked) { S.f.add(f); S.none = false; $('srNone').checked = false; } else S.f.delete(f); }
+  if (el.id === 'srNone') { S.none = el.checked; if (S.none) { S.f.clear(); document.querySelectorAll('#sr input[data-f]').forEach(x => { x.checked = false; }); } }
+  if (el.name === 'bd') S.bd = +el.value;
+  /* one diameter, two fields */
+  if (el.id === 'dI') $('dA').value = el.value; else if (el.id === 'dA') $('dI').value = el.value;
+  const wasClosed = $('srBox').hidden;
+  calc();
+  if (wasClosed && !$('srBox').hidden) $('srBox').animate([{ opacity: 0, transform: reduce.matches ? 'none' : 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+});
+$('panel').addEventListener('change', e => { if (['dI', 'dA'].includes(e.target.id) || e.target.name === 'meno') { prune(); calc(); } });
+$('toAdnex').addEventListener('click', toAdnex);
+
+/* ---------- Language ---------- */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+const sw = $('lang');
+const applyLang = () => {
+  const L = tx();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = L[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  /* decimal separator follows the language in the fields too */
+  const from = lang === 'en' ? ',' : '.';
+  document.querySelectorAll('#panel input[inputmode=decimal]').forEach(el => { el.value = el.value.replace(from, L.dec); });
+  document.title = L.h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  paintIota(); renderTabs(); placeInk(true); notes();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+
+applyLang();
+select(Math.max(0, hashTab()), false, true);
+new ResizeObserver(() => placeInk(true)).observe(tabsEl);
+document.fonts?.ready.then(() => placeInk(true));
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto). */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+</body>
+</html>
