@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rizik za trisomije 21, 18 i 13</title>
+<meta name="claude:search" content="Kalkulator rizika za trisomije 21, 18 i 13 u prvom trimestru bez biohemije: dob, CRL, NT, srčana frekvencija i jedan od markera (nosna kost, ductus venosus, trikuspidalna regurgitacija). Ispod su formula, uputa za mjerenje i reference.">
+<meta name="theme-color" content="#f7ece4">
+<style>
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAARcAA4AAAAACogAAAQHAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGjYbgVYcHgZgAIEcEQgKhyyFYgsqAAE2AiQDSAQgBYRGB4EDG5oIIB6D424UERQMZRliiPxTqycentbS92c2F0DUpCIThyo2ugAsa0SNqEMwDgDsZe1L57vvTiZJH1khsh1A9kcwAFyAKyyqVIAlQZdJm6JmtEL9b8BZ9Pr9Wt5zx+RbqYRISFbKifhDLYknEW8QEkOoR1OropEhU4K/+fuYg2ycwcjndMX998ACUwpgCsMRjhgZkTJVOEKgDlMCbgsNNEvQ6oZtDphJQEkCgdVRgeqDfjIkQIGYZkjmEbUckcF2qH/U4KAyqKRSDRhDdP4ZxWL+mQSCGenQjEylkiwyxyIyihvZDyIhDGdkAHNgAmGodQ+KNH/VOSzKo28di9nPjeXfrBnsX6RHcVoNpOupC7B2bR87mEPHLHiFLZ9ke3PrDjxSMqZJlf8B+TMdEED8Z3cxhoMEMujCEegiOYEh5ThVCc1q5zyOYcrQPjqbiUvcrGn/4SB9FEMgFOD5f8qqbx4JlKth9yS7+b/l1bKq6dVPpLk6BttTFsxMLAiVtAK6AHNgFqIOiGVAn3GvhJVkBrykhuiAcDOGVEiqpKp2M4KEjJJRNpz2ctArTqQYSqQOhcsKV0iBkmSScSJ5kC6aifrMbfMyKUMkuzQ6ogRdoh71CEPikhxPveTmVxDGdNgYW1oCh3E5iiWHHu5vj+JJJZApcJmSZUrKkwLVNdiM23LJKS1bPBl6owTiaDpaLIi0gPgvhC6YRLqup/WMjsIPoTQ0rTygh2RKp79UpIrYtVgUaVFIxSAhvq5clj4tpiZd+CokxYKoQtuKX3QXrZlCF2ndoLbrS0wfKYa7FkLhQtMNPejuc6GXVYW6435W/wsV3xsiKAjGSuhfLQ57/RPfBNgMCFRUiHTDXmUXD08AXIR0lL9i7/Zn9oNAWLN05e6UwbJl382t/BVwq08vA16+uGH4v9IoOU27VTBAwN/bW7x14FRPbQAyd9KWjkKkD0OQ/Uazka2LbwCYgQMW6kugy0QGIAi4WEKgjgtHhQVwM6wiRqpjAGNKQ8W4JZ5ikomuYwYOPZjRRAtspUcj7JHo1Ii4JWx3FTcqxisiIc4qzivAKizGzWanDbbZa3D5A96bk1PILHs4uSUFDIvp4BQT5xUWopnNys5utqU0CQkuw5ISwjy8QhI0U6Wcv/YiVvNYLTTLfGPmGzEtdR5a/1SN7XbYepv+0qL7KwYPartWWET2ISE3T3fNSRjTOJTgHEKhtl1i2zAfp9FQ/2rbt3kQxcRpwNeB3LxOiZJGWI0KCxq0AOHmACfX49W/LLANkrh6GmYWW968N+kCU5547Jll7vrouZfBwIPjvGshkYGMZCIzW7vHlAx57fbVdnbzXPsiyxeijHd+rkiLZXg0mcCUhDcwZnK0zwMA) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Pix;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --ink:#16181d;
+  --ink-2:#5b606b;
+  --ink-3:#6b7079;
+  --paper:#fff;
+  --line:rgb(22 24 29 / .12);
+  --line-strong:rgb(22 24 29 / .32);
+  --card:rgb(255 255 255 / .55);
+  --field:rgb(255 255 255 / .8);
+  --warn:#8a4b0f;
+  --warn-zone:rgb(138 75 15 / .16);
+  --warn-zone-2:rgb(138 75 15 / .07);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --pad:clamp(20px,4vw,48px);
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;font-optical-sizing:auto;overflow-x:clip;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:#fff}
+.sky i{position:absolute;inset:0;opacity:0;transition:opacity 1600ms ease}
+.sky i.on{opacity:1}
+.sky .morning{background:linear-gradient(180deg,#f5e2d5 0%,#f8ece3 38%,#fdf8f5 72%,#fff 100%)}
+.sky .noon{background:linear-gradient(180deg,#dbe7f0 0%,#e8f0f6 38%,#f7fafc 72%,#fff 100%)}
+.sky .evening{background:linear-gradient(180deg,#e3ddee 0%,#ede8f4 38%,#f9f7fb 72%,#fff 100%)}
+.sky .night{background:linear-gradient(180deg,#d0d8e9 0%,#e0e5f1 38%,#f4f6fa 72%,#fff 100%)}
+
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:max(var(--pad),env(safe-area-inset-left)) max(var(--pad),env(safe-area-inset-right))}
+
+/* Site header, same as the landing page */
+header{padding-top:max(28px,env(safe-area-inset-top))}
+header .wrap{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.who{display:grid;gap:6px;text-decoration:none}
+.name{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.role{margin:0;font-family:Pix,ui-monospace,monospace;font-size:13px;line-height:1.3;color:var(--ink-2);letter-spacing:.02em}
+.lang{display:flex;align-items:center;gap:10px;flex:none;padding:10px 0;margin:-10px 0;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.lang>span:not(.track){font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-3);transition:color 200ms ease;min-width:2.2em}
+.lang>span:first-child{text-align:right}
+.lang[aria-checked=false] span:first-child,.lang[aria-checked=true] span:last-child{color:var(--ink)}
+.track{position:relative;width:40px;height:24px;border-radius:12px;border:1px solid var(--line-strong);background:var(--card)}
+.thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:var(--ink);transition:transform 220ms var(--ease-out)}
+.lang[aria-checked=true] .thumb{transform:translateX(16px)}
+.lang:focus-visible{outline:none}
+.lang:focus-visible .track{outline:2px solid var(--ink);outline-offset:3px}
+
+main{flex:1;padding-block:clamp(36px,7vh,72px) clamp(40px,8vh,80px)}
+
+/* Calculator header: back link, title, method tabs */
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-10px 0 6px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;color:var(--ink-2);text-decoration:none;touch-action:manipulation}
+.back svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
+.back:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+h1{margin:0 0 22px;font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em}
+
+@media (hover:hover) and (pointer:fine){
+  .tabs ul+ul .tab:hover{color:var(--ink)}
+  .back:hover{color:var(--ink)}
+  .back:hover svg{transform:translateX(-2px)}
+}
+
+/* Body: inputs left, result right */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panel,.result{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.panel h2,.result h2{margin:0 0 18px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.sub[hidden]{display:none}
+.fields{display:grid;gap:18px}
+.f{display:grid;gap:6px}
+.f>span,.f legend{font-size:13px;color:var(--ink-2);padding:0}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
+.in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
+.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
+.hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.hint.warn{color:var(--warn)}
+.quad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+
+.f legend{margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;min-height:48px;border:1px solid var(--line-strong);background:var(--field)}
+.seg label{flex:1 1 auto;position:relative;display:flex;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.seg label+label{border-left:1px solid var(--line)}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;font-size:14px;text-align:center;white-space:nowrap;transition:background-color 150ms ease,color 150ms ease,transform 120ms var(--ease-out)}
+.seg input:checked+span{background:var(--ink);color:var(--paper)}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.seg label:active span{transform:scale(.98)}
+
+
+/* Result: category first and largest, then the zone bar and details */
+.result{position:sticky;top:20px}
+.lbl{font-size:13px;color:var(--ink-2)}
+.top{display:grid;gap:6px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cat{margin:0;font-size:clamp(28px,3.4vw,38px);line-height:1.1;font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.cat.bad{color:var(--warn)}
+.val{margin:0;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.val b{font-size:clamp(20px,2.2vw,24px);font-weight:600;color:var(--ink);letter-spacing:-.01em}
+/* Zone bar: tinted risk zone, a pin marks the value; the pin moves with transform only */
+.zbar{margin-top:14px}
+.ztrack{position:relative;height:10px;border:1px solid var(--ink);background:var(--field)}
+.ztrack u{position:absolute;top:0;bottom:0;background:var(--warn-zone)}
+.ztrack u.soft{background:var(--warn-zone-2)}
+.ztrack i{position:absolute;top:0;bottom:0;width:1px;background:var(--line-strong)}
+.zpin-clip{position:absolute;inset:-6px -1px;overflow:hidden;pointer-events:none}
+.zpin{position:absolute;inset:0;transform:translateX(calc(var(--p,0) * (100% - 2px)));transition:transform 300ms var(--ease-in-out)}
+.zpin::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--ink);box-shadow:0 0 0 1px var(--paper)}
+.zscale{position:relative;height:18px;margin-top:6px;font-size:12px;line-height:1;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.zscale span{position:absolute;top:0;transform:translateX(-50%)}
+.zscale span:first-child{transform:none}
+.zscale span:last-child{transform:translateX(-100%)}
+.zbar[hidden],.zbar .zpin-clip[hidden]{display:none}
+.flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
+.flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
+.flag[hidden]{display:none}
+.rnotes{display:grid;gap:8px;margin-top:14px}
+.rnotes .hint[hidden]{display:none}
+.rnotes .hint{font-size:13.5px;color:var(--ink-2)}
+.rnotes .hint.warn{color:var(--warn)}
+.empty{padding:28px 0 8px;text-align:center}
+.empty svg{width:48px;height:48px;shape-rendering:crispEdges;color:var(--ink-3);margin:0 auto 10px;display:block}
+.empty p{margin:0;font-size:14px;color:var(--ink-2)}
+#filled[hidden],.empty[hidden]{display:none}
+
+/* Method notes: formula and references */
+.notes{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.note{border:1px solid var(--line);background:var(--card);padding:clamp(18px,2.4vw,28px)}
+.note h2{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.formula{margin:0 0 10px;padding:12px 14px;border:1px dashed var(--line-strong);font:15px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.note p{margin:0 0 8px;font-size:14px;color:var(--ink-2);max-width:62ch}
+.cats dt{font-variant-numeric:tabular-nums;white-space:nowrap}
+.cats dd{margin:0;color:var(--ink-2)}
+.refs{margin:0;padding-left:20px;font-size:14px;color:var(--ink-2);display:grid;gap:6px}
+.refs a{text-underline-offset:2px;text-decoration-color:var(--line-strong)}
+.wide{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start}
+.wide svg{flex:none;width:32px;height:32px;shape-rendering:crispEdges}
+.wide p{margin:0}
+.how h3{margin:18px 0 0;font-size:13px;font-weight:500;color:var(--ink-2)}
+
+.catsub{margin:0;font-size:14px;color:var(--ink-2)}
+.catsub:empty{display:none}
+.znames{display:grid;margin-top:2px;font-size:12px;line-height:1.2;color:var(--ink-2);text-align:center}
+.zbar .lbl{display:block;margin-bottom:12px}
+.btn{min-height:48px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field);font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:default;transform:none}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;font-size:13px;color:var(--ink-2);text-align:left;padding:6px 8px 6px 0}
+.tbl td{padding:8px 8px 8px 0;border-top:1px solid var(--line)}
+.tbl :is(th,td):not(:first-child){text-align:right}
+.tbl :is(th,td):last-child{padding-right:0}
+.tbl .bad{color:var(--warn);font-weight:600}
+.formula{white-space:pre}
+@media (hover:hover) and (pointer:fine){.btn:not(:disabled):hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+
+footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
+footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .calc,.notes{grid-template-columns:minmax(0,1fr)}
+  .result{position:static}
+}
+@media (max-width:560px){
+  .role{letter-spacing:0}
+  .row2{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Motion (Emil Kowalski rules): only transform, opacity, filter, clip-path; UI under 300 ms; ease-out for entering */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-4px)}}
+/* Page entrance: seen once per visit, one entrance per block, non-uniform stagger, never blocks input */
+.enter{animation:rise 480ms var(--ease-out) both}
+.d1{animation-delay:30ms}.d2{animation-delay:80ms}.d3{animation-delay:120ms}.d4{animation-delay:150ms}.d5{animation-delay:230ms}
+/* Tab switch: the ink carries the motion; the new inputs only fade, fast enough for repeated use */
+.sub:not([hidden]){animation:fade 140ms ease-out}
+/* Notes and warnings slide in from where they are anchored (only when they appear, never on typing) */
+.hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:drop 200ms var(--ease-out)}
+/* Language swap: short blurred crossfade so two texts read as one */
+:is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.check){transition:filter 140ms ease,opacity 140ms ease}
+.swapping :is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.opt,.check){filter:blur(2px);opacity:.35}
+@media (prefers-reduced-motion:reduce){
+  .ink,.zpin{transition:none}
+  .enter{animation:fade 300ms ease both}
+  .hint.warn:not([hidden]),.rnotes .hint:not([hidden]),.flag:not([hidden]){animation:fade 200ms ease}
+  .swapping :is([data-i],.tab,#formula,#fNote,#refs,#howTxt,.opt,.check){filter:none}
+  .check input:active,.seg label:active span{transform:none}
+  .back svg,.thumb{transition:none}
+}
+/* BETA badge next to the language switch */
+.hdr-r{display:flex;align-items:center;gap:14px;flex:none}
+.beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Bug report: collapsed by default, one form at the bottom of every page */
+.bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
+.bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.bug summary::-webkit-details-marker{display:none}
+.bug summary svg{width:14px;height:14px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug[open] summary svg{transform:rotate(90deg)}
+.bug summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.bug form{display:grid;gap:14px;padding:4px 16px 18px;animation:bugIn 200ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+@keyframes bugIn{from{opacity:0;transform:translateY(-4px)}}
+.bug .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.bug label{display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+.bug input,.bug select,.bug textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--field,rgb(255 255 255 / .8));font:16px/1.4 inherit;font-family:inherit;color:var(--ink);outline:none;transition:border-color 150ms ease;-webkit-appearance:none;appearance:none}
+.bug select{background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.bug textarea{min-height:110px;resize:vertical}
+.bug input:focus,.bug select:focus,.bug textarea:focus{border-color:var(--ink)}
+.bug .act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.bug button{min-height:48px;padding:0 20px;border:0;background:var(--ink);color:var(--paper);font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;transition:transform 140ms var(--ease-out,cubic-bezier(.23,1,.32,1))}
+.bug button:active{transform:scale(.97)}
+.bug button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
+@media (max-width:560px){.hdr-r{gap:10px}}
+@media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+
+.gh{margin:6px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:14px;font-weight:600}
+.gh+.hint{margin-top:-10px}
+/* ADNEX notice: always in view on that tab, before the inputs and the result */
+.cert{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px clamp(14px,2.4vw,28px);border:1px solid var(--warn);background:linear-gradient(var(--warn-zone-2),var(--warn-zone-2)),var(--field);font-size:14px;line-height:1.5}
+.cert:not([hidden]){animation:fade 140ms ease-out}
+.cert svg{flex:none;width:16px;height:16px;margin-top:3px;shape-rendering:crispEdges;color:var(--warn)}
+.cert p{margin:0;max-width:112ch}
+.cert b{font-weight:600}
+#tbls .tbl{margin:16px 0 0}
+#tbls .tbl td{color:var(--ink-2)}
+#tbls .tbl tr.main td{color:var(--ink);font-weight:600}
+#tbls .tbl tr.main td:first-child{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
+.src{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink-3)}
+.how{flex:1}
+.how .terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:12px 0 0;font-size:14px}
+.how .terms dt{font-weight:500;color:var(--ink)}
+.how .terms dd{margin:0;color:var(--ink-2)}
+.how>p{max-width:78ch;font-size:14px;color:var(--ink-2)}
+.how>p+p{margin-top:8px}
+.how h2+*{margin-top:0}
+.how dl+p{margin-top:18px}
+@media (hover:hover) and (pointer:fine){.opt:not(.off):hover{border-color:var(--ink)}.btn.main:hover svg{transform:translateX(2px)}}
+@media (max-width:860px){.how .terms{grid-template-columns:minmax(0,1fr)}#srBox.skip #sr{display:none}}
+@media (max-width:560px){.wide>svg{display:none}.quad.one{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.seg span{padding:0 8px}}
+@media (prefers-reduced-motion:reduce){.opt:active,.btn:active{transform:none}.opt input::after,.btn svg{transition:none}.btn.main:hover svg{transform:none}}
+
+/* Trisomy risk calculator additions */
+.formula{white-space:pre-wrap}
+#useBox{gap:8px}
+#useBox:not([hidden]){animation:fade 140ms ease-out}
+.seg.three label{flex:1 1 0}
+#use label{flex:1 1 0}
+#use label[hidden]{display:none}
+#use label[hidden]+label{border-left:0}
+#flagTxt{display:grid;gap:8px}
+#tbls .tbl td,#tbls .tbl th{white-space:nowrap}
+#tbls .tbl td:first-child,#tbls .tbl th:first-child{white-space:normal}
+.how .perf{max-width:560px;margin:22px 0 0}
+.how .src{max-width:78ch;margin-bottom:16px}
+@media (max-width:420px){.seg.three span,#use span{padding:4px 6px;font-size:13px;white-space:normal;line-height:1.25}}
+@media (prefers-reduced-motion:reduce){#useBox:not([hidden]){animation:none}}
+</style>
+</head>
+<body data-module="7">
+<div class="sky" aria-hidden="true"><i class="morning"></i><i class="noon"></i><i class="evening"></i><i class="night"></i></div>
+
+<header>
+  <div class="wrap">
+    <a class="who home" href="../index.html">
+      <p class="name" data-i="name">Emil dr Eminović</p>
+      <p class="role" data-i="role">Specijalista ginekologije i akušerstva</p>
+    </a>
+    <div class="hdr-r"><span class="beta" aria-label="Beta verzija">BETA</span>
+    <button class="lang" id="lang" role="switch" aria-checked="false" aria-label="Jezik / Language">
+      <span>BH</span><span class="track"><span class="thumb"></span></span><span>ENG</span>
+    </button></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
+    <h1 class="enter d1" data-i="h1">Rizik za trisomije 21, 18 i 13</h1>
+
+    <aside class="cert enter d2" id="cert" role="note"><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="certIco"></svg><p><b data-i="certB"></b> <span data-i="certT"></span></p></aside>
+
+    <div class="calc">
+      <section class="panel enter d3" id="panel">
+        <h2 data-i="inputs">Unos</h2>
+        <div class="fields">
+          <div class="quad">
+            <label class="f"><span data-i="age">Dob na termin poroda</span><span class="in"><input type="text" id="age" inputmode="decimal"><i data-i="yr">god.</i></span></label>
+            <label class="f"><span>CRL</span><span class="in"><input type="text" id="crl" inputmode="decimal"><i>mm</i></span></label>
+          </div>
+          <p class="hint" id="gaHint"></p>
+          <div class="quad">
+            <label class="f"><span data-i="ntLbl">Nuhalna translucenca (NT)</span><span class="in"><input type="text" id="nt" inputmode="decimal"><i>mm</i></span></label>
+            <label class="f"><span data-i="fhrLbl">Srčana frekvencija (opciono)</span><span class="in"><input type="text" id="fhr" inputmode="numeric"><i>/min</i></span></label>
+          </div>
+          <h3 class="gh" data-i="mkT">Dodatni markeri (opciono)</h3>
+          <div class="fields" id="mks"></div>
+          <div id="useBox" class="f" hidden>
+            <fieldset class="f"><legend data-i="useLbl">Marker koji ulazi u broj</legend><div class="seg" id="use"></div></fieldset>
+            <p class="hint" data-i="useHint"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="result enter d4" aria-live="polite">
+        <h2 data-i="result">Rezultat</h2>
+        <div id="filled">
+          <div class="top bare">
+            <span class="lbl" data-i="t21Lbl">Rizik za trisomiju 21</span>
+            <p class="cat" id="cat">—</p>
+            <p class="catsub" id="catSub"></p>
+            <div class="zbar" id="bar"></div>
+          </div>
+          <p class="flag" id="flag" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="flagTxt"></span></p>
+          <div id="tbls"></div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
+          <p data-i="emp"></p>
+        </div>
+        <div class="rnotes">
+          <p class="hint warn" id="nBad" hidden></p>
+          <p class="hint" id="nNext" hidden></p>
+          <p class="hint" id="nInfo" hidden></p>
+          <p class="hint" data-i="certS"></p>
+        </div>
+      </section>
+    </div>
+
+    <div class="notes enter d5">
+      <section class="note">
+        <h2 data-i="fTitle">Formula</h2>
+        <p class="formula" id="formula"></p>
+        <div id="fNote"></div>
+      </section>
+      <section class="note">
+        <h2 data-i="rTitle">Reference</h2>
+        <ol class="refs" id="refs"></ol>
+      </section>
+      <section class="note wide">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="howIco"></svg>
+        <div class="how" id="howTxt"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details class="bug" id="bug">
+      <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
+      <form id="bugForm" novalidate>
+        <div class="row">
+          <label><span data-b="name">Ime i prezime</span><input type="text" id="bugName" name="name" autocomplete="name" required></label>
+          <label><span data-b="mail">E-mail</span><input type="email" id="bugMail" name="email" autocomplete="email" inputmode="email" required></label>
+          <label><span data-b="module">Modul</span><select id="bugModule" name="module" required></select></label>
+        </div>
+        <label><span data-b="desc">Opis greške</span><textarea id="bugDesc" name="description" required></textarea></label>
+        <div class="act">
+          <button type="submit" data-b="send">Pošalji</button>
+          <p class="msg" id="bugMsg" aria-live="polite"></p>
+        </div>
+      </form>
+    </details>
+    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+  </div>
+</footer>
+
+<script>
+{
+/* MODEL:START  Pure functions, no DOM; the tests run exactly this block */
+const TR = (() => {
+  const L = Math.log10, sq = x => x * x, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  /* Trisomy 21 at term, 1 in N, maternal age 20-45: Snijders 1995 Table 2 and Snijders 1999 Table 4 */
+  const TERM = [1527, 1507, 1482, 1448, 1406, 1352, 1286, 1206, 1113, 1008, 895, 776, 659, 547, 446, 356, 280, 218, 167, 128, 97, 73, 55, 41, 30, 23];
+  /* Completed days from CRL in mm (Robinson and Fleming, corrected), as in the dating and preeclampsia pages */
+  const crlDays = crl => Math.floor(8.052 * Math.sqrt(1.037 * crl) + 23.73);
+
+  /* Prevalence relative to trisomy 21 at term. T21: Snijders 1999. T18 and T13: curve through the 10, 12 and 14 week columns of
+     Snijders 1995 (Tables 3 and 4, age 35), quadratic in log-log like the T21 formula */
+  const rel21 = w => 10 ** (0.2718 * sq(L(w)) - 1.023 * L(w) + 0.9425);
+  const through = v => w => {
+    const x = L(w), xs = [10, 12, 14].map(L);
+    return 10 ** v.reduce((s, y, i) => s + xs.reduce((t, xj, j) => j === i ? t : t * (x - xj) / (xs[i] - xj), L(y)), 0);
+  };
+  const REL = [rel21, through([356 / 465, 356 / 580, 356 / 703]), through([356 / 1481, 356 / 1826, 356 / 2190])];
+  /* Between whole years the risk is interpolated on the log scale; ages below 20 count as 20, above 45 as 45 */
+  const term = age => { const a = clamp(age, 20, 45) - 20, i = Math.min(24, Math.floor(a)); return TERM[i] * (TERM[i + 1] / TERM[i]) ** (a - i); };
+  const prior = (age, days) => REL.map(r => r(days / 7) / term(age));
+
+  /* NT mixture model, Wright 2008 Table 2: log10(NT) comes from a CRL-dependent or a CRL-independent distribution.
+     Order: unaffected, T21, T18, T13. The operator SD is added as in the worked example of the paper */
+  const OP = 0.0289, MIX = [[null, 0.3019, 0.1945], [0.9406, 0.5330, 0.2093], [0.7096, 0.7439, 0.1658], [0.8376, 0.6018, 0.2032]];
+  const gauss = (x, m, s) => Math.exp(-sq((x - m) / s) / 2) / (s * Math.sqrt(2 * Math.PI));
+  const ntLow = crl => Math.min(1.8, 1.2 + (crl - 45) * 0.6 / 25);
+  const ntDens = (nt, crl) => {
+    const x = L(clamp(nt, ntLow(crl), 10)), dep = gauss(x, -0.8951 + 0.0294 * crl - 0.0001812 * crl * crl, Math.hypot(0.079, OP));
+    const p0 = 1 / (1 + Math.exp(0.3319 + 0.0379 * crl));
+    return MIX.map(([p, m, s]) => { const q = p === null ? p0 : p; return (1 - q) * dep + q * gauss(x, m, Math.hypot(s, OP)); });
+  };
+
+  /* Fetal heart rate, Kagan 2008 Tables II and IV: deviation from the mean for gestation. Beyond 3 SD the ratio stays at its 3 SD value */
+  const SD0 = 5.8727;
+  const fhrDens = (fhr, days) => {
+    const d = clamp(fhr - (265.98 - 1.7631 * days + 0.0064445 * days * days), -3 * SD0, 3 * SD0);
+    return [[0, SD0], [1.3836, 7.2323], [-2.8089, 8.2202], [52.43 - 0.40476 * days, 8.1444]].map(([m, s]) => gauss(d, m, s));
+  };
+
+  /* Log10 MoM of PAPP-A and free beta-hCG (mean, SD, mean, SD, correlation), Kagan 2008 Table III. The marker models contain them,
+     and here they are not measured, so the marker probability is averaged over their distribution */
+  const bio = days => { const w = (days - 87) / 7; return [[0, 0.2203, 0, 0.2544, 0.2143], [-0.3026 + 0.1641 * w, 0.2359, 0.2895 + 0.02985 * w, 0.2699, 0.0821], [-0.7149, 0.3307, -0.6668, 0.3723, 0.386], [-0.5248, 0.2362, -0.3128, 0.2416, 0.2393]]; };
+  /* Logistic models for an abnormal finding: Kagan 2009 (nasal bone), Maiz 2009 (ductus venosus), Kagan 2009 (tricuspid flow).
+     White, non-smoking, 64 kg (median of the tricuspid study) */
+  const MK = {
+    nb: { c: 1.41525, nt: 0.33977, crl: -0.09583, pa: -0.43101, hcg: 0.36029, k: [0, 3.60897, 2.31695, 2.15925] },
+    dv: { c: -1.73803, nt: 0.53657, crl: -0.04447, pa: -0.87863, hcg: 0, k: [0, 3.11399, 1.77208, 1.66997] },
+    tr: { c: -4.50084 - 0.01613 * 64, nt: 0.44818, crl: 0, pa: 0, hcg: 0, k: [0, 4.14098, 2.73503, 2.50798] }
+  };
+  const STEPS = Array.from({ length: 65 }, (_, i) => (i - 32) / 5), NORM = STEPS.reduce((s, z) => s + Math.exp(-z * z / 2), 0);
+  const markerProb = (id, nt, crl, days) => {
+    const m = MK[id], base = m.c + m.nt * Math.min(nt, 10) + m.crl * crl;
+    return bio(days).map(([mp, sp, mh, sh, r], i) => {
+      const mu = base + m.k[i] + m.pa * mp + m.hcg * mh, sd = Math.sqrt(sq(m.pa * sp) + sq(m.hcg * sh) + 2 * r * m.pa * sp * m.hcg * sh);
+      return STEPS.reduce((s, z) => s + Math.exp(-z * z / 2) / (1 + Math.exp(-mu - sd * z)), 0) / NORM;
+    });
+  };
+
+  /* q: age, crl, nt, fhr or null, marker 'nb' | 'dv' | 'tr' or null, abn true or false. Returns the risk [T21, T18, T13] after every step */
+  const risk = q => {
+    const days = crlDays(q.crl), out = [];
+    let odds = prior(q.age, days).map(p => p / (1 - p));
+    const push = id => out.push({ id, p: odds.map(o => o / (1 + o)) });
+    const step = (id, d) => { odds = odds.map((o, i) => o * d[i + 1] / d[0]); push(id); };
+    push('age');
+    step('nt', ntDens(q.nt, q.crl));
+    if (q.fhr !== null) step('fhr', fhrDens(q.fhr, days));
+    if (q.marker) { const m = markerProb(q.marker, q.nt, q.crl, days); step(q.marker, q.abn ? m : m.map(v => 1 - v)); }
+    return out;
+  };
+  /* N of "1 in N", three significant digits, the same number that is shown and compared with the limits */
+  const oneIn = p => { const n = 1 / p; return n < 1000 ? Math.round(n) : Number(n.toPrecision(3)); };
+  /* First-stage groups of Kagan 2010: 1 in 50 or more, 1 in 51 to 1 in 1000, below */
+  const group = n => n <= 50 ? 2 : n <= 1000 ? 1 : 0;
+  return { TERM, crlDays, prior, ntDens, fhrDens, markerProb, risk, oneIn, group };
+})();
+/* MODEL:END */
+
+const REFS = [
+  ['Kagan KO et al. Screening for trisomies 21, 18 and 13 by maternal age, fetal nuchal translucency, fetal heart rate, free β-hCG and pregnancy-associated plasma protein-A. Hum Reprod 2008.', 'https://doi.org/10.1093/humrep/den224'],
+  ['Wright D et al. A mixture model of nuchal translucency thickness in screening for chromosomal defects. Ultrasound Obstet Gynecol 2008.', 'https://doi.org/10.1002/uog.5299'],
+  ['Snijders RJM et al. Maternal age- and gestation-specific risk for trisomy 21. Ultrasound Obstet Gynecol 1999.', 'https://doi.org/10.1046/j.1469-0705.1999.13030167.x'],
+  ['Snijders RJM et al. Maternal age- and gestation-specific risk for chromosomal defects. Fetal Diagn Ther 1995.', 'https://doi.org/10.1159/000264259'],
+  ['Kagan KO et al. Fetal nasal bone in screening for trisomies 21, 18 and 13 and Turner syndrome at 11–13 weeks of gestation. Ultrasound Obstet Gynecol 2009.', 'https://doi.org/10.1002/uog.6318'],
+  ['Maiz N et al. Ductus venosus Doppler in screening for trisomies 21, 18 and 13 and Turner syndrome at 11–13 weeks of gestation. Ultrasound Obstet Gynecol 2009.', 'https://doi.org/10.1002/uog.6330'],
+  ['Kagan KO et al. Tricuspid regurgitation in screening for trisomies 21, 18 and 13 and Turner syndrome at 11 + 0 to 13 + 6 weeks of gestation. Ultrasound Obstet Gynecol 2009.', 'https://doi.org/10.1002/uog.6264'],
+  ['Kagan KO et al. Two-stage first-trimester screening for trisomy 21 by ultrasound assessment and biochemical testing. Ultrasound Obstet Gynecol 2010.', 'https://doi.org/10.1002/uog.7663'],
+  ['ISUOG Practice Guidelines (updated): performance of the 11–14-week ultrasound scan. Ultrasound Obstet Gynecol 2023.', 'https://doi.org/10.1002/uog.26106'],
+  ['ACOG Practice Bulletin 226. Screening for fetal chromosomal abnormalities. 2020.', 'https://s3.amazonaws.com/cdn.smfm.org/attachments/780/356834e636119736e3a854c05b61b26f.pdf']
+];
+
+const N = '\u00a0';
+const T = {
+  bs: {
+    name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Rizik za trisomije 21, 18 i 13',
+    inputs: 'Unos', result: 'Rezultat', yr: 'god.', dec: ',',
+    certB: 'Ovo nije certificirano medicinsko sredstvo.', certT: 'Nezavisan proračun bez biohemije, prema objavljenim radovima grupe Fetal Medicine Foundation (FMF). Nije FMF kalkulator, FMF ga nije odobrila i njen rezultat može biti drugačiji. Namijenjen je ljekarima obučenim za mjerenje NT i ne zamjenjuje kliničku procjenu.',
+    certS: 'Nezavisan proračun, nije FMF kalkulator ni certificirano medicinsko sredstvo.',
+    age: 'Dob na termin poroda', ntLbl: 'Nuhalna translucenca (NT)', fhrLbl: 'Srčana frekvencija (opciono)',
+    ga0: 'CRL od 45 do 84 mm. Samo jednoplodne trudnoće. Kod donirane jajne ćelije unosi se dob donorke.', ga: g => `Prema CRL: ${g} (Robinson i Fleming, navršeni dani).`,
+    mkT: 'Dodatni markeri (opciono)',
+    mk: { nb: ['Nosna kost', 'Nije gledana', 'Vidljiva', 'Odsutna'], dv: ['Ductus venosus', 'Nije mjeren', 'Uredan', 'Obrnut a-val'], tr: ['Trikuspidalna regurgitacija', 'Nije mjerena', 'Nema', 'Ima'] },
+    mkN: { nb: 'Nosna kost', dv: 'Ductus venosus', tr: 'Trikuspidalni protok' }, abn: { nb: 'odsutna nosna kost', dv: 'obrnut a-val u ductusu venosusu', tr: 'trikuspidalna regurgitacija' },
+    useLbl: 'Marker koji ulazi u broj', useHint: 'Radovi daju model za dob, NT i samo jedan marker, pa se više markera ne množi. Bez vašeg izbora u broj ulazi patološki marker.',
+    emp: 'Unesite dob, CRL i NT.',
+    lim: { age: 'dob (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0,5–20 mm)', fhr: 'srčana frekvencija (100–220/min)' }, bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`,
+    t21Lbl: 'Rizik za trisomiju 21', grp: ['Nizak rizik, manji od 1:1000.', 'Srednji rizik, od 1:51 do 1:1000.', 'Visok rizik, 1:50 ili veći.'], zn: ['nizak', 'srednji', 'visok'], barAria: 'Položaj rizika prema granicama 1:1000 i 1:50',
+    th: ['Uračunato', 'T21', 'T18', 'T13'], st: { age: 'Dob i trudnoća', nt: '+ NT', fhr: '+ srčana frekvencija', nb: '+ nosna kost', dv: '+ ductus venosus', tr: '+ trikuspidalni protok' }, src: 'Svaki red uključuje sve redove iznad.',
+    fl: { hi: 'Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.', other: (n, r) => `Rizik za trisomiju ${n} je ${r}. Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.`, nt35: `NT je veća od 3,5${N}mm: invazivna dijagnostika i detaljan pregled fetusa, i kad je izračunati rizik nizak (ISUOG 2023).`, nt3: `NT je 3,0${N}mm ili veća: savjetovanje i ponuda invazivne dijagnostike, i kad je izračunati rizik nizak (ACOG 226).`, left: s => `Nije u broju, a patološki je: ${s}. Stvarni rizik je vjerovatno veći od prikazanog.`, heart: 'Pregledati srce fetusa ili uputiti na fetalnu ehokardiografiju.' },
+    nx: ['Prema radu iz 2010. dalje testiranje nije potrebno. Nizak rizik ne isključuje trisomiju.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
+    mid: (n, r) => `Rizik za trisomiju ${n} je ${r}. Granice iz rada odnose se na trisomiju 21.`,
+    fTitle: 'Formula', rTitle: 'Reference', note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    f: 'šansa = p / (1 − p), p za dob i trudnoću\nšansa × LR(NT) × LR(FHR) × LR(marker)\nrizik = šansa / (1 + šansa)',
+    fn: ['LR je omjer vjerovatnoće nalaza kod trisomije i kod nezahvaćenog fetusa, FHR srčana frekvencija. Računa se posebno za T21, T18 i T13.', 'Dob: Snijders 1999 za T21, Snijders 1995 za T18 i T13. Ispod 20 godina koristi se rizik za 20, iznad 45 rizik za 45.', 'NT: mješoviti model (Wright 2008), uz granice iz rada: donja 1,2 do 1,8 mm prema CRL, gornja 10 mm. Primjer iz rada (CRL 60 mm, NT 2,5 mm) daje LR 2,653, isto kao u radu.', 'Srčana frekvencija: Kagan 2008. Odstupanje preko 3 SD računa se kao 3 SD; to je naš oprez, nije iz rada.', 'Markeri: modeli iz 2009. zavise od NT i CRL, pa je njihova veza s NT uračunata. PAPP-A i β-hCG iz tih modela nisu mjereni, zato je uzet prosjek po njihovoj raspodjeli. Računa se za bjelkinju, nepušača, 64 kg.'],
+    how: { t: 'Kako mjeriti i čitati',
+      d: [['NT', 'Srednji sagitalni presjek, neutralan položaj glave, CRL 45–84 mm. Unosi se najveća ispravno izmjerena vrijednost.'], ['Nosna kost', 'Odsutna kost je češća kod majki afričkog porijekla, pa ovdje rizik za njih ispada previsok.'], ['Ductus venosus', 'Patološki je samo obrnut a-val. Fetus miruje, uzorak 0,5–1 mm, ugao ispod 30°.'], ['Trikuspidalna regurgitacija', 'Traje bar pola sistole, brzina iznad 80 cm/s. Uzorak 2–3 mm, ugao ispod 20°, najmanje tri pokušaja.']],
+      th: ['Granica 1:100 za T21', 'Otkriveno', 'Lažno pozitivno'], rows: [['Dob + NT', 76, 1.9], ['+ nosna kost', 83, 2.9], ['+ ductus venosus', 85, 2.7], ['+ trikuspidalni protok', 85, 2.7]], src: 'Kagan 2010, 19614 euploidnih i 122 trudnoće s trisomijom 21. S biohemijom kombinirani test otkriva 89\u00a0% uz 2,3\u00a0% lažno pozitivnih.',
+      p: ['Nije uračunato: ranija trudnoća s trisomijom (povećava rizik), blizanci, biohemija i drugi nalazi na ultrazvuku.', 'Za poređenje, FMF kalkulator: '] }
+  },
+  en: {
+    name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Risk of trisomies 21, 18 and 13',
+    inputs: 'Input', result: 'Result', yr: 'yr', dec: '.',
+    certB: 'This is not a certified medical device.', certT: 'An independent calculation without biochemistry, based on published papers of the Fetal Medicine Foundation (FMF) group. It is not the FMF calculator, the FMF has not endorsed it, and its result may differ. It is intended for clinicians trained in NT measurement and does not replace clinical assessment.',
+    certS: 'Independent calculation, not the FMF calculator and not a certified medical device.',
+    age: 'Age at due date', ntLbl: 'Nuchal translucency (NT)', fhrLbl: 'Fetal heart rate (optional)',
+    ga0: 'CRL from 45 to 84 mm. Singleton pregnancies only. With a donor egg, enter the age of the donor.', ga: g => `By CRL: ${g} (Robinson and Fleming, completed days).`,
+    mkT: 'Additional markers (optional)',
+    mk: { nb: ['Nasal bone', 'Not assessed', 'Present', 'Absent'], dv: ['Ductus venosus', 'Not assessed', 'Normal', 'Reversed a-wave'], tr: ['Tricuspid regurgitation', 'Not assessed', 'No', 'Yes'] },
+    mkN: { nb: 'Nasal bone', dv: 'Ductus venosus', tr: 'Tricuspid flow' }, abn: { nb: 'absent nasal bone', dv: 'reversed a-wave in the ductus venosus', tr: 'tricuspid regurgitation' },
+    useLbl: 'Marker used in the number', useHint: 'The papers give a model for age, NT and only one marker, so several markers are not multiplied. Unless you choose, an abnormal marker is used.',
+    emp: 'Enter age, CRL and NT.',
+    lim: { age: 'age (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0.5–20 mm)', fhr: 'fetal heart rate (100–220/min)' }, bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`,
+    t21Lbl: 'Risk of trisomy 21', grp: ['Low risk, below 1:1000.', 'Intermediate risk, 1:51 to 1:1000.', 'High risk, 1:50 or more.'], zn: ['low', 'intermediate', 'high'], barAria: 'Position of the risk relative to the limits 1:1000 and 1:50',
+    th: ['Included', 'T21', 'T18', 'T13'], st: { age: 'Age and gestation', nt: '+ NT', fhr: '+ fetal heart rate', nb: '+ nasal bone', dv: '+ ductus venosus', tr: '+ tricuspid flow' }, src: 'Each row includes all rows above it.',
+    fl: { hi: 'Offer genetic counseling and invasive testing.', other: (n, r) => `The risk of trisomy ${n} is ${r}. Offer genetic counseling and invasive testing.`, nt35: `NT is above 3.5${N}mm: invasive testing and a detailed fetal scan, even when the calculated risk is low (ISUOG 2023).`, nt3: `NT is 3.0${N}mm or more: counseling and an offer of invasive testing, even when the calculated risk is low (ACOG 226).`, left: s => `Abnormal but not in the number: ${s}. The true risk is probably higher than shown.`, heart: 'Examine the fetal heart or refer for fetal echocardiography.' },
+    nx: ['By the 2010 paper no further testing is needed. A low risk does not exclude trisomy.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
+    mid: (n, r) => `The risk of trisomy ${n} is ${r}. The limits in the paper apply to trisomy 21.`,
+    fTitle: 'Formula', rTitle: 'References', note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    f: 'odds = p / (1 − p), p for age and GA\nodds × LR(NT) × LR(FHR) × LR(marker)\nrisk = odds / (1 + odds)',
+    fn: ['LR is the likelihood ratio of a finding in trisomy versus an unaffected fetus, FHR the fetal heart rate. Calculated separately for T21, T18 and T13.', 'Age: Snijders 1999 for T21, Snijders 1995 for T18 and T13. Below 20 years the risk at 20 is used, above 45 the risk at 45.', 'NT: mixture model (Wright 2008) with the limits of the paper: lower 1.2 to 1.8 mm by CRL, upper 10 mm. The example in the paper (CRL 60 mm, NT 2.5 mm) gives an LR of 2.653, the same as in the paper.', 'Fetal heart rate: Kagan 2008. A deviation beyond 3 SD counts as 3 SD; this is our own caution, not from the paper.', 'Markers: the 2009 models depend on NT and CRL, so their relation to NT is accounted for. PAPP-A and β-hCG in those models are not measured here, so the average over their distribution is used. Calculated for a White non-smoker of 64 kg.'],
+    how: { t: 'How to measure and read',
+      d: [['NT', 'Mid-sagittal view, neutral head position, CRL 45–84 mm. Enter the largest correct measurement.'], ['Nasal bone', 'An absent bone is more common with mothers of African origin, so the risk shown here is too high for them.'], ['Ductus venosus', 'Only a reversed a-wave is abnormal. Fetus at rest, sample 0.5–1 mm, angle below 30°.'], ['Tricuspid regurgitation', 'Lasts at least half of systole, velocity above 80 cm/s. Sample 2–3 mm, angle below 20°, at least three attempts.']],
+      th: ['Cut-off 1:100 for T21', 'Detected', 'False positive'], rows: [['Age + NT', 76, 1.9], ['+ nasal bone', 83, 2.9], ['+ ductus venosus', 85, 2.7], ['+ tricuspid flow', 85, 2.7]], src: 'Kagan 2010, 19614 euploid and 122 trisomy 21 pregnancies. With biochemistry the combined test detects 89% with 2.3% false positives.',
+      p: ['Not included: a previous pregnancy with trisomy (raises the risk), twins, biochemistry and other ultrasound findings.', 'For comparison, the FMF calculator: '] }
+  }
+};
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const px = rows => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
+const CHROM = ['................', '................', '................', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '.##....##....##.', '.##....##....##.', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '................', '................', '................'];
+$('emptyIco').innerHTML = $('howIco').innerHTML = px(CHROM);
+$('flagIco').innerHTML = $('certIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+
+let lang = 'bs';
+/* Findings: null = not assessed, false = normal, true = abnormal. use = marker chosen by the user, null = automatic */
+const S = { nb: null, dv: null, tr: null, use: null };
+const IDS = ['nb', 'dv', 'tr'], ORDER = ['dv', 'tr', 'nb'];
+const tx = () => T[lang];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const crossfade = (el, apply) => {
+  if (reduce.matches) { apply(); return; }
+  clearTimeout(el._t);
+  el.classList.add('swapping');
+  el._t = setTimeout(() => { apply(); requestAnimationFrame(() => el.classList.remove('swapping')); }, 140);
+};
+const num = v => String(v).replace('.', tx().dec);
+const pct = v => num(v) + (lang === 'en' ? '%' : N + '%');
+const setTxt = (id, t) => { if ($(id).textContent !== t) $(id).textContent = t; };
+const show = (id, t) => { setTxt(id, t); $(id).hidden = !t; };
+
+/* ---------- Input ---------- */
+/* Decimal comma or point; empty = null; anything outside the limits stops the calculation instead of being ignored */
+const LIM = { age: [14, 55], crl: [45, 84], nt: [0.5, 20], fhr: [100, 220] };
+const get = (id, bad) => {
+  const s = $(id).value.trim().replace(',', '.');
+  if (s === '') return null;
+  const v = /^\d+(\.\d*)?$/.test(s) ? Number(s) : NaN;
+  if (!(v >= LIM[id][0] && v <= LIM[id][1])) { bad.push(tx().lim[id]); return null; }
+  return v;
+};
+const measured = () => ORDER.filter(k => S[k] !== null);
+/* The marker in the number: the user's choice, else an abnormal one, else the first in the order ductus, tricuspid flow, nasal bone */
+const used = () => { const m = measured(); return m.includes(S.use) ? S.use : m.find(k => S[k]) || m[0] || null; };
+
+/* ---------- Output ---------- */
+const MAX_N = 20000;
+const show1 = p => { const n = TR.oneIn(p); return n < 2 ? '> 1:2' : n > MAX_N ? `< 1:${MAX_N}` : `1:${n}`; };
+/* Zone bar on a log scale: 1 in 20000 or less on the left, 1 in 2 on the right; the pin moves with transform only */
+const bar = p => {
+  const L = tx(), el = $('bar'), cuts = [1 / MAX_N, 1 / 1000, 1 / 50, 1 / 2].map(Math.log10), v = Math.log10(p), w = 100 / 3;
+  if (el.dataset.k !== lang) {
+    el.dataset.k = lang;
+    el.innerHTML = `<div class="ztrack" role="img"><u class="soft" style="left:${w}%;width:${w}%"></u><u style="left:${2 * w}%;width:${w}%"></u><i style="left:${w}%"></i><i style="left:${2 * w}%"></i><span class="zpin-clip"><span class="zpin"></span></span></div>` +
+      `<div class="zscale" aria-hidden="true"><span></span><span style="left:${w}%">1:1000</span><span style="left:${2 * w}%">1:50</span><span></span></div><div class="znames" aria-hidden="true" style="grid-template-columns:repeat(3,1fr)">${L.zn.map(n => `<span>${esc(n)}</span>`).join('')}</div>`;
+  }
+  const i = TR.group(TR.oneIn(p)), pos = (i + Math.max(0, Math.min(1, (v - cuts[i]) / (cuts[i + 1] - cuts[i])))) / 3;
+  el.querySelector('.zpin').style.setProperty('--p', pos.toFixed(4));
+  el.firstElementChild.setAttribute('aria-label', `${L.barAria}: ${show1(p)}`);
+};
+
+const calc = () => {
+  const L = tx(), bad = [], q = { age: get('age', bad), crl: get('crl', bad), nt: get('nt', bad), fhr: get('fhr', bad) };
+  const m = used(), ms = measured();
+  q.marker = m; q.abn = m ? S[m] : false;
+  const d = q.crl === null ? 0 : TR.crlDays(q.crl);
+  setTxt('gaHint', d ? L.ga(`${Math.floor(d / 7)}+${d % 7}`) : L.ga0);
+  $('useBox').hidden = ms.length < 2;
+  document.querySelectorAll('#use label').forEach(l => { const r = l.firstElementChild; l.hidden = !ms.includes(r.value); r.checked = r.value === m; });
+  show('nBad', bad.length ? L.bad(bad.join(', ')) : '');
+  const ok = !bad.length && q.age !== null && q.crl !== null && q.nt !== null;
+  $('filled').hidden = !ok; $('emptyState').hidden = ok;
+  const flags = [];
+  /* Findings that matter by themselves are shown even before the number can be calculated */
+  if (!bad.length && q.nt !== null && q.nt >= 3) flags.push(q.nt > 3.5 ? L.fl.nt35 : L.fl.nt3);
+  if (!ok) { show('nNext', flags.join(' ')); show('nInfo', ''); return; }
+
+  const steps = TR.risk(q), p = steps[steps.length - 1].p, g = p.map(v => TR.group(TR.oneIn(v)));
+  setTxt('cat', show1(p[0])); $('cat').classList.toggle('bad', g[0] === 2);
+  setTxt('catSub', L.grp[g[0]]);
+  bar(p[0]);
+  if (g[0] === 2) flags.unshift(L.fl.hi);
+  else [1, 2].filter(i => g[i] === 2).forEach(i => flags.unshift(L.fl.other([21, 18, 13][i], show1(p[i]))));
+  const left = ms.filter(k => S[k] && k !== m);
+  if (left.length) flags.push(L.fl.left(left.map(k => L.abn[k]).join(', ')));
+  if (S.dv || S.tr) flags.push(L.fl.heart);
+  $('flagTxt').innerHTML = flags.map(t => `<span>${esc(t)}</span>`).join(''); $('flag').hidden = !flags.length;
+  $('tbls').innerHTML = `<table class="tbl"><thead><tr>${L.th.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${steps.map((s, i) => `<tr${i === steps.length - 1 ? ' class="main"' : ''}><td>${esc(L.st[s.id])}</td>${s.p.map(v => `<td>${esc(show1(v))}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="src">${esc(L.src)}</p>`;
+  /* "No further testing" is not said next to a finding that asks for it */
+  show('nNext', g[0] === 0 && (flags.length || g[1] || g[2]) ? '' : L.nx[g[0]]);
+  show('nInfo', [1, 2].filter(i => g[i] === 1 && g[0] === 0).map(i => L.mid([21, 18, 13][i], show1(p[i]))).join(' '));
+};
+
+/* ---------- Text blocks ---------- */
+const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+const paintMarkers = () => {
+  const L = tx();
+  $('mks').innerHTML = IDS.map(k => `<fieldset class="f"><legend>${esc(L.mk[k][0])}</legend><div class="seg three">${['', '0', '1'].map((v, i) => `<label><input type="radio" name="${k}" value="${v}"${(S[k] === null ? '' : String(+S[k])) === v ? ' checked' : ''}><span>${esc(L.mk[k][i + 1])}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('use').innerHTML = ORDER.map(k => `<label><input type="radio" name="use" value="${k}"><span>${esc(L.mkN[k])}</span></label>`).join('');
+};
+const notes = () => {
+  const L = tx(), H = L.how;
+  $('formula').textContent = L.f;
+  $('fNote').innerHTML = L.fn.map(p => `<p>${esc(p)}</p>`).join('');
+  $('refs').innerHTML = REFS.map(r => `<li>${link(r[1], r[0])}</li>`).join('');
+  $('howTxt').innerHTML = `<h2>${esc(H.t)}</h2><dl class="terms">${H.d.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>` +
+    `<table class="tbl perf"><thead><tr>${H.th.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${H.rows.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(pct(b))}</td><td>${esc(pct(c))}</td></tr>`).join('')}</tbody></table><p class="src">${esc(H.src)}</p>` +
+    `<p>${esc(H.p[0])}</p><p>${esc(H.p[1])}${link('http://fetalmedicine.org/website/calculators', 'fetalmedicine.org')}.</p>`;
+};
+
+$('panel').addEventListener('input', e => {
+  const el = e.target;
+  if (IDS.includes(el.name)) S[el.name] = el.value === '' ? null : el.value === '1';
+  if (el.name === 'use') S.use = el.value;
+  calc();
+});
+
+/* ---------- Language ---------- */
+const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
+const detect = () => {
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (BH_ZONES.includes(tz)) return 'bs';
+  return (navigator.languages || [navigator.language || '']).some(l => /^(bs|hr|sr|sh|cnr|me)(-|$)/i.test(l)) ? 'bs' : 'en';
+};
+lang = detect();
+try { const s = localStorage.getItem('langChoice'); if (s === 'bs' || s === 'en') lang = s; } catch (e) {}
+const sw = $('lang');
+const applyLang = () => {
+  const L = tx();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(el => { const v = L[el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  const from = lang === 'en' ? ',' : '.';
+  document.querySelectorAll('#panel input[inputmode=decimal]').forEach(el => { el.value = el.value.replace(from, L.dec); });
+  document.title = L.h1;
+  sw.setAttribute('aria-checked', lang === 'en');
+  paintMarkers(); notes(); calc();
+};
+sw.addEventListener('click', () => {
+  lang = lang === 'bs' ? 'en' : 'bs';
+  try { localStorage.setItem('langChoice', lang); } catch (e) {}
+  sw.setAttribute('aria-checked', lang === 'en');
+  crossfade(document.body, applyLang);
+});
+applyLang();
+
+/* Time-of-day background */
+const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
+document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
+document.documentElement.classList.toggle('night', p === 'night');
+document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
+
+/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
+if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
+}
+</script>
+<script>
+/* Bug report: GitHub Pages is static, so the form opens the visitor's mail app with a ready message (mailto). */
+{
+const REPORT_TO = 'emileminovic@outlook.com';
+const BT = {
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+    need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
+    noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
+    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+    need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
+    noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
+};
+const $b = id => document.getElementById(id);
+const sel = $b('bugModule'), form = $b('bugForm'), msg = $b('bugMsg');
+const preset = +(document.body.dataset.module || 0);
+const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
+const paint = () => {
+  const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
+  document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
+  sel.selectedIndex = cur;
+  if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
+};
+const say = k => { msg.dataset.k = k; msg.textContent = BT[lng()][k]; };
+new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+paint();
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $b('bugName').value.trim(), mail = $b('bugMail'), desc = $b('bugDesc').value.trim();
+  if (!name || !desc || !mail.value.trim() || !mail.checkValidity()) { say('need'); return; }
+  if (!REPORT_TO) { say('noAddr'); return; }
+  const t = BT[lng()];
+  const body = `${t.name}: ${name}\n${t.mail}: ${mail.value.trim()}\n${t.module}: ${sel.value}\n\n${t.desc}:\n${desc}\n\n— ${location.href.split('#')[0]}`;
+  location.href = `mailto:${REPORT_TO}?subject=${encodeURIComponent(`${t.subj}: ${sel.value}`)}&body=${encodeURIComponent(body)}`;
+  say('opened');
+});
+}
+</script>
+</body>
+</html>
