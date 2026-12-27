@@ -64,8 +64,7 @@ main{flex:1;padding-block:clamp(56px,11vh,120px) clamp(40px,8vh,88px)}
 h1{margin:0 0 clamp(24px,4vw,36px);font-size:clamp(28px,4.2vw,44px);line-height:1.08;font-weight:600;letter-spacing:-.025em;max-width:18ch;text-wrap:balance}
 
 .cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-/* Rows: dating | growth, fluid | Doppler, preeclampsia | adnexal masses */
-.cards>li:nth-child(2){grid-column-start:1}
+/* Rows: dating, trisomy | growth, fluid | Doppler, preeclampsia | adnexal masses */
 .cards>li{display:flex;container-type:inline-size}
 /* Strict 4:3, split into quarters: icon owns the top-left quarter, text the bottom half */
 .card{flex:1;position:relative;display:grid;grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);border-radius:0;background:var(--card);color:inherit;text-decoration:none;touch-action:manipulation;
@@ -206,12 +205,12 @@ const T = {
     switchLabel: 'Jezik: bosanski. Prebaci na engleski', soon: 'Uskoro dostupno',
     cards: [
       ['Datiranje trudnoće', 'CRL, gestacijska dob i termin poroda.'],
+      ['Rizik trisomija', 'T21, T18 i T13 u prvom trimestru, bez biohemije.'],
       ['Rast fetusa', 'SGA, FGR i LGA.'],
       ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
       ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
       ['Rizik za preeklampsiju', 'FMF 11–13+6, kriteriji za aspirin i sFlt-1/PlGF.'],
-      ['Adneksalne mase', 'IOTA pravila i ADNEX rizik maligniteta.'],
-      ['Rizik trisomija', 'T21, T18 i T13 u prvom trimestru, bez biohemije.']
+      ['Adneksalne mase', 'IOTA pravila i ADNEX rizik maligniteta.']
     ]
   },
   en: {
@@ -222,24 +221,24 @@ const T = {
     switchLabel: 'Language: English. Switch to Bosnian', soon: 'Coming soon',
     cards: [
       ['Pregnancy dating', 'CRL, gestational age and due date.'],
+      ['Trisomy risk', 'T21, T18 and T13 in the first trimester, without biochemistry.'],
       ['Fetal growth', 'SGA, FGR and LGA.'],
       ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
       ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
       ['Preeclampsia risk', 'FMF 11–13+6, aspirin criteria and sFlt-1/PlGF.'],
-      ['Adnexal masses', 'IOTA rules and ADNEX malignancy risk.'],
-      ['Trisomy risk', 'T21, T18 and T13 in the first trimester, without biochemistry.']
+      ['Adnexal masses', 'IOTA rules and ADNEX malignancy risk.']
     ]
   }
 };
 
 const ICONS = [ // 16×16 pixel icons: embryo from the Impeccable mockup; growth, fluid and Doppler from the UI Pro Max mockup
   ['......####......', '....##....##....', '...#........#...', '...#..#......#..', '...#.........#..', '....#........#..', '.....###.....#..', '........#....#..', '.......##....#..', '........#...#...', '.........#.#....', '..........#.....', '................', '#..............#', '################', '#..............#'],
+  ['................', '##...##..##...##', '##...##..##...##', '##...##..##...##', '.##.##....##.##.', '..###......###..', '...#........#...', '..###......###..', '.##.##....##.##.', '##...##..##...##', '##...##..##...##', '##...##..##...##', '##...##..##...##', '##...##..##...##', '................', '................'],
   ['#...............', '#.............##', '#...........##..', '#.........##....', '#.......##....##', '#.....##....##..', '#....#....##....', '#...#...##....##', '#..#..##....##..', '#.#..#....##....', '##.#....##......', '#.#...##........', '##..##..........', '#.##............', '#...............', '################'],
   ['................', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '..##......##....', '.#..#....#..#...', '#....#..#....#..', '......##......##', '................', '################', '................', '................', '................'],
   ['................', '................', '..#.......#.....', '..#.......#.....', '.#.#.....#.#....', '.#.#.....#.#....', '.#..#....#..#...', '#...#...#...#...', '#....#..#....#..', '......##......##', '................', '################', '................', '..#....#....#...', '................', '................'],
   ['.....######.....', '...##......##...', '..#..........#..', '.#.....#......#.', '.#..........#.#.', '#..#.......#...#', '#.........#....#', '#........#.....#', '#.......##...#.#', '#.......##.....#', '.#............#.', '.#...######...#.', '..#..........#..', '...##......##...', '.....######.....', '................'],
-  ['................', '.###........###.', '#...#......#...#', '#....######....#', '.#............#.', '..###......###..', '.#.#.#....#.###.', '#...#.#..#.#####', '#...#.#..#.#####', '.###..#..#..###.', '......#..#......', '......#..#......', '......#..#......', '.....#....#.....', '.....######.....', '................'],
-  ['................', '................', '................', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '.##....##....##.', '.##....##....##.', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '#..#..#..#..#..#', '................', '................', '................']
+  ['................', '.###........###.', '#...#......#...#', '#....######....#', '.#............#.', '..###......###..', '.#.#.#....#.###.', '#...#.#..#.#####', '#...#.#..#.#####', '.###..#..#..###.', '......#..#......', '......#..#......', '......#..#......', '.....#....#.....', '.....######.....', '................']
 ];
 const ARROW = ['...####','.....##','....#.#','...#..#','..#....','.#.....','#......'];
 
@@ -252,7 +251,7 @@ const svg = (rows, cls) => {
 
 /* All seven calculators exist; inside a Claude artifact the dating card opens the calculator artifact */
 const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'rast/index.html', 'plodova-voda/index.html', 'dopler/index.html', 'preeklampsija/index.html', 'adneksa/index.html', 'trisomije/index.html'];
+const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'trisomije/index.html', 'rast/index.html', 'plodova-voda/index.html', 'dopler/index.html', 'preeklampsija/index.html', 'adneksa/index.html'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `
