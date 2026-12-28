@@ -18,7 +18,7 @@
   color-scheme:light;
   --ink:#16181d;
   --ink-2:#5b606b;
-  --ink-3:#6b7079;
+  --ink-3:#5f646d;
   --paper:#fff;
   --line:rgb(22 24 29 / .12);
   --line-strong:rgb(22 24 29 / .32);
@@ -90,6 +90,14 @@ h1{margin:0 0 clamp(24px,4vw,36px);font-size:clamp(28px,4.2vw,44px);line-height:
   .card.soon:hover .soon-v{opacity:1}
   .lang:hover .track{border-color:var(--ink-2)}
 }
+
+/* Notice: what the calculators are and are not */
+.notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin-top:16px;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
+.n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
+.notice h2{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.notice p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.notice p+p{margin-top:8px}
+@media (max-width:560px){.notice{margin-top:12px;gap:14px;padding:16px}}
 
 footer{padding-bottom:max(28px,env(safe-area-inset-bottom))}
 footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);max-width:none}
@@ -174,6 +182,14 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);max-width:no
   <div class="wrap">
     <h1 class="in d1 swap" data-i="h1">Kalkulatori za ginekološku praksu</h1>
     <ul class="cards" id="cards"></ul>
+    <section class="notice in d6" aria-labelledby="noticeH">
+      <svg class="n-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0zM1 1v14h14V1zM7 3h2v7H7zM7 12h2v2H7z"/></svg>
+      <div>
+        <h2 class="swap" id="noticeH" data-i="nH">Važna napomena</h2>
+        <p class="swap" data-i="n1"></p>
+        <p class="swap" data-i="n2"></p>
+      </div>
+    </section>
   </div>
 </main>
 
@@ -194,7 +210,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2);max-width:no
         </div>
       </form>
     </details>
-    <p class="swap" data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
+    <p class="swap" data-i="note">Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -205,14 +221,17 @@ const T = {
     name: 'Emil dr Eminović',
     role: 'Specijalista ginekologije i akušerstva',
     h1: 'Kalkulatori za ginekološku praksu',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    nH: 'Važna napomena',
+    n1: 'Ovi kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled ni odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
+    n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
+    note: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
     switchLabel: 'Jezik: bosanski. Prebaci na engleski', soon: 'Uskoro dostupno',
     cards: [
       ['Datiranje trudnoće', 'CRL, gestacijska dob i termin poroda.'],
-      ['Rizik trisomija', 'T21, T18 i T13 u prvom trimestru, bez biohemije.'],
-      ['Rast fetusa', 'SGA, FGR i LGA.'],
+      ['Rizik za trisomije 21, 18 i 13', 'T21, T18 i T13 u prvom trimestru, bez biohemije.'],
+      ['Rast ploda', 'SGA, FGR i LGA.'],
       ['Plodova voda', 'AFI i najdublji vertikalni džep.'],
-      ['Doppler UA i MCA', 'Pulsatilni indeksi, CPR i centile.'],
+      ['Fetalni Doppler', 'Pulsatilni indeksi, CPR i centile.'],
       ['Rizik za preeklampsiju', 'FMF 11–13+6, kriteriji za aspirin i sFlt-1/PlGF.'],
       ['Adneksalne mase', 'IOTA pravila i ADNEX rizik maligniteta.']
     ]
@@ -221,14 +240,17 @@ const T = {
     name: 'Emil Eminović, MD',
     role: 'OB/GYN Specialist',
     h1: 'Calculators for OB/GYN practice',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    nH: 'Important notice',
+    n1: 'These calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
+    n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
+    note: 'No data is saved or sent as a report.',
     switchLabel: 'Language: English. Switch to Bosnian', soon: 'Coming soon',
     cards: [
       ['Pregnancy dating', 'CRL, gestational age and due date.'],
-      ['Trisomy risk', 'T21, T18 and T13 in the first trimester, without biochemistry.'],
+      ['Risk of trisomies 21, 18 and 13', 'T21, T18 and T13 in the first trimester, without biochemistry.'],
       ['Fetal growth', 'SGA, FGR and LGA.'],
       ['Amniotic fluid', 'AFI and deepest vertical pocket.'],
-      ['UA & MCA Doppler', 'Pulsatility indices, CPR and centiles.'],
+      ['Fetal Doppler', 'Pulsatility indices, CPR and centiles.'],
       ['Preeclampsia risk', 'FMF 11–13+6, aspirin criteria and sFlt-1/PlGF.'],
       ['Adnexal masses', 'IOTA rules and ADNEX malignancy risk.']
     ]
@@ -344,12 +366,12 @@ cardsEl.addEventListener('click', e => {
 {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
-  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
-  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
+    mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
@@ -360,6 +382,7 @@ const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
 const paint = () => {
   const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
   document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  document.querySelector('.beta').setAttribute('aria-label', t.betaL);
   sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
   sel.selectedIndex = cur;
   if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
