@@ -18,7 +18,7 @@
   color-scheme:light;
   --ink:#16181d;
   --ink-2:#5b606b;
-  --ink-3:#6b7079;
+  --ink-3:#5f646d;
   --paper:#fff;
   --line:rgb(22 24 29 / .12);
   --line-strong:rgb(22 24 29 / .32);
@@ -239,6 +239,14 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .to-pe:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.to-pe:hover{border-color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.to-pe:active{transform:none}}
+/* Notice: what the calculators are and are not */
+.notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
+.n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
+.notice h2{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.notice p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.notice p+p{margin-top:8px}
+@media (max-width:560px){.notice{gap:14px;padding:16px}}
+footer .notice{margin:0 0 16px}
 /* Bug report: collapsed by default, one form at the bottom of every page */
 .bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
 .bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -298,8 +306,8 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
           <h2 data-i="inputs">Unos</h2>
           <div class="fields">
             <div class="row2">
-              <label class="f"><span data-i="lmpDate">Prvi dan zadnje menstruacije</span><span class="in"><input type="date" id="lmp-date" value="2026-10-15"></span></label>
-              <label class="f"><span data-i="cycle">Dužina ciklusa</span><span class="in"><input type="number" id="lmp-cycle" inputmode="numeric" min="21" max="45" value="28"><i data-i="days">dana</i></span></label>
+              <label class="f"><span data-i="lmpDate">Prvi dan zadnje menstruacije</span><span class="in"><input type="date" id="lmp-date"></span></label>
+              <label class="f"><span data-i="cycle">Dužina ciklusa</span><span class="in"><input type="text" id="lmp-cycle" inputmode="numeric" maxlength="2" value="28"><i data-i="days">dana</i></span></label>
             </div>
             <p class="hint" data-i="cycleHint">Ciklus duži od 28 dana pomjera termin unaprijed, kraći unazad. Dozvoljeno 21–45 dana.</p>
             <label class="check"><input type="checkbox" id="lmp-unsure"><span data-i="unsure">Ciklus neredovan, nesiguran datum ili hormonska kontracepcija u zadnja 3 mjeseca</span></label>
@@ -318,7 +326,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
                 <label><input type="radio" name="conc" id="conc-ov"><span data-i="concOv">Ovulacija</span></label>
               </div>
             </fieldset>
-            <label class="f"><span data-i="concDate">Datum</span><span class="in"><input type="date" id="conc-date" value="2026-10-29"></span></label>
+            <label class="f"><span data-i="concDate">Datum</span><span class="in"><input type="date" id="conc-date"></span></label>
             <p class="hint" data-i="concHint">Isti račun za sve tri opcije. Datum ovulacije je precizan samo kad je potvrđena folikulometrijom, LH testom ili hCG trigerom.</p>
           </div>
         </section>
@@ -328,7 +336,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
           <h2 data-i="inputs">Unos</h2>
           <div class="fields">
             <div class="row2">
-              <label class="f"><span data-i="etDate">Datum transfera</span><span class="in"><input type="date" id="et-date" value="2026-11-03"></span></label>
+              <label class="f"><span data-i="etDate">Datum transfera</span><span class="in"><input type="date" id="et-date"></span></label>
               <fieldset class="f"><legend data-i="etAge">Starost embrija</legend>
                 <div class="seg">
                   <label><input type="radio" name="etday" id="et-d3"><span data-i="d3">Dan 3</span></label>
@@ -346,7 +354,7 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
           <div class="fields">
             <div class="row2">
               <label class="f"><span data-i="usDate">Datum pregleda</span><span class="in"><input type="date" id="crl-date"></span></label>
-              <label class="f"><span>CRL</span><span class="in"><input type="number" id="crl-mm" inputmode="decimal" step="0.1" min="1" max="120" value="23.8"><i>mm</i></span></label>
+              <label class="f"><span>CRL</span><span class="in"><input type="text" id="crl-mm" inputmode="decimal"><i>mm</i></span></label>
             </div>
             <p class="hint" id="crlHint" data-i="crlHint">Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).</p>
             <fieldset class="f"><legend data-i="formula">Formula</legend>
@@ -364,8 +372,8 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
           <div class="fields">
             <label class="f"><span data-i="usDate">Datum pregleda</span><span class="in"><input type="date" id="hc-date"></span></label>
             <div class="row2">
-              <label class="f"><span>HC</span><span class="in"><input type="number" id="hc-mm" inputmode="decimal" step="0.1" placeholder="npr. 175"><i>mm</i></span></label>
-              <label class="f"><span data-i="fl">FL (opcionalno)</span><span class="in"><input type="number" id="fl-mm" inputmode="decimal" step="0.1" placeholder="npr. 34"><i>mm</i></span></label>
+              <label class="f"><span>HC</span><span class="in"><input type="text" id="hc-mm" inputmode="decimal" placeholder="npr. 175"><i>mm</i></span></label>
+              <label class="f"><span data-i="fl">FL (opcionalno)</span><span class="in"><input type="text" id="fl-mm" inputmode="decimal" placeholder="npr. 34"><i>mm</i></span></label>
             </div>
             <fieldset class="f"><legend data-i="formula">Formula</legend>
               <div class="seg">
@@ -440,6 +448,17 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 
 <footer>
   <div class="wrap">
+    <section class="notice" aria-labelledby="noticeH">
+      <svg class="n-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0zM1 1v14h14V1zM7 3h2v7H7zM7 12h2v2H7z"/></svg>
+      <div>
+        <h2 id="noticeH" data-b="nH">Važna napomena</h2>
+        <p data-b="n1"></p>
+        <p data-b="n2"></p>
+        <p data-b="n3"></p>
+        <p data-b="n4"></p>
+        <p data-b="n5"></p>
+      </div>
+    </section>
     <details class="bug" id="bug">
       <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
       <form id="bugForm" novalidate>
@@ -455,7 +474,6 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -490,16 +508,16 @@ const T = {
     etHint: 'Ista formula za svježi i zamrznuti transfer. Termin se nakon transfera ne redatira ultrazvukom.',
     usDate: 'Datum pregleda', formula: 'Formula',
     crlHint: 'Ako je CRL mjeren više puta, unesite prosjek. Iznad 84 mm koristite HC (tab UZ II tromjesečje).',
-    crlWarn: 'CRL je iznad 84 mm. Za datiranje koristite HC (tab UZ II tromjesečje).',
+    crlWarn: 'CRL je iznad 84 mm, pa rezultat nije prikazan. Za datiranje koristite HC (tab UZ II tromjesečje).', crlLow: 'CRL se unosi u mm, od 5 do 84.',
     fl: 'FL (opcionalno)', hcHint: 'Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.',
     toPe: g => `Prenesi ${g} u Rizik za preeklampsiju`,
     result: 'Rezultat', edd: 'Termin poroda', gaToday: 'Gestacijska dob danas', gaOn: 'Gestacijska dob na dan', pickLbl: 'Izaberi datum', wd: 'sedm.+dana',
     eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
     fTitle: 'Formula', rTitle: 'Reference',
     twins: 'Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
     wdN: ['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'], triN: ['prvo','drugo','treće'], emp: ['Unesite prvi dan zadnje menstruacije i dužinu ciklusa (21–45 dana).','Unesite datum.','Unesite datum transfera.','Unesite datum pregleda i CRL.','Unesite datum pregleda i HC.'],
-    fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm rezultat je manje pouzdan.',
+    fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm koristite Robinson & Fleming.',
+    hcLim: (a, b) => `HC se unosi u mm, za ovu formulu od ${a} do ${b}.`, flLim: 'FL se unosi u mm, od 7 do 85.', chk: 'Rezultat nije prikazan. Provjerite unos.', dph: 'dd.mm.gggg', dflt: 'Datum',
     hcPh: 'npr. 175', flPh: 'npr. 34',
     acc_: ['najmanje precizna', 'precizna uz potvrđenu ovulaciju', 'najpreciznija', '±5–7 dana', '±7–10 dana'],
     f: {
@@ -508,7 +526,7 @@ const T = {
       et3: ['Termin = transfer + 263  (dan 3)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
       et5: ['Termin = transfer + 261  (dan 5)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
       rob: ['GA (dani) = 8,052 × √(1,037 × CRL) + 23,73', 'Korigirana verzija s faktorom 1,037 (bez faktora termin je oko 1 dan kasniji). Računaju se navršeni dani, bez decimala, kao u FMF kalkulatoru. Termin = datum pregleda + (280 − GA). CRL u mm, do 84 mm.'],
-      ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm.'],
+      ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm, pa se prihvata 15–84 mm.'],
       hcig: ['ln GA = 0,03243 × (ln HC)² + 0,001644 × FL × ln HC + 3,813', 'GA u danima, HC i FL u mm. Bez FL: ln GA = 0,05970 × (ln HC)² + 0,000000006409 × HC³ + 3,3258.'],
       had: ['MA (sedm.) = 11,19 + 0,070 × HC × FL + 0,263 × HC', 'HC i FL u cm (Tabela 1 originalnog rada). Bez FL: MA = 8,96 + 0,540 × HC + 0,0003 × HC³.']
     }
@@ -526,16 +544,16 @@ const T = {
     etHint: 'Fresh and frozen transfers use the same formula. After a transfer the due date is not changed by ultrasound.',
     usDate: 'Scan date', formula: 'Formula',
     crlHint: 'If CRL was measured more than once, enter the mean. Above 84 mm use HC (Second-trimester US tab).',
-    crlWarn: 'CRL is above 84 mm. Use HC for dating (Second-trimester US tab).',
+    crlWarn: 'CRL is above 84 mm, so no result is shown. Use HC for dating (Second-trimester US tab).', crlLow: 'CRL is entered in mm, from 5 to 84.',
     fl: 'FL (optional)', hcHint: 'Use only when there is no first-trimester scan. Warns when the estimated age is above 24 weeks.',
     toPe: g => `Transfer ${g} to Preeclampsia risk`,
     result: 'Result', edd: 'Due date', gaToday: 'Gestational age today', gaOn: 'Gestational age on date', pickLbl: 'Choose date', wd: 'wk+days',
     eqLmp: 'Equivalent LMP', conc: 'Conception (estimate)', tri: 'Trimester', acc: 'Method accuracy',
     fTitle: 'Formula', rTitle: 'References',
     twins: 'Twins: the same formulas apply. In spontaneous pregnancies date by the larger CRL, after IVF by the transfer date.',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
     wdN: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], triN: ['first','second','third'], emp: ['Enter the first day of the last period and the cycle length (21–45 days).','Enter the date.','Enter the transfer date.','Enter the scan date and CRL.','Enter the scan date and HC.'],
-    fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm the result is less reliable.',
+    fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm use Robinson & Fleming.',
+    hcLim: (a, b) => `HC is entered in mm, for this formula from ${a} to ${b}.`, flLim: 'FL is entered in mm, from 7 to 85.', chk: 'No result is shown. Check the input.', dph: 'dd.mm.yyyy', dflt: 'Date',
     hcPh: 'e.g. 175', flPh: 'e.g. 34',
     acc_: ['least precise', 'precise with confirmed ovulation', 'most precise', '±5–7 days', '±7–10 days'],
     f: {
@@ -544,7 +562,7 @@ const T = {
       et3: ['Due date = transfer + 263  (day 3)', 'The most precise method: 266 days from conception minus the embryo age.'],
       et5: ['Due date = transfer + 261  (day 5)', 'The most precise method: 266 days from conception minus the embryo age.'],
       rob: ['GA (days) = 8.052 × √(1.037 × CRL) + 23.73', 'Corrected version with the 1.037 factor (without it the due date is about 1 day later). Completed days are used, without decimals, as in the FMF calculator. Due date = scan date + (280 − GA). CRL in mm, up to 84 mm.'],
-      ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm; ACOG recommends CRL dating up to 84 mm.'],
+      ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm and ACOG recommends CRL dating up to 84 mm, so 15–84 mm is accepted.'],
       hcig: ['ln GA = 0.03243 × (ln HC)² + 0.001644 × FL × ln HC + 3.813', 'GA in days, HC and FL in mm. Without FL: ln GA = 0.05970 × (ln HC)² + 0.000000006409 × HC³ + 3.3258.'],
       had: ['MA (wks) = 11.19 + 0.070 × HC × FL + 0.263 × HC', 'HC and FL in cm (Table 1 of the original paper). Without FL: MA = 8.96 + 0.540 × HC + 0.0003 × HC³.']
     }
@@ -590,14 +608,13 @@ const txtToIso = t => {
   const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
   return y >= 1900 && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? `${y}-${pad2(mo)}-${pad2(d)}` : '';
 };
-const dateFields = [];
+const dateFields = [], dateLabels = [];
 document.querySelectorAll('.in input[type=date]').forEach(inp => {
   const box = inp.parentElement;
   box.classList.add('date');
   const txt = document.createElement('input');
-  Object.assign(txt, { type: 'text', inputMode: 'numeric', autocomplete: 'off', placeholder: 'dd.mm.gggg', maxLength: 11, className: 'dtxt', id: inp.id + '-txt' });
+  Object.assign(txt, { type: 'text', inputMode: 'numeric', autocomplete: 'off', maxLength: 11, className: 'dtxt', id: inp.id + '-txt' });
   txt.setAttribute('enterkeyhint', 'done');
-  txt.setAttribute('aria-label', box.closest('label')?.querySelector('span')?.textContent || 'Datum');
   inp.tabIndex = -1;
   inp.setAttribute('aria-hidden', 'true');
   box.insertBefore(txt, inp);
@@ -615,6 +632,7 @@ document.querySelectorAll('.in input[type=date]').forEach(inp => {
   inp.addEventListener('click', () => { try { inp.showPicker(); } catch (e) {} });
   inp.addEventListener('change', () => { if (txtToIso(txt.value) !== inp.value) { txt.value = isoToTxt(inp.value); txt.classList.remove('bad'); } });
   dateFields.push(() => { txt.value = isoToTxt(inp.value); });
+  dateLabels.push(() => { txt.placeholder = T[lang].dph; txt.setAttribute('aria-label', box.closest('label')?.querySelector('span')?.textContent || T[lang].dflt); });
 });
 const onDate = $('on-date');
 onDate.addEventListener('click', () => { try { onDate.showPicker(); } catch (e) {} });
@@ -632,6 +650,7 @@ let lang = 'bs', active = 0;
 
 const tablist = $('tablist'), inklist = $('inklist');
 const renderTabs = () => {
+  tablist.setAttribute('aria-label', lang === 'en' ? 'Method' : 'Metoda');
   const L = T[lang].tabs;
   tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="p-${t.id}" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
   inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
@@ -665,7 +684,19 @@ const toDay = v => { if (!v) return null; const [y, m, d] = v.split('-').map(Num
 const todayDay = () => { const n = new Date(); return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / DAY; };
 const dateTxt = day => { const d = new Date(day * DAY); return `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}.`; };
 const wk = days => `${Math.floor(days / 7)}+${days - Math.floor(days / 7) * 7}`;
-const num = id => { const x = parseFloat(String($(id).value).replace(',', '.')); return isFinite(x) && x > 0 ? x : null; };
+/* Accept decimal comma or point; empty = null; anything that is not a positive number = NaN */
+const num = id => {
+  const s = String($(id).value).trim().replace(',', '.');
+  if (s === '') return null;
+  const x = Number(s);
+  return isFinite(x) && x > 0 ? x : NaN;
+};
+/* Limits in mm; outside them there is no result, so cm typed by mistake never gives one.
+   CRL up to 84 mm (ACOG, ISUOG). INTERGROWTH-21st: HC 85-330 mm as in the 2016 data. Hadlock 1984: 12-42 weeks */
+const inLim = (x, [a, b]) => x >= a && x <= b;
+const crlLim = () => [$('crl-ig').checked ? 15 : 5, 84];
+const hcLim = () => $('hc-had').checked ? [70, 360] : [85, 330];
+const FL_LIM = [7, 85];
 /* Each method returns the equivalent first day of the last period (in days) or null; GA from a scan is rounded to whole days, Robinson CRL is cut to completed days as in the FMF calculator */
 const fromScan = (scan, ga) => scan === null || !isFinite(ga) ? null : scan - Math.round(ga);
 const METHOD = {
@@ -673,13 +704,13 @@ const METHOD = {
   conc: () => { const d = toDay($('conc-date').value); return d === null ? null : d - 14; },
   et: () => { const d = toDay($('et-date').value); return d === null ? null : d - 14 - ($('et-d3').checked ? 3 : 5); },
   crl: () => {
-    const crl = num('crl-mm'); if (!crl) return null;
+    const crl = num('crl-mm'); if (crl === null || !inLim(crl, crlLim())) return null;
     /* Robinson & Fleming 1975, corrected form; INTERGROWTH-21st: Papageorghiou 2014 */
     const ga = $('crl-ig').checked ? 40.9041 + 3.21585 * Math.sqrt(crl) + 0.348956 * crl : Math.floor(8.052 * Math.sqrt(1.037 * crl) + 23.73);
     return fromScan(toDay($('crl-date').value), ga);
   },
   hc: () => {
-    const hc = num('hc-mm'), fl = num('fl-mm'); if (!hc) return null;
+    const hc = num('hc-mm'), fl = num('fl-mm'); if (hc === null || !inLim(hc, hcLim()) || (fl !== null && !inLim(fl, FL_LIM))) return null;
     let ga;
     if ($('hc-had').checked) {
       /* Hadlock 1984, Table 1: menstrual age in weeks, HC and FL in cm */
@@ -696,12 +727,18 @@ const METHOD = {
 const calc = () => {
   const t = TABS[active], tx = T[lang], lmp = METHOD[t.id]();
   /* method-specific warnings */
-  const crl = num('crl-mm'), over = t.id === 'crl' && crl > 84, low = t.id === 'crl' && $('crl-ig').checked && crl && crl < 15;
-  $('crlHint').textContent = over ? tx.crlWarn : low ? tx.igLow : tx.crlHint;
-  $('crlHint').classList.toggle('warn', !!(over || low));
+  const crl = num('crl-mm'), hc = num('hc-mm'), fl = num('fl-mm'), hl = hcLim();
+  const crlMsg = crl === null || inLim(crl, crlLim()) ? '' : crl > 84 ? tx.crlWarn : crl >= 5 ? tx.igLow : tx.crlLow;
+  $('crlHint').textContent = crlMsg || tx.crlHint;
+  $('crlHint').classList.toggle('warn', !!crlMsg);
+  /* second trimester: input limits, and a warning above 24 weeks at the time of the scan */
+  const hd = toDay($('hc-date').value), late = t.id === 'hc' && lmp !== null && hd - lmp > 168;
+  const hcMsg = [hc === null || inLim(hc, hl) ? '' : tx.hcLim(...hl), fl === null || inLim(fl, FL_LIM) ? '' : tx.flLim].filter(Boolean).join(' ') || (late ? tx.hcWarn : '');
+  $('hcHint').textContent = hcMsg || tx.hcHint;
+  $('hcHint').classList.toggle('warn', !!hcMsg);
   const ok = lmp !== null;
   $('filled').hidden = !ok; $('emptyState').hidden = ok;
-  if (!ok) { $('emptyTxt').textContent = tx.emp[active]; return; }
+  if (!ok) { $('emptyTxt').textContent = (t.id === 'crl' && crlMsg) || (t.id === 'hc' && hcMsg) ? tx.chk : tx.emp[active]; return; }
   const now = todayDay() - lmp, edd = lmp + 280;
   $('gaNow').textContent = now < 0 ? '—' : wk(now);
   $('gbar').style.setProperty('--p', Math.max(0, Math.min(1, now / 294)).toFixed(4));
@@ -719,10 +756,6 @@ const calc = () => {
   const peGa = t.id === 'crl' ? toDay($('crl-date').value) - lmp : now, pe = peGa >= 77 && peGa <= 99;
   $('toPe').hidden = !pe;
   if (pe) { $('toPe').href = `../preeklampsija/index.html#fmf&ga=${wk(peGa)}`; $('toPeTxt').textContent = tx.toPe(wk(peGa)); }
-  /* second-trimester: warn above 24 weeks at the time of the scan */
-  const hd = toDay($('hc-date').value), late = t.id === 'hc' && hd !== null && hd - lmp > 168;
-  $('hcHint').textContent = late ? tx.hcWarn : tx.hcHint;
-  $('hcHint').classList.toggle('warn', late);
 };
 document.querySelectorAll('.panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
 onDate.addEventListener('change', calc);
@@ -770,6 +803,7 @@ const sw = $('lang');
 const applyLang = () => {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i]').forEach(el => { const v = T[lang][el.dataset.i]; if (typeof v === 'string') el.textContent = v; });
+  dateLabels.forEach(f => f());
   onDate.setAttribute('aria-label', T[lang].pickLbl);
   if (onDate.value) $('pickDate').textContent = fmt(onDate.value);
   $('hc-mm').placeholder = T[lang].hcPh; $('fl-mm').placeholder = T[lang].flPh;
@@ -808,12 +842,26 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
-  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+  bs: { title: 'Prijavi grešku',
+    nH: 'Važna napomena',
+    n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
+    n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
+    name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
-  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+  en: { title: 'Report a bug',
+    nH: 'Important notice',
+    n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
+    n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
+    name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
+    mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
@@ -824,6 +872,7 @@ const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
 const paint = () => {
   const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
   document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  document.querySelector('.beta').setAttribute('aria-label', t.betaL);
   sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
   sel.selectedIndex = cur;
   if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
@@ -843,6 +892,5 @@ form.addEventListener('submit', e => {
 });
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

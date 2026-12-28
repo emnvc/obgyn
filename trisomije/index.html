@@ -18,7 +18,7 @@
   color-scheme:light;
   --ink:#16181d;
   --ink-2:#5b606b;
-  --ink-3:#6b7079;
+  --ink-3:#5f646d;
   --paper:#fff;
   --line:rgb(22 24 29 / .12);
   --line-strong:rgb(22 24 29 / .32);
@@ -91,7 +91,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
 .in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
-.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in input::placeholder{color:var(--ink-3);opacity:.9}
 .in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
 .hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .hint.warn{color:var(--warn)}
@@ -212,6 +212,14 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Notice: what the calculators are and are not */
+.notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
+.n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
+.notice h2{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.notice p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.notice p+p{margin-top:8px}
+@media (max-width:560px){.notice{gap:14px;padding:16px}}
+footer .notice{margin:0 0 16px}
 /* Bug report: collapsed by default, one form at the bottom of every page */
 .bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
 .bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -369,6 +377,17 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 
 <footer>
   <div class="wrap">
+    <section class="notice" aria-labelledby="noticeH">
+      <svg class="n-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0zM1 1v14h14V1zM7 3h2v7H7zM7 12h2v2H7z"/></svg>
+      <div>
+        <h2 id="noticeH" data-b="nH">Važna napomena</h2>
+        <p data-b="n1"></p>
+        <p data-b="n2"></p>
+        <p data-b="n3"></p>
+        <p data-b="n4"></p>
+        <p data-b="n5"></p>
+      </div>
+    </section>
     <details class="bug" id="bug">
       <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
       <form id="bugForm" novalidate>
@@ -384,7 +403,6 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -500,7 +518,7 @@ const T = {
     fl: { hi: 'Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.', other: (n, r) => `Rizik za trisomiju ${n} je ${r}. Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.`, nt35: `NT je veća od 3,5${N}mm: invazivna dijagnostika i detaljan pregled fetusa, i kad je izračunati rizik nizak (ISUOG 2023).`, nt3: `NT je 3,0${N}mm ili veća: savjetovanje i ponuda invazivne dijagnostike, i kad je izračunati rizik nizak (ACOG 226).`, left: s => `Nije u broju, a patološki je: ${s}. Stvarni rizik je vjerovatno veći od prikazanog.`, heart: 'Pregledati srce fetusa ili uputiti na fetalnu ehokardiografiju.' },
     nx: ['Prema radu iz 2010. dalje testiranje nije potrebno. Nizak rizik ne isključuje trisomiju.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
     mid: (n, r) => `Rizik za trisomiju ${n} je ${r}. Granice iz rada odnose se na trisomiju 21.`,
-    fTitle: 'Formula', rTitle: 'Reference', note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    fTitle: 'Formula', rTitle: 'Reference',
     f: 'šansa = p / (1 − p), p za dob i trudnoću\nšansa × LR(NT) × LR(FHR) × LR(marker)\nrizik = šansa / (1 + šansa)',
     fn: ['LR je omjer vjerovatnoće nalaza kod trisomije i kod nezahvaćenog fetusa, FHR srčana frekvencija. Računa se posebno za T21, T18 i T13.', 'Dob: Snijders 1999 za T21, Snijders 1995 za T18 i T13. Ispod 20 godina koristi se rizik za 20, iznad 45 rizik za 45.', 'NT: mješoviti model (Wright 2008), uz granice iz rada: donja 1,2 do 1,8 mm prema CRL, gornja 10 mm. Primjer iz rada (CRL 60 mm, NT 2,5 mm) daje LR 2,653, isto kao u radu.', 'Srčana frekvencija: Kagan 2008. Odstupanje preko 3 SD računa se kao 3 SD; to je naš oprez, nije iz rada.', 'Markeri: modeli iz 2009. zavise od NT i CRL, pa je njihova veza s NT uračunata. PAPP-A i β-hCG iz tih modela nisu mjereni, zato je uzet prosjek po njihovoj raspodjeli. Računa se za bjelkinju, nepušača, 64 kg.'],
     how: { t: 'Kako mjeriti i čitati',
@@ -526,7 +544,7 @@ const T = {
     fl: { hi: 'Offer genetic counseling and invasive testing.', other: (n, r) => `The risk of trisomy ${n} is ${r}. Offer genetic counseling and invasive testing.`, nt35: `NT is above 3.5${N}mm: invasive testing and a detailed fetal scan, even when the calculated risk is low (ISUOG 2023).`, nt3: `NT is 3.0${N}mm or more: counseling and an offer of invasive testing, even when the calculated risk is low (ACOG 226).`, left: s => `Abnormal but not in the number: ${s}. The true risk is probably higher than shown.`, heart: 'Examine the fetal heart or refer for fetal echocardiography.' },
     nx: ['By the 2010 paper no further testing is needed. A low risk does not exclude trisomy.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
     mid: (n, r) => `The risk of trisomy ${n} is ${r}. The limits in the paper apply to trisomy 21.`,
-    fTitle: 'Formula', rTitle: 'References', note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    fTitle: 'Formula', rTitle: 'References',
     f: 'odds = p / (1 − p), p for age and GA\nodds × LR(NT) × LR(FHR) × LR(marker)\nrisk = odds / (1 + odds)',
     fn: ['LR is the likelihood ratio of a finding in trisomy versus an unaffected fetus, FHR the fetal heart rate. Calculated separately for T21, T18 and T13.', 'Age: Snijders 1999 for T21, Snijders 1995 for T18 and T13. Below 20 years the risk at 20 is used, above 45 the risk at 45.', 'NT: mixture model (Wright 2008) with the limits of the paper: lower 1.2 to 1.8 mm by CRL, upper 10 mm. The example in the paper (CRL 60 mm, NT 2.5 mm) gives an LR of 2.653, the same as in the paper.', 'Fetal heart rate: Kagan 2008. A deviation beyond 3 SD counts as 3 SD; this is our own caution, not from the paper.', 'Markers: the 2009 models depend on NT and CRL, so their relation to NT is accounted for. PAPP-A and β-hCG in those models are not measured here, so the average over their distribution is used. Calculated for a White non-smoker of 64 kg.'],
     how: { t: 'How to measure and read',
@@ -690,12 +708,26 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
-  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+  bs: { title: 'Prijavi grešku',
+    nH: 'Važna napomena',
+    n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
+    n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
+    name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
-  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+  en: { title: 'Report a bug',
+    nH: 'Important notice',
+    n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
+    n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
+    name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
+    mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
@@ -706,6 +738,7 @@ const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
 const paint = () => {
   const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
   document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  document.querySelector('.beta').setAttribute('aria-label', t.betaL);
   sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
   sel.selectedIndex = cur;
   if (msg.dataset.k) msg.textContent = t[msg.dataset.k];

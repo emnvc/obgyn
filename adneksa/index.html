@@ -18,7 +18,7 @@
   color-scheme:light;
   --ink:#16181d;
   --ink-2:#5b606b;
-  --ink-3:#6b7079;
+  --ink-3:#5f646d;
   --paper:#fff;
   --line:rgb(22 24 29 / .12);
   --line-strong:rgb(22 24 29 / .32);
@@ -104,7 +104,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
 .in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
-.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in input::placeholder{color:var(--ink-3);opacity:.9}
 .in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
 .hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .hint.warn{color:var(--warn)}
@@ -232,6 +232,14 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Notice: what the calculators are and are not */
+.notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
+.n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
+.notice h2{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.notice p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.notice p+p{margin-top:8px}
+@media (max-width:560px){.notice{gap:14px;padding:16px}}
+footer .notice{margin:0 0 16px}
 /* Bug report: collapsed by default, one form at the bottom of every page */
 .bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
 .bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -468,6 +476,17 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 
 <footer>
   <div class="wrap">
+    <section class="notice" aria-labelledby="noticeH">
+      <svg class="n-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0zM1 1v14h14V1zM7 3h2v7H7zM7 12h2v2H7z"/></svg>
+      <div>
+        <h2 id="noticeH" data-b="nH">Važna napomena</h2>
+        <p data-b="n1"></p>
+        <p data-b="n2"></p>
+        <p data-b="n3"></p>
+        <p data-b="n4"></p>
+        <p data-b="n5"></p>
+      </div>
+    </section>
     <details class="bug" id="bug">
       <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
       <form id="bugForm" novalidate>
@@ -483,7 +502,6 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -577,7 +595,7 @@ const T = {
     adLbl: 'Ukupan rizik maligniteta', adHi: 'Povišen rizik, prag je 10\u00a0%.', adLo: 'Ispod praga od 10\u00a0%.', zn: ['ispod praga', '10\u00a0% ili više'], barAria: 'Položaj rizika prema pragu od 10\u00a0%',
     out: ['Benigna lezija', 'Borderline tumor', 'Invazivni tumor, stadij I', 'Invazivni tumor, stadij II–IV', 'Metastaza u jajnik'], avgKey: 'Oznaka na traci: prosjek u studiji (5909 operisanih pacijentica).', avg: 'prosjek',
     adFlag: 'Uputiti ginekološkom onkologu ili na ekspertni ultrazvuk.', noCa: 'CA-125 nije unesen, pa se koristi model bez njega. On slabije razlikuje stadij II–IV od drugih maligniteta.', met: 'Rizik metastaze je 10\u00a0% ili više: tražiti primarni tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'Prag od 10\u00a0% je najčešći, ali nije univerzalan: bira ga ustanova. Model je razvijen na operisanim pacijenticama, bez trudnica.',
-    fTitle: 'Formula', rTitle: 'Reference', note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    fTitle: 'Formula', rTitle: 'Reference',
     f: { iota: 'deskriptor odgovara → benigno\nsamo B → benigno\nsamo M → maligno\nB i M, ili nijedno → neodređeno', adnex: 'p(benigno) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrizik maligniteta = 1 − p(benigno)' },
     fn: { iota: ['Benigni deskriptori su modificirana verzija (Landolfo 2023). U studiji s 4905 pacijentica neki deskriptor je odgovarao kod 37\u00a0%, a malignih je među njima bilo 0,7\u00a0% (95\u00a0% CI 0,4–1,1).', 'Procenat uz Simple Rules je udio malignih u studiji s istim nalazom, a ne lični rizik pacijentice.'],
       adnex: ['Koeficijenti: Van Calster i sar., BMJ 2020, Appendix 4 (CC BY 4.0). Solidno = najveći solidni dio / najveći promjer lezije. Papilarne projekcije: 0, 1, 2, 3, a više od 3 računa se kao 4.', 'Primjer iz BMJ 2014 (55 god., CA-125 42 U/mL, lezija 120 mm, solidni dio 20 mm, više od 10 lokula, ascites, onkološki centar) daje 67,6\u00a0%, isto kao u radu.'] },
@@ -616,7 +634,7 @@ const T = {
     adLbl: 'Total risk of malignancy', adHi: 'Elevated risk, the threshold is 10%.', adLo: 'Below the 10% threshold.', zn: ['below threshold', '10% or more'], barAria: 'Position of the risk relative to the 10% threshold',
     out: ['Benign lesion', 'Borderline tumor', 'Invasive cancer, stage I', 'Invasive cancer, stage II–IV', 'Metastasis to the ovary'], avgKey: 'Mark on the bar: average in the study (5909 operated patients).', avg: 'average',
     adFlag: 'Refer to a gynecologic oncologist or for an expert ultrasound.', noCa: 'CA-125 was not entered, so the model without it is used. It separates stage II–IV from other malignancies less well.', met: 'The risk of metastasis is 10% or more: look for a primary tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'The 10% threshold is the most common one but not universal: each center chooses its own. The model was developed on operated patients and excluded pregnancy.',
-    fTitle: 'Formula', rTitle: 'References', note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    fTitle: 'Formula', rTitle: 'References',
     f: { iota: 'descriptor fits → benign\nonly B → benign\nonly M → malignant\nB and M, or none → inconclusive', adnex: 'p(benign) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrisk of malignancy = 1 − p(benign)' },
     fn: { iota: ['The benign descriptors are the modified version (Landolfo 2023). In a study of 4905 patients a descriptor applied in 37%, and 0.7% of those masses were malignant (95% CI 0.4–1.1).', 'The percentage next to the Simple Rules is the share of malignant masses with the same finding in the study, not the patient’s individual risk.'],
       adnex: ['Coefficients: Van Calster et al., BMJ 2020, Appendix 4 (CC BY 4.0). Solid = largest solid component / largest lesion diameter. Papillary projections: 0, 1, 2, 3, and more than 3 counts as 4.', 'The example from BMJ 2014 (age 55, CA-125 42 U/mL, lesion 120 mm, solid component 20 mm, more than 10 locules, ascites, oncology center) gives 67.6%, the same as in the paper.'] },
@@ -835,6 +853,7 @@ const notes = () => {
 /* ---------- Tabs ---------- */
 const tablist = $('tablist'), inklist = $('inklist');
 const renderTabs = () => {
+  tablist.setAttribute('aria-label', lang === 'en' ? 'Method' : 'Metoda');
   const L = tx().tabs;
   tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
   inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
@@ -929,12 +948,26 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
-  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+  bs: { title: 'Prijavi grešku',
+    nH: 'Važna napomena',
+    n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
+    n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
+    name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
-  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+  en: { title: 'Report a bug',
+    nH: 'Important notice',
+    n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
+    n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
+    name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
+    mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
@@ -945,6 +978,7 @@ const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
 const paint = () => {
   const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
   document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  document.querySelector('.beta').setAttribute('aria-label', t.betaL);
   sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
   sel.selectedIndex = cur;
   if (msg.dataset.k) msg.textContent = t[msg.dataset.k];

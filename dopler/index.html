@@ -18,7 +18,7 @@
   color-scheme:light;
   --ink:#16181d;
   --ink-2:#5b606b;
-  --ink-3:#6b7079;
+  --ink-3:#5f646d;
   --paper:#fff;
   --line:rgb(22 24 29 / .12);
   --line-strong:rgb(22 24 29 / .32);
@@ -105,7 +105,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .in{display:flex;align-items:stretch;height:48px;border:1px solid var(--line-strong);background:var(--field);transition:border-color 150ms ease}
 .in:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .in input{flex:1;width:100%;height:100%;min-height:0;padding:10px 12px;border:0;background:none;font-size:16px;font-variant-numeric:tabular-nums;outline:none}
-.in input::placeholder{color:var(--ink-3);opacity:.7}
+.in input::placeholder{color:var(--ink-3);opacity:.9}
 .in i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:14px;color:var(--ink-3);border-left:1px solid var(--line)}
 .hint{margin:0;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .hint.warn{color:var(--warn)}
@@ -286,6 +286,14 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* Notice: what the calculators are and are not */
+.notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
+.n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
+.notice h2{margin:0 0 8px;font-size:16px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.notice p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
+.notice p+p{margin-top:8px}
+@media (max-width:560px){.notice{gap:14px;padding:16px}}
+footer .notice{margin:0 0 16px}
 /* Bug report: collapsed by default, one form at the bottom of every page */
 .bug{margin:0 0 24px;border:1px solid var(--line);background:var(--card,rgb(255 255 255 / .55))}
 .bug summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -383,16 +391,16 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
         <div class="fields">
           <fieldset class="f"><legend data-i="gaLbl">Gestacijska dob</legend>
             <div class="ga">
-              <label class="in"><input type="text" id="ga-w" inputmode="numeric" maxlength="2" value="32" aria-label="Sedmice"><i data-i="wk">sedm.</i></label>
-              <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" value="0" aria-label="Dani"><i data-i="dd">dana</i></label>
+              <label class="in"><input type="text" id="ga-w" inputmode="numeric" maxlength="2" aria-label="Sedmice"><i data-i="wk">sedm.</i></label>
+              <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" aria-label="Dani"><i data-i="dd">dana</i></label>
             </div>
           </fieldset>
 
           <!-- FGR Doppler -->
           <div class="sub fields" id="s-fgr">
             <div class="quad">
-              <label class="f"><span>UA PI</span><span class="in"><input type="text" id="ua" inputmode="decimal" value="0,98"></span></label>
-              <label class="f"><span>MCA PI</span><span class="in"><input type="text" id="mca" inputmode="decimal" value="1,90"></span></label>
+              <label class="f"><span>UA PI</span><span class="in"><input type="text" id="ua" inputmode="decimal"></span></label>
+              <label class="f"><span>MCA PI</span><span class="in"><input type="text" id="mca" inputmode="decimal"></span></label>
             </div>
             <p class="hint" id="cprHint"></p>
             <div class="quad">
@@ -414,15 +422,15 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 
           <!-- Anaemia -->
           <div class="sub fields" id="s-ane" hidden>
-            <label class="f"><span>MCA-PSV</span><span class="in"><input type="text" id="psv" inputmode="decimal" value="46"><i>cm/s</i></span></label>
+            <label class="f"><span>MCA-PSV</span><span class="in"><input type="text" id="psv" inputmode="decimal"><i>cm/s</i></span></label>
             <p class="hint" data-i="angle"></p>
           </div>
 
           <!-- TAPS -->
           <div class="sub fields" id="s-taps" hidden>
             <div class="quad">
-              <label class="f"><span data-i="psvA">MCA-PSV, blizanac A</span><span class="in"><input type="text" id="pa" inputmode="decimal" value="47"><i>cm/s</i></span></label>
-              <label class="f"><span data-i="psvB">MCA-PSV, blizanac B</span><span class="in"><input type="text" id="pb" inputmode="decimal" value="43"><i>cm/s</i></span></label>
+              <label class="f"><span data-i="psvA">MCA-PSV, blizanac A</span><span class="in"><input type="text" id="pa" inputmode="decimal"><i>cm/s</i></span></label>
+              <label class="f"><span data-i="psvB">MCA-PSV, blizanac B</span><span class="in"><input type="text" id="pb" inputmode="decimal"><i>cm/s</i></span></label>
             </div>
             <label class="f"><span data-i="tapsChart">Referenca za medijan</span><select class="sel" id="tapsRef"></select></label>
             <fieldset class="f"><legend data-i="clinLbl">Klinički znaci za stadij</legend>
@@ -504,6 +512,17 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 
 <footer>
   <div class="wrap">
+    <section class="notice" aria-labelledby="noticeH">
+      <svg class="n-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 0h16v16H0zM1 1v14h14V1zM7 3h2v7H7zM7 12h2v2H7z"/></svg>
+      <div>
+        <h2 id="noticeH" data-b="nH">Važna napomena</h2>
+        <p data-b="n1"></p>
+        <p data-b="n2"></p>
+        <p data-b="n3"></p>
+        <p data-b="n4"></p>
+        <p data-b="n5"></p>
+      </div>
+    </section>
     <details class="bug" id="bug">
       <summary><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><span data-b="title">Prijavi grešku</span></summary>
       <form id="bugForm" novalidate>
@@ -519,7 +538,6 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -574,7 +592,6 @@ const T = {
     tref: { mari: 'Mari 2000 (jednoplodni)', klar: 'Klaritsch 2009 (MCDA)' },
     clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda',
     fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
     dec: ',', send: 'Prenesi u Rast', sendPe: 'Prenesi u Rizik za preeklampsiju', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
     emp: ['Unesite gestacijsku dob i najmanje jedan Doppler nalaz.', 'Unesite gestacijsku dob (18+0 do 40+0) i MCA-PSV.', 'Unesite gestacijsku dob i MCA-PSV oba blizanca.'],
     unit: s => `Provjerite unos: ${s}.`, unitPsv: 'MCA-PSV se unosi u cm/s.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.',
@@ -595,7 +612,7 @@ const T = {
     tapsLbl: 'Delphi kriterij za TAPS (Khalil 2020)', taps: ['Kriterij nije ispunjen', 'Kriterij je ispunjen'], tapsIud: 'Smrt ploda', twin: s => `Blizanac ${s}`, delta: 'Razlika (ΔMoM)', stage: 'Stadij (Slaghekke 2010)', st: n => `Stadij ${n}`, stNo: 'nema',
     donor: s => `Blizanac ${s} ima viši MCA-PSV (mogući donor).`, tapsZ: ['policitemija', '', 'anemija'], tapsBar: s => `Blizanac ${s}, položaj prema MoM`,
     dTitle: 'Delphi (dovoljan je jedan)', oTitle: 'Drugi kriteriji, za poređenje', t: { d1: 'Jedan blizanac ≥ 1,5 MoM i drugi ≤ 0,8 MoM', d2: 'Razlika ≥ 1,0 MoM', k1: 'Klasični: donor > 1,5 i recipijent < 1,0 MoM', k2: 'ΔMoM > 0,5 (Tollenaar 2019)' },
-    tapsTwo: 'Dijagnozu potvrditi s dva uzastopna nalaza. Kontrole svake 2 sedmice, nakon dijagnoze sedmično.', stNone: 'Delphi kriterij je ispunjen, ali vrijednosti ne zadovoljavaju pragove za stadij 1 ni 2 po Slaghekke.',
+    tapsTwo: 'Nalaz ponoviti prije odluke. Kontrole svake 2 sedmice, nakon dijagnoze sedmično.', stNone: 'Delphi kriterij je ispunjen, ali vrijednosti ne zadovoljavaju pragove za stadij 1 ni 2 po Slaghekke.',
     stClin: 'Označeni klinički znaci ne mijenjaju stadij, jer MCA-PSV kriteriji za TAPS nisu ispunjeni.', stIud: 'Stadij 5 važi kad je smrti ploda prethodio TAPS.', klass: 'Delphi kriterij nije ispunjen, ali klasični jeste; stadij je naveden prema klasičnom.',
     early18: 'Prije 18. sedmice jednoplodne reference daju lažno pozitivne nalaze kod MCDA blizanaca (Klaritsch 2009).',
     how: ['Mjeriti u fetalnom mirovanju, bez disajnih pokreta. MCA: proksimalna trećina, blizu Willisovog kruga, bez pritiska na glavicu. Koriste se samo PI indeksi. Promjena krivulje mijenja percentil, pa kontrole pratiti na istoj krivulji.', 'MCA-PSV se mjeri u proksimalnoj trećini arterije, u fetalnom mirovanju, uz ugao insonacije što bliže 0° i bez korekcije ugla.', 'Važi za monohorionske diamnijske blizance. MCA-PSV oba blizanca mjeriti na istom pregledu, uz ugao insonacije što bliže 0°.'],
@@ -603,8 +620,8 @@ const T = {
       note: 'Pregled preporuka iz smjernica. Kalkulator ne preporučuje vrijeme poroda.',
       is: 'ISUOG 2020 (Lees)', isE: 'Rani FGR', isL: 'Kasni FGR', sm: 'SMFM #52 (2020)',
       isRows: [['24+0–25+6', 'individualna odluka'], ['26+0–28+6', 'porođaj ako je DV a-val na ili ispod nulte linije ili STV < 2,6 ms'], ['29+0–31+6', 'porođaj ako je DV a-val na ili ispod nulte linije ili STV < 3,0 ms'], ['32+0–33+6', 'porođaj ako je REDF u UA ili STV < 3,5 ms (dozvoljeno od 30+0)'], ['≥ 34+0', 'porođaj ako je AEDF u UA ili STV < 4,5 ms (dozvoljeno od 32+0)']],
-      isRowsL: [['36+0–37+6', 'UA PI > 95. p ili AC/EFW < 3. p'], ['38+0–39+0', 'znaci cerebralne redistribucije (CPR, MCA) ili drugo obilježje FGR']],
-      isN: 'U bilo kojoj dobi od 26+0: ponavljane spontane deceleracije, biofizički profil ≤ 4 ili indikacija majke.',
+      isRowsL: [['32+0–33+6', 'AEDF ili REDF u UA, ili STV < 3,5 ms'], ['≥ 34+0', 'AEDF ili REDF u UA, ili STV < 4,5 ms'], ['36+0–37+6', 'UA PI > 95. p ili AC/EFW < 3. p'], ['38+0–39+0', 'znaci cerebralne redistribucije (CPR, MCA) ili drugo obilježje FGR']],
+      isN: 'Od 26+0: ponavljane spontane deceleracije ili biofizički profil ≤ 4. U svakoj dobi: indikacija majke.',
       smRows: [['38–39 sedmica', 'EFW 3.–10. p uz uredan UA Doppler (2C)'], ['37 sedmica', 'UA PI > 95. p bez AEDF/REDF, ili EFW < 3. p (1B)'], ['33–34 sedmice', 'AEDF u UA (1B)'], ['30–32 sedmice', 'REDF u UA (1B)']],
       smN: 'DV, MCA i UtA Doppler se ne preporučuju za rutinsko vođenje FGR (2B).'
     },
@@ -635,7 +652,6 @@ const T = {
     tref: { mari: 'Mari 2000 (singletons)', klar: 'Klaritsch 2009 (MCDA)' },
     clinLbl: 'Clinical signs for staging', tCard: 'Cardiac compromise of the donor: AEDF/REDF in the UA, pulsatile umbilical vein, raised PI or reversed flow in the DV', tHyd: 'Hydrops of the donor', tIud: 'Demise of one or both fetuses',
     fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
     dec: '.', send: 'Transfer to Growth', sendPe: 'Transfer to Preeclampsia risk', sendHint: 'Opens the FGR assessment in the growth calculator with these Doppler findings. Nothing is saved.',
     emp: ['Enter the gestational age and at least one Doppler finding.', 'Enter the gestational age (18+0 to 40+0) and the MCA-PSV.', 'Enter the gestational age and the MCA-PSV of both twins.'],
     unit: s => `Check the input: ${s}.`, unitPsv: 'MCA-PSV is entered in cm/s.', gaBad: 'Gestational age: weeks 10–44, days 0–6.', gaNone: 'Enter the gestational age.',
@@ -656,7 +672,7 @@ const T = {
     tapsLbl: 'Delphi criterion for TAPS (Khalil 2020)', taps: ['Criterion not met', 'Criterion met'], tapsIud: 'Fetal demise', twin: s => `Twin ${s}`, delta: 'Difference (ΔMoM)', stage: 'Stage (Slaghekke 2010)', st: n => `Stage ${n}`, stNo: 'none',
     donor: s => `Twin ${s} has the higher MCA-PSV (possible donor).`, tapsZ: ['polycythemia', '', 'anemia'], tapsBar: s => `Twin ${s}, position by MoM`,
     dTitle: 'Delphi (one is enough)', oTitle: 'Other criteria, for comparison', t: { d1: 'One twin ≥ 1.5 MoM and the other ≤ 0.8 MoM', d2: 'Difference ≥ 1.0 MoM', k1: 'Classic: donor > 1.5 and recipient < 1.0 MoM', k2: 'ΔMoM > 0.5 (Tollenaar 2019)' },
-    tapsTwo: 'Confirm the diagnosis with two consecutive findings. Follow-up every 2 weeks, weekly after diagnosis.', stNone: 'The Delphi criterion is met, but the values do not reach the Slaghekke thresholds for stage 1 or 2.',
+    tapsTwo: 'Repeat the measurement before any decision. Follow-up every 2 weeks, weekly after diagnosis.', stNone: 'The Delphi criterion is met, but the values do not reach the Slaghekke thresholds for stage 1 or 2.',
     stClin: 'The marked clinical signs do not change the stage, because the MCA-PSV criteria for TAPS are not met.', stIud: 'Stage 5 applies when the demise was preceded by TAPS.', klass: 'The Delphi criterion is not met, but the classic one is; the stage follows the classic one.',
     early18: 'Before 18 weeks singleton references give false positives in MCDA twins (Klaritsch 2009).',
     how: ['Measure during fetal quiescence, without breathing movements. MCA: proximal third, close to the circle of Willis, without pressure on the head. Only PI is used. Changing the chart changes the percentile, so follow up on the same chart.', 'Measure the MCA-PSV in the proximal third of the artery, during fetal quiescence, with the angle of insonation as close to 0° as possible and no angle correction.', 'Applies to monochorionic diamniotic twins. Measure the MCA-PSV of both twins at the same scan, with the angle of insonation as close to 0° as possible.'],
@@ -664,8 +680,8 @@ const T = {
       note: 'A summary of guideline advice. The calculator does not recommend a time of delivery.',
       is: 'ISUOG 2020 (Lees)', isE: 'Early FGR', isL: 'Late FGR', sm: 'SMFM #52 (2020)',
       isRows: [['24+0–25+6', 'individual decision'], ['26+0–28+6', 'deliver if the DV a-wave is at or below baseline or STV < 2.6 ms'], ['29+0–31+6', 'deliver if the DV a-wave is at or below baseline or STV < 3.0 ms'], ['32+0–33+6', 'deliver if REDF in the UA or STV < 3.5 ms (permitted from 30+0)'], ['≥ 34+0', 'deliver if AEDF in the UA or STV < 4.5 ms (permitted from 32+0)']],
-      isRowsL: [['36+0–37+6', 'UA PI > 95th p or AC/EFW < 3rd p'], ['38+0–39+0', 'signs of cerebral redistribution (CPR, MCA) or any other feature of FGR']],
-      isN: 'At any age from 26+0: repeated spontaneous decelerations, biophysical profile ≤ 4 or a maternal indication.',
+      isRowsL: [['32+0–33+6', 'AEDF or REDF in the UA, or STV < 3.5 ms'], ['≥ 34+0', 'AEDF or REDF in the UA, or STV < 4.5 ms'], ['36+0–37+6', 'UA PI > 95th p or AC/EFW < 3rd p'], ['38+0–39+0', 'signs of cerebral redistribution (CPR, MCA) or any other feature of FGR']],
+      isN: 'From 26+0: repeated spontaneous decelerations or a biophysical profile ≤ 4. At any age: a maternal indication.',
       smRows: [['38–39 weeks', 'EFW 3rd–10th p with normal UA Doppler (2C)'], ['37 weeks', 'UA PI > 95th p without AEDF/REDF, or EFW < 3rd p (1B)'], ['33–34 weeks', 'AEDF in the UA (1B)'], ['30–32 weeks', 'REDF in the UA (1B)']],
       smN: 'DV, MCA and UtA Doppler are not recommended for routine management of FGR (2B).'
     },
@@ -963,7 +979,7 @@ const calcTaps = n => {
     return true;
   }
   const med = c.med(days), ma = a / med, mb = b / med, r = taps(ma, mb, s);
-  setCat(L.tapsLbl, L.taps[+r.met], r.met, ma !== mb ? L.donor(ma > mb ? 'A' : 'B') : '');
+  setCat(L.tapsLbl, L.taps[+r.met], r.met, r.met && ma !== mb ? L.donor(ma > mb ? 'A' : 'B') : '');
   $('kv').innerHTML = kvRow(L.twin('A'), `<b>${momTxt(ma)}</b> MoM`) + kvRow(L.twin('B'), `<b>${momTxt(mb)}</b> MoM`) + kvRow(L.delta, `<b>${momTxt(r.dl)}</b> MoM`) + kvRow(L.stage, r.stage ? `<b>${L.st(r.stage)}</b>` : L.stNo) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`);
   bar($('zA'), TAPS, ma, L.tapsBar('A'), L.tapsZ, `A: ${momTxt(ma)} MoM`);
   bar($('zB'), TAPS, mb, L.tapsBar('B'), L.tapsZ, `B: ${momTxt(mb)} MoM`);
@@ -1009,6 +1025,7 @@ const notes = () => {
 /* ---------- Tabs ---------- */
 const tablist = $('tablist'), inklist = $('inklist');
 const renderTabs = () => {
+  tablist.setAttribute('aria-label', lang === 'en' ? 'Method' : 'Metoda');
   const L = tx().tabs;
   tablist.innerHTML = TABS.map((t, i) => `<li role="presentation"><button class="tab" role="tab" id="t-${t.id}" aria-controls="panel" aria-selected="${i === active}" tabindex="${i === active ? 0 : -1}" data-n="${i}">${esc(L[i])}</button></li>`).join('');
   inklist.innerHTML = TABS.map((t, i) => `<li><span class="tab">${esc(L[i])}</span></li>`).join('');
@@ -1124,12 +1141,26 @@ if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('
 {
 const REPORT_TO = 'emileminovic@outlook.com';
 const BT = {
-  bs: { title: 'Prijavi grešku', name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA',
-    mods: ['Početna stranica', 'Datiranje trudnoće', 'Doppler UA i MCA', 'Plodova voda', 'Rast fetusa', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik trisomija', 'Drugo'],
+  bs: { title: 'Prijavi grešku',
+    nH: 'Važna napomena',
+    n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
+    n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
+    name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
+    mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
     noAddr: 'Adresa za prijave još nije podešena.', subj: 'Prijava greške' },
-  en: { title: 'Report a bug', name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA',
-    mods: ['Home page', 'Pregnancy dating', 'UA & MCA Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Trisomy risk', 'Other'],
+  en: { title: 'Report a bug',
+    nH: 'Important notice',
+    n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
+    n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
+    name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
+    mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
     noAddr: 'The address for reports is not set yet.', subj: 'Bug report' }
 };
@@ -1140,6 +1171,7 @@ const lng = () => document.documentElement.lang === 'en' ? 'en' : 'bs';
 const paint = () => {
   const t = BT[lng()], cur = sel.selectedIndex < 0 ? preset : sel.selectedIndex;
   document.querySelectorAll('[data-b]').forEach(el => { el.textContent = t[el.dataset.b]; });
+  document.querySelector('.beta').setAttribute('aria-label', t.betaL);
   sel.innerHTML = t.mods.map(m => `<option>${m}</option>`).join('');
   sel.selectedIndex = cur;
   if (msg.dataset.k) msg.textContent = t[msg.dataset.k];
