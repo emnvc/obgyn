@@ -520,6 +520,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
         <p data-b="n2"></p>
         <p data-b="n3"></p>
         <p data-b="n4"></p>
+        <p data-b="n5"></p>
       </div>
     </section>
     <details class="bug" id="bug">
@@ -537,7 +538,6 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -592,7 +592,6 @@ const T = {
     tref: { mari: 'Mari 2000 (jednoplodni)', klar: 'Klaritsch 2009 (MCDA)' },
     clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda',
     fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
     dec: ',', send: 'Prenesi u Rast', sendPe: 'Prenesi u Rizik za preeklampsiju', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
     emp: ['Unesite gestacijsku dob i najmanje jedan Doppler nalaz.', 'Unesite gestacijsku dob (18+0 do 40+0) i MCA-PSV.', 'Unesite gestacijsku dob i MCA-PSV oba blizanca.'],
     unit: s => `Provjerite unos: ${s}.`, unitPsv: 'MCA-PSV se unosi u cm/s.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.',
@@ -653,7 +652,6 @@ const T = {
     tref: { mari: 'Mari 2000 (singletons)', klar: 'Klaritsch 2009 (MCDA)' },
     clinLbl: 'Clinical signs for staging', tCard: 'Cardiac compromise of the donor: AEDF/REDF in the UA, pulsatile umbilical vein, raised PI or reversed flow in the DV', tHyd: 'Hydrops of the donor', tIud: 'Demise of one or both fetuses',
     fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
     dec: '.', send: 'Transfer to Growth', sendPe: 'Transfer to Preeclampsia risk', sendHint: 'Opens the FGR assessment in the growth calculator with these Doppler findings. Nothing is saved.',
     emp: ['Enter the gestational age and at least one Doppler finding.', 'Enter the gestational age (18+0 to 40+0) and the MCA-PSV.', 'Enter the gestational age and the MCA-PSV of both twins.'],
     unit: s => `Check the input: ${s}.`, unitPsv: 'MCA-PSV is entered in cm/s.', gaBad: 'Gestational age: weeks 10–44, days 0–6.', gaNone: 'Enter the gestational age.',
@@ -1147,8 +1145,9 @@ const BT = {
     nH: 'Važna napomena',
     n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
     n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
-    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu.',
-    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
     name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
     mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
@@ -1157,8 +1156,9 @@ const BT = {
     nH: 'Important notice',
     n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
     n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
-    n3: 'The author of these tools accepts no liability for possible errors in their operation.',
-    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
     name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
     mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',

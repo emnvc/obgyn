@@ -450,6 +450,7 @@ footer .notice{margin:0 0 16px}
         <p data-b="n2"></p>
         <p data-b="n3"></p>
         <p data-b="n4"></p>
+        <p data-b="n5"></p>
       </div>
     </section>
     <details class="bug" id="bug">
@@ -467,7 +468,6 @@ footer .notice{margin:0 0 16px}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -535,7 +535,6 @@ const T = {
     twANm: 'Blizanac A', twBNm: 'Blizanac B', sacNm: 'Zajednička vreća',
     fTitle: 'Formula', rTitle: 'Reference', ph: 'npr. 12,5',
     how: 'Mjerenje: sonda okomito na pod (sagitalno), bez pritiska; džep bez pupčanika i ekstremiteta, širine najmanje 1 cm. AFI: zbir najdubljih džepova u četiri kvadranta podijeljena pupkom i linea nigra.',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
     dec: ',', at: 'za', p: n => `${n}. p`,
     curve: s => `Percentilna krivulja, ${s} (cm prema sedmicama)`,
     emp: ['Unesite sva četiri kvadranta (ili samo zbir).', 'Unesite DVP.', 'Unesite gestacijsku dob i DVP.'],
@@ -583,7 +582,6 @@ const T = {
     twANm: 'Twin A', twBNm: 'Twin B', sacNm: 'Shared sac',
     fTitle: 'Formula', rTitle: 'References', ph: 'e.g. 12.5',
     how: 'Measuring: probe perpendicular to the floor (sagittal), no pressure; a pocket free of cord and limbs, at least 1 cm wide. AFI: sum of the deepest pockets in four quadrants divided by the umbilicus and linea nigra.',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
     dec: '.', at: 'at', p: n => `${n}${({ 3: 'rd' })[n] || 'th'} p`,
     curve: s => `Percentile curve, ${s} (cm by week)`,
     emp: ['Enter all four quadrants (or only the sum).', 'Enter the DVP.', 'Enter gestational age and DVP.'],
@@ -968,8 +966,9 @@ const BT = {
     nH: 'Važna napomena',
     n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
     n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
-    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu.',
-    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
     name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
     mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
@@ -978,8 +977,9 @@ const BT = {
     nH: 'Important notice',
     n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
     n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
-    n3: 'The author of these tools accepts no liability for possible errors in their operation.',
-    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
     name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
     mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',

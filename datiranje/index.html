@@ -456,6 +456,7 @@ footer .notice{margin:0 0 16px}
         <p data-b="n2"></p>
         <p data-b="n3"></p>
         <p data-b="n4"></p>
+        <p data-b="n5"></p>
       </div>
     </section>
     <details class="bug" id="bug">
@@ -473,7 +474,6 @@ footer .notice{margin:0 0 16px}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -515,7 +515,6 @@ const T = {
     eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
     fTitle: 'Formula', rTitle: 'Reference',
     twins: 'Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.',
-    note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
     wdN: ['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'], triN: ['prvo','drugo','treće'], emp: ['Unesite prvi dan zadnje menstruacije i dužinu ciklusa (21–45 dana).','Unesite datum.','Unesite datum transfera.','Unesite datum pregleda i CRL.','Unesite datum pregleda i HC.'],
     fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm koristite Robinson & Fleming.',
     hcLim: (a, b) => `HC se unosi u mm, za ovu formulu od ${a} do ${b}.`, flLim: 'FL se unosi u mm, od 7 do 85.', chk: 'Rezultat nije prikazan. Provjerite unos.', dph: 'dd.mm.gggg', dflt: 'Datum',
@@ -552,7 +551,6 @@ const T = {
     eqLmp: 'Equivalent LMP', conc: 'Conception (estimate)', tri: 'Trimester', acc: 'Method accuracy',
     fTitle: 'Formula', rTitle: 'References',
     twins: 'Twins: the same formulas apply. In spontaneous pregnancies date by the larger CRL, after IVF by the transfer date.',
-    note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
     wdN: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], triN: ['first','second','third'], emp: ['Enter the first day of the last period and the cycle length (21–45 days).','Enter the date.','Enter the transfer date.','Enter the scan date and CRL.','Enter the scan date and HC.'],
     fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm use Robinson & Fleming.',
     hcLim: (a, b) => `HC is entered in mm, for this formula from ${a} to ${b}.`, flLim: 'FL is entered in mm, from 7 to 85.', chk: 'No result is shown. Check the input.', dph: 'dd.mm.yyyy', dflt: 'Date',
@@ -848,8 +846,9 @@ const BT = {
     nH: 'Važna napomena',
     n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
     n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
-    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu.',
-    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
     name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
     mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
@@ -858,8 +857,9 @@ const BT = {
     nH: 'Important notice',
     n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
     n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
-    n3: 'The author of these tools accepts no liability for possible errors in their operation.',
-    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
     name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
     mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',

@@ -484,6 +484,7 @@ footer .notice{margin:0 0 16px}
         <p data-b="n2"></p>
         <p data-b="n3"></p>
         <p data-b="n4"></p>
+        <p data-b="n5"></p>
       </div>
     </section>
     <details class="bug" id="bug">
@@ -501,7 +502,6 @@ footer .notice{margin:0 0 16px}
         </div>
       </form>
     </details>
-    <p data-i="note">Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.</p>
   </div>
 </footer>
 
@@ -595,7 +595,7 @@ const T = {
     adLbl: 'Ukupan rizik maligniteta', adHi: 'Povišen rizik, prag je 10\u00a0%.', adLo: 'Ispod praga od 10\u00a0%.', zn: ['ispod praga', '10\u00a0% ili više'], barAria: 'Položaj rizika prema pragu od 10\u00a0%',
     out: ['Benigna lezija', 'Borderline tumor', 'Invazivni tumor, stadij I', 'Invazivni tumor, stadij II–IV', 'Metastaza u jajnik'], avgKey: 'Oznaka na traci: prosjek u studiji (5909 operisanih pacijentica).', avg: 'prosjek',
     adFlag: 'Uputiti ginekološkom onkologu ili na ekspertni ultrazvuk.', noCa: 'CA-125 nije unesen, pa se koristi model bez njega. On slabije razlikuje stadij II–IV od drugih maligniteta.', met: 'Rizik metastaze je 10\u00a0% ili više: tražiti primarni tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'Prag od 10\u00a0% je najčešći, ali nije univerzalan: bira ga ustanova. Model je razvijen na operisanim pacijenticama, bez trudnica.',
-    fTitle: 'Formula', rTitle: 'Reference', note: 'Dostupni alati služe kao pomoć pri kliničkoj procjeni, nisu zamjena za kliničko odlučivanje. Podaci se ne spašavaju niti šalju kao izvještaj.',
+    fTitle: 'Formula', rTitle: 'Reference',
     f: { iota: 'deskriptor odgovara → benigno\nsamo B → benigno\nsamo M → maligno\nB i M, ili nijedno → neodređeno', adnex: 'p(benigno) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrizik maligniteta = 1 − p(benigno)' },
     fn: { iota: ['Benigni deskriptori su modificirana verzija (Landolfo 2023). U studiji s 4905 pacijentica neki deskriptor je odgovarao kod 37\u00a0%, a malignih je među njima bilo 0,7\u00a0% (95\u00a0% CI 0,4–1,1).', 'Procenat uz Simple Rules je udio malignih u studiji s istim nalazom, a ne lični rizik pacijentice.'],
       adnex: ['Koeficijenti: Van Calster i sar., BMJ 2020, Appendix 4 (CC BY 4.0). Solidno = najveći solidni dio / najveći promjer lezije. Papilarne projekcije: 0, 1, 2, 3, a više od 3 računa se kao 4.', 'Primjer iz BMJ 2014 (55 god., CA-125 42 U/mL, lezija 120 mm, solidni dio 20 mm, više od 10 lokula, ascites, onkološki centar) daje 67,6\u00a0%, isto kao u radu.'] },
@@ -634,7 +634,7 @@ const T = {
     adLbl: 'Total risk of malignancy', adHi: 'Elevated risk, the threshold is 10%.', adLo: 'Below the 10% threshold.', zn: ['below threshold', '10% or more'], barAria: 'Position of the risk relative to the 10% threshold',
     out: ['Benign lesion', 'Borderline tumor', 'Invasive cancer, stage I', 'Invasive cancer, stage II–IV', 'Metastasis to the ovary'], avgKey: 'Mark on the bar: average in the study (5909 operated patients).', avg: 'average',
     adFlag: 'Refer to a gynecologic oncologist or for an expert ultrasound.', noCa: 'CA-125 was not entered, so the model without it is used. It separates stage II–IV from other malignancies less well.', met: 'The risk of metastasis is 10% or more: look for a primary tumor (ESGO/ISUOG/IOTA/ESGE 2021).', adDef: 'The 10% threshold is the most common one but not universal: each center chooses its own. The model was developed on operated patients and excluded pregnancy.',
-    fTitle: 'Formula', rTitle: 'References', note: 'These tools support clinical assessment and do not replace clinical decision-making. No data is saved or sent as a report.',
+    fTitle: 'Formula', rTitle: 'References',
     f: { iota: 'descriptor fits → benign\nonly B → benign\nonly M → malignant\nB and M, or none → inconclusive', adnex: 'p(benign) = 1 / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\np(i) = e^zᵢ / (1 + e^z₁ + e^z₂ + e^z₃ + e^z₄)\nrisk of malignancy = 1 − p(benign)' },
     fn: { iota: ['The benign descriptors are the modified version (Landolfo 2023). In a study of 4905 patients a descriptor applied in 37%, and 0.7% of those masses were malignant (95% CI 0.4–1.1).', 'The percentage next to the Simple Rules is the share of malignant masses with the same finding in the study, not the patient’s individual risk.'],
       adnex: ['Coefficients: Van Calster et al., BMJ 2020, Appendix 4 (CC BY 4.0). Solid = largest solid component / largest lesion diameter. Papillary projections: 0, 1, 2, 3, and more than 3 counts as 4.', 'The example from BMJ 2014 (age 55, CA-125 42 U/mL, lesion 120 mm, solid component 20 mm, more than 10 locules, ascites, oncology center) gives 67.6%, the same as in the paper.'] },
@@ -952,8 +952,9 @@ const BT = {
     nH: 'Važna napomena',
     n1: 'Dostupni kalkulatori su pomoćni alat za specijaliste ginekologije i akušerstva. Služe kao pomoć pri kliničkoj procjeni i ne zamjenjuju pregled niti odluku ljekara. Nisu certificirani ni registrovani kao medicinsko sredstvo.',
     n2: 'Izrađeni su nezavisno, prema javno objavljenim naučnim radovima i smjernicama koji su navedeni uz svaki kalkulator. Nisu zvanični alati organizacija čiji su radovi korišteni, kao što su FMF, IOTA i INTERGROWTH-21st, niti su ih te organizacije odobrile. Rezultati se mogu razlikovati od njihovih kalkulatora.',
-    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu.',
-    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad.',
+    n3: 'Autor ovih alata ne snosi odgovornost za moguće greške nastale u njihovom radu. Odluku o dijagnozi i liječenju donosi ljekar koji koristi alat.',
+    n4: 'Ukoliko uočite grešku u radu, budite slobodni da je prijavite putem formulara „Prijavi grešku“ na dnu stranice, kako bismo je ispravili i unaprijedili alate koji mogu olakšati klinički rad. Kod prijave greške ne unosite podatke o pacijentici.',
+    n5: 'Podaci se ne spašavaju niti šalju kao izvještaj.',
     name: 'Ime i prezime', mail: 'E-mail', module: 'Modul', desc: 'Opis greške', send: 'Pošalji', beta: 'BETA', betaL: 'Beta verzija',
     mods: ['Početna stranica', 'Datiranje trudnoće', 'Fetalni Doppler', 'Plodova voda', 'Rast ploda', 'Rizik za preeklampsiju', 'Adneksalne mase', 'Rizik za trisomije 21, 18 i 13', 'Drugo'],
     need: 'Popunite sva polja i ispravan e-mail.', opened: 'Otvorena je poruka u vašem mail programu. Pošaljite je odatle.',
@@ -962,8 +963,9 @@ const BT = {
     nH: 'Important notice',
     n1: 'The available calculators are a supporting tool for specialists in obstetrics and gynecology. They assist clinical assessment and do not replace an examination or a physician’s decision. They are not certified or registered as a medical device.',
     n2: 'They were developed independently, from the publicly available scientific papers and guidelines listed with each calculator. They are not official tools of the organizations whose papers were used, such as the FMF, IOTA and INTERGROWTH-21st, and those organizations have not endorsed them. Results may differ from their calculators.',
-    n3: 'The author of these tools accepts no liability for possible errors in their operation.',
-    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier.',
+    n3: 'The author of these tools accepts no liability for possible errors in their operation. Decisions on diagnosis and treatment are made by the physician who uses the tool.',
+    n4: 'If you notice an error, please report it using the “Report a bug” form at the bottom of the page, so that we can correct it and improve tools that can make clinical work easier. Do not enter patient data when reporting an error.',
+    n5: 'No data is saved or sent as a report.',
     name: 'Full name', mail: 'Email', module: 'Module', desc: 'Bug description', send: 'Send', beta: 'BETA', betaL: 'Beta version',
     mods: ['Home page', 'Pregnancy dating', 'Fetal Doppler', 'Amniotic fluid', 'Fetal growth', 'Preeclampsia risk', 'Adnexal masses', 'Risk of trisomies 21, 18 and 13', 'Other'],
     need: 'Fill in all fields and a valid email.', opened: 'A message has opened in your mail app. Send it from there.',
