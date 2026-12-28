@@ -519,7 +519,7 @@ const T = {
     fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm koristite Robinson & Fleming.',
     hcLim: (a, b) => `HC se unosi u mm, za ovu formulu od ${a} do ${b}.`, flLim: 'FL se unosi u mm, od 7 do 85.', chk: 'Rezultat nije prikazan. Provjerite unos.', dph: 'dd.mm.gggg', dflt: 'Datum',
     hcPh: 'npr. 175', flPh: 'npr. 34',
-    acc_: ['najmanje precizna', 'precizna uz potvrđenu ovulaciju', 'najpreciznija', '±5–7 dana', '±7–10 dana'],
+    acc_: ['najmanje precizna', 'precizna uz potvrđenu ovulaciju', 'najpreciznija', '±5–7 dana', '±7–10 dana', '±10–14 dana', '±21–30 dana'],
     f: {
       lmp: ['Termin = LMP + 280 + (ciklus − 28)', 'LMP u prosjeku daje oko 2,8 dana dužu trudnoću od ultrazvuka. Korekcija ciklusa pretpostavlja ovulaciju 14 dana prije sljedeće menstruacije.'],
       conc: ['Termin = datum + 266;  LMP = datum − 14', 'Datum koncepcije, inseminacije ili ovulacije uzima se kao dan koncepcije.'],
@@ -555,7 +555,7 @@ const T = {
     fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm use Robinson & Fleming.',
     hcLim: (a, b) => `HC is entered in mm, for this formula from ${a} to ${b}.`, flLim: 'FL is entered in mm, from 7 to 85.', chk: 'No result is shown. Check the input.', dph: 'dd.mm.yyyy', dflt: 'Date',
     hcPh: 'e.g. 175', flPh: 'e.g. 34',
-    acc_: ['least precise', 'precise with confirmed ovulation', 'most precise', '±5–7 days', '±7–10 days'],
+    acc_: ['least precise', 'precise with confirmed ovulation', 'most precise', '±5–7 days', '±7–10 days', '±10–14 days', '±21–30 days'],
     f: {
       lmp: ['Due date = LMP + 280 + (cycle − 28)', 'LMP gives on average about 2.8 days longer pregnancy than ultrasound. The cycle correction assumes ovulation 14 days before the next period.'],
       conc: ['Due date = date + 266;  LMP = date − 14', 'The date of conception, insemination or ovulation is taken as the day of conception.'],
@@ -737,6 +737,9 @@ const calc = () => {
   $('hcHint').textContent = hcMsg || tx.hcHint;
   $('hcHint').classList.toggle('warn', !!hcMsg);
   const ok = lmp !== null;
+  /* ACOG 700: second-trimester accuracy by gestational age on the day of the scan (from 22+0 and from 28+0) */
+  const sg = t.id === 'hc' && ok ? hd - lmp : 0;
+  $('acc').textContent = tx.acc_[sg >= 196 ? 6 : sg >= 154 ? 5 : t.acc];
   $('filled').hidden = !ok; $('emptyState').hidden = ok;
   if (!ok) { $('emptyTxt').textContent = (t.id === 'crl' && crlMsg) || (t.id === 'hc' && hcMsg) ? tx.chk : tx.emp[active]; return; }
   const now = todayDay() - lmp, edd = lmp + 280;
