@@ -556,7 +556,7 @@ const T = {
     curve: s => `Percentilna krivulja, ${s} (cm prema sedmicama)`,
     emp: ['Unesite sva četiri kvadranta (ili samo zbir).', 'Unesite DVP.', 'Unesite gestacijsku dob i DVP.'],
     afiC: ['Oligohidramnion', 'Granično nizak AFI', 'Normalna količina', 'Blagi polihidramnion', 'Umjereni polihidramnion', 'Teški polihidramnion'],
-    dvpC: ['Anhidramnion / teški oligohidramnion', 'Oligohidramnion', 'Normalna količina', 'Blagi polihidramnion', 'Umjereni polihidramnion', 'Teški polihidramnion'],
+    dvp0: 'Anhidramnion', dvpC: ['Teški oligohidramnion', 'Oligohidramnion', 'Normalna količina', 'Blagi polihidramnion', 'Umjereni polihidramnion', 'Teški polihidramnion'],
     twC: ['Oligohidramnion', 'Normalna količina', 'Polihidramnion'],
     twOk: 'Obje vreće uredne', twOne1: s => `Odstupanje u vreći ${s}`, twBoth: 'Odstupanje u obje vreće', twTtts: 'Razlika kao kod TTTS',
     ttts: 'Ispunjen kriterij razlike u plodovoj vodi kao kod TTTS; uputiti u fetalni centar.',
@@ -585,7 +585,7 @@ const T = {
       tw: ['DVP u svakoj vreći (cm):  < 2 oligo · ≥ 8 poli', 'MCDA, kriterij razlike kao kod TTTS: jedna vreća ≤ 2 cm, druga ≥ 8 cm do 20+0 ili ≥ 10 cm od 20+1 (evropski kriterij, ISUOG). Tradicionalni kriterij je ≥ 8 cm u svakoj dobi (SMFM #72), pa se od 20+1 navodi posebno. Quintero stadij se ovdje ne određuje. Kod MCDA ultrazvuk svake 2 sedmice od 16. sedmice.']
     },
     catsAfi: [['≤ 5', 'oligohidramnion'], ['5,1–8', 'granično nisko (napomena)'], ['8,1–23,9', 'normalno'], ['24–29,9', 'blagi polihidramnion'], ['30–34,9', 'umjereni'], ['≥ 35', 'teški']],
-    catsDvp: [['< 1', 'anhidramnion / teški oligohidramnion'], ['< 2', 'oligohidramnion'], ['2–7,9', 'normalno'], ['8–11,9', 'blagi polihidramnion'], ['12–15,9', 'umjereni'], ['≥ 16', 'teški']],
+    catsDvp: [['0', 'anhidramnion (nema mjerljivog džepa)'], ['0,1–0,9', 'teški oligohidramnion'], ['1–1,9', 'oligohidramnion'], ['2–7,9', 'normalno'], ['8–11,9', 'blagi polihidramnion'], ['12–15,9', 'umjereni'], ['≥ 16', 'teški']],
     catsTw: [['< 2', 'oligohidramnion'], ['2–7,9', 'normalno'], ['≥ 8', 'polihidramnion'], ['≤ 2 i ≥ 8/10', 'MCDA: razlika kao kod TTTS']]
   },
   en: {
@@ -605,7 +605,7 @@ const T = {
     curve: s => `Percentile curve, ${s} (cm by week)`,
     emp: ['Enter all four quadrants (or only the sum).', 'Enter the DVP.', 'Enter gestational age and DVP.'],
     afiC: ['Oligohydramnios', 'Borderline low AFI', 'Normal volume', 'Mild polyhydramnios', 'Moderate polyhydramnios', 'Severe polyhydramnios'],
-    dvpC: ['Anhydramnios / severe oligohydramnios', 'Oligohydramnios', 'Normal volume', 'Mild polyhydramnios', 'Moderate polyhydramnios', 'Severe polyhydramnios'],
+    dvp0: 'Anhydramnios', dvpC: ['Severe oligohydramnios', 'Oligohydramnios', 'Normal volume', 'Mild polyhydramnios', 'Moderate polyhydramnios', 'Severe polyhydramnios'],
     twC: ['Oligohydramnios', 'Normal volume', 'Polyhydramnios'],
     twOk: 'Both sacs normal', twOne1: s => `Abnormal sac ${s}`, twBoth: 'Both sacs abnormal', twTtts: 'Discordance as in TTTS',
     ttts: 'The amniotic fluid discordance criterion of TTTS is met; refer to a fetal medicine centre.',
@@ -634,7 +634,7 @@ const T = {
       tw: ['DVP in each sac (cm):  < 2 oligo · ≥ 8 poly', 'MCDA, TTTS-type discordance: one sac ≤ 2 cm, the other ≥ 8 cm up to 20+0 or ≥ 10 cm from 20+1 (European criterion, ISUOG). The traditional criterion is ≥ 8 cm at any age (SMFM #72), so from 20+1 it is stated separately. Quintero staging is not done here. In MCDA scan every 2 weeks from 16 weeks.']
     },
     catsAfi: [['≤ 5', 'oligohydramnios'], ['5.1–8', 'borderline low (note)'], ['8.1–23.9', 'normal'], ['24–29.9', 'mild polyhydramnios'], ['30–34.9', 'moderate'], ['≥ 35', 'severe']],
-    catsDvp: [['< 1', 'anhydramnios / severe oligohydramnios'], ['< 2', 'oligohydramnios'], ['2–7.9', 'normal'], ['8–11.9', 'mild polyhydramnios'], ['12–15.9', 'moderate'], ['≥ 16', 'severe']],
+    catsDvp: [['0', 'anhydramnios (no measurable pocket)'], ['0.1–0.9', 'severe oligohydramnios'], ['1–1.9', 'oligohydramnios'], ['2–7.9', 'normal'], ['8–11.9', 'mild polyhydramnios'], ['12–15.9', 'moderate'], ['≥ 16', 'severe']],
     catsTw: [['< 2', 'oligohydramnios'], ['2–7.9', 'normal'], ['≥ 8', 'polyhydramnios'], ['≤ 2 and ≥ 8/10', 'MCDA: TTTS-type discordance']]
   }
 };
@@ -791,14 +791,14 @@ const calc = () => {
       v = readCm('dvp'); mmMsg = unitMsg([v], POCKET);
       if (v > POCKET[0]) v = null;
     }
-    if (v !== null) v = r1(v);
+    if (v !== null) v = v > 0 ? Math.max(r1(v), 0.1) : r1(v);   /* a measured pocket never becomes 0 */
     if (t.id === 'afi') $('sumV').textContent = v === null || isNaN(v) || $('afi-only').checked ? '—' : cm(v);
     ok = v !== null && !isNaN(v);
     if (ok) {
       const isAfi = t.id === 'afi', moore = isAfi && $('ref-moore').checked;
       const ci = isAfi ? catAfi(v) : catDvp(v), names = isAfi ? L.afiC : L.dvpC;
       const bad = isAfi ? ci !== 1 && ci !== 2 : ci !== 2;
-      $('cat').textContent = names[ci];
+      $('cat').textContent = !isAfi && v === 0 ? L.dvp0 : names[ci];   /* a measurable pocket below 1 cm is not anhydramnios */
       $('cat').classList.toggle('bad', bad);
       $('valV').textContent = `${isAfi ? 'AFI' : 'DVP'} ${cm(v)}`;
       const table = isAfi ? (moore ? MOORE : OWEN_AFI) : OWEN_DVP;
