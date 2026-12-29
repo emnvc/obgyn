@@ -287,6 +287,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -405,7 +414,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Rizik za preeklampsiju</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Rizik za preeklampsiju</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -800,6 +809,7 @@ const T = {
     in1: n => `1 u ${n}`, riskLbl: 'Rizik za PE s porodom prije 37. sedmice', high: 'Povišen rizik, granica je 1 u 100', low: 'Ispod granice od 1 u 100',
     barAria: 'Položaj rizika prema granici 1 u 100', zn: ['ispod granice', 'povišen rizik'],
     thRisk: 'Porod zbog PE', thAll: 'Ukupno', thHist: 'Samo anamneza', before: g => `prije ${g}. sedmice`, thMark: 'Marker', thVal: 'Vrijednost', only: 'Rizik je izračunat samo iz anamneze, jer nije unesen nijedan marker.', miss: s => `Nije uneseno: ${s}. Tačnost je najbolja sa sva tri markera (MAP, UtA-PI, PlGF).`,
+    fmfHist: 'Rizik samo iz anamneze je 1 u 100 ili veći, a nijedan marker nije unesen. To još nije puni FMF probir: izmjerite MAP i UtA-PI (i PlGF ako je dostupan), a odluku o aspirinu do tada donesite prema kriterijima smjernica (tab Procjena rizika).',
     fmfFlag: 'Rizik je 1 u 100 ili veći: razgovarati o aspirinu i početi prije 16. sedmice. Doze su u tabeli ispod.', fmfLow: 'Rizik ispod granice ne isključuje aspirin ako postoje kriteriji smjernica (tab Procjena rizika).',
     crLbl: 'Aspirin prema smjernici', cr: ['Nije indiciran', 'Razmotriti', 'Indiciran'], crSub: (g, h, m) => `${g}, visoki faktori: ${h}, umjereni: ${m}`, crNone: 'Nijedan faktor nije označen.', critDone: 'Pregledana je cijela lista i drugih faktora nema', crOpen: 'Nije završeno', crOpenSub: 'Procjena faktora rizika nije završena.', crOpenInfo: 'Zaključak da aspirin nije indiciran prikazuje se tek kad potvrdite da je cijela lista pregledana.', facFrom: (s, h) => `Preuzeto iz već unesenih podataka: ${s}. Provjerite i dopunite ostalo.${h ? ' ' + h : ''}`, facDef: { age: 'Dob je uzeta na termin poroda.', bmi: 'BMI je izračunat iz unesene težine, a smjernica misli na prvi pregled.', fam: 'U tabu FMF pita se samo za majku trudnice, a ovdje i za sestru.' }, crRule: { nice: 'NICE: najmanje jedan visoki ili dva umjerena faktora.', acog: 'ACOG/USPSTF/SMFM: najmanje jedan visoki ili dva umjerena faktora. Razmotriti ako je jedini faktor crna rasa ili nizak prihod.' },
     gaIdeal: 'Prošla je 16. sedmica. Aspirin je najdjelotvorniji kad se počne ranije.', ga28: 'Prošla je 28. sedmica. ACOG preporučuje početak aspirina od 12. do 28. sedmice.', ga12: 'Aspirin se počinje od 12. sedmice (NICE, ACOG), odnosno od 11. sedmice (FIGO).',
@@ -853,6 +863,7 @@ const T = {
     in1: n => `1 in ${n}`, riskLbl: 'Risk of PE with delivery before 37 weeks', high: 'Increased risk, the cut-off is 1 in 100', low: 'Below the cut-off of 1 in 100',
     barAria: 'Position of the risk relative to the 1 in 100 cut-off', zn: ['below cut-off', 'increased risk'],
     thRisk: 'Delivery with PE', thAll: 'Combined', thHist: 'History only', before: g => `before ${g} weeks`, thMark: 'Marker', thVal: 'Value', only: 'The risk is computed from history alone, because no marker was entered.', miss: s => `Not entered: ${s}. Accuracy is best with all three markers (MAP, UtA-PI, PlGF).`,
+    fmfHist: 'The risk from history alone is 1 in 100 or higher and no marker was entered. This is not yet the full FMF screening: measure MAP and UtA-PI (and PlGF if available), and until then decide on aspirin by the guideline criteria (Risk assessment tab).',
     fmfFlag: 'The risk is 1 in 100 or higher: discuss aspirin and start before 16 weeks. Doses are in the table below.', fmfLow: 'A risk below the cut-off does not rule out aspirin when guideline criteria are present (Risk assessment tab).',
     crLbl: 'Aspirin by guideline', cr: ['Not indicated', 'Consider', 'Indicated'], crSub: (g, h, m) => `${g}, high factors: ${h}, moderate: ${m}`, crNone: 'No factor is marked.', critDone: 'The whole list has been reviewed and there are no other factors', crOpen: 'Not complete', crOpenSub: 'The risk factor assessment is not complete.', crOpenInfo: 'The conclusion that aspirin is not indicated is shown only after you confirm that the whole list has been reviewed.', facFrom: (s, h) => `Taken from the data already entered: ${s}. Check it and complete the rest.${h ? ' ' + h : ''}`, facDef: { age: 'The age is that at the due date.', bmi: 'The BMI is computed from the weight entered; the guideline means the first visit.', fam: 'The FMF tab asks only about the patient’s mother, here a sister counts too.' }, crRule: { nice: 'NICE: at least one high or two moderate factors.', acog: 'ACOG/USPSTF/SMFM: at least one high or two moderate factors. Consider if the only factor is Black race or lower income.' },
     gaIdeal: 'It is past 16 weeks. Aspirin is most effective when started earlier.', ga28: 'It is past 28 weeks. ACOG recommends starting aspirin between 12 and 28 weeks.', ga12: 'Aspirin is started from 12 weeks (NICE, ACOG) or from 11 weeks (FIGO).',
@@ -929,7 +940,8 @@ const gaDays = p => {
 const gaTxt = days => `${Math.floor(days / 7)}+${days % 7}`;
 const num = v => String(v).replace('.', tx().dec);
 const fix = (v, n) => num(v.toFixed(n));
-const pc = r => { const p = 100 * r; return (p > 0 && p < 0.01 ? '< ' + num(0.01) : fix(p, p < 1 ? 2 : p < 99.95 ? 1 : 0)) + (lang === 'en' ? '%' : '\u00a0%'); };
+/* below 1 % the text never rounds up to the cut-off itself */
+const pc = r => { const p = 100 * r; return (p > 0 && p < 0.01 ? '< ' + num(0.01) : p < 1 && p.toFixed(2) === '1.00' ? '< ' + fix(1, 2) : fix(p, p < 1 ? 2 : p < 99.95 ? 1 : 0)) + (lang === 'en' ? '%' : '\u00a0%'); };
 /* a risk below the cut-off never reads "1 in 100" */
 const oneIn = r => { let n = Math.round(1 / r); if (r < 0.01 && n <= 100) n = 101; return n > 99999 ? '< ' + tx().in1(99999) : tx().in1(n); };
 /* Plausible limits; a value outside them stops the calculation instead of being ignored */
@@ -1031,8 +1043,8 @@ const calcFmf = n => {
   $('tbls').innerHTML = table(have.length ? [L.thRisk, L.thAll, L.thHist] : [L.thRisk, L.thHist], [row(34), row(37, true), row(42)]) +
     (have.length ? table([L.thMark, L.thVal, 'MoM'], have.map(k => [NM[k], k === 'map' ? `${fix(v.map, 1)} mmHg` : k === 'uta' ? fix(v.uta, 2) : pgv === null ? '—' : `${fix(pgv, 1)} pg/mL`, fix(moms[k], 2)])) : '');
   if (pgv !== null && v.plgf === null) n.nWarn = [n.nWarn, L.plgfNo].filter(Boolean).join(' ');
-  setFlag(high ? L.fmfFlag : '');
-  n.nInfo = !have.length ? L.only : have.length < 3 ? L.miss(ks.filter(k => v[k] === null).map(k => NM[k]).join(', ')) : '';
+  setFlag(high ? (have.length ? L.fmfFlag : L.fmfHist) : '');
+  n.nInfo = !have.length ? (high ? '' : L.only) : have.length < 3 ? L.miss(ks.filter(k => v[k] === null).map(k => NM[k]).join(', ')) : '';
   n.nDef = high ? '' : L.fmfLow;
   return true;
 };
@@ -1238,11 +1250,10 @@ const parseHash = () => {
   });
   return o;
 };
-/* Once a link carried values, the address follows what is currently in the fields */
+/* Once a link carried a gestational age, the address keeps the one that is in the fields. Measured values are taken from the link once and then removed from the address */
 const writeHash = () => {
   const had = parseHash(), d = gaDays(active ? 'gb' : 'ga'), a = [active ? PARTS[radio('part')] : 'fmf'];
   if (had.ga && d) a.push(`ga=${gaTxt(d)}`);
-  if (!active) ['utl', 'utr'].forEach(k => { const v = read(k); if (had[k] && v) a.push(`${k}=${v}`); });
   const h = a.join('&'); if (decodeURIComponent(location.hash.slice(1)) !== h) history.replaceState(null, '', '#' + h);
 };
 const applyHash = () => {
@@ -1284,7 +1295,7 @@ $('panel').addEventListener('input', e => {
   if (['ga-w', 'ga-d', 'utl', 'utr'].includes(e.target.id)) carried = '';
   if (e.target.name === 'gl') { $('critDone').checked = false; paintFactors(); }
   if (e.target.name === 'part') notes(); else calc();
-  if (e.target.name === 'part' || ['ga-w', 'ga-d', 'gb-w', 'gb-d', 'utl', 'utr'].includes(e.target.id)) writeHash();
+  if (e.target.name === 'part' || ['ga-w', 'ga-d', 'gb-w', 'gb-d'].includes(e.target.id)) writeHash();
 });
 
 /* ---------- Language ---------- */
@@ -1326,6 +1337,30 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=gl],[name=part],#crUnit,[data-f]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input,#panel select')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (marked.size > 0 || off.size > 0) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    marked.clear(); off.clear(); auto = new Set(); parTouched = false; carried = '';
+    history.replaceState(null, '', '#' + (active ? PARTS[radio('part')] : 'fmf'));
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

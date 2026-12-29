@@ -232,6 +232,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -360,7 +369,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Adneksalne mase</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Adneksalne mase</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -971,6 +980,30 @@ applyLang();
 select(Math.max(0, hashTab()), false, true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=oc]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (S.bd !== null || S.f.size > 0 || S.none || !!carried) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    S.bd = null; S.f.clear(); S.none = false; carried = null;
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

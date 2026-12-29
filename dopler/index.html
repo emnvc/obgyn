@@ -286,6 +286,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -376,7 +385,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Fetalni Doppler</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Fetalni Doppler</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -438,6 +447,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
                 <label class="check"><input type="checkbox" id="t-card"><span data-i="tCard"></span></label>
                 <label class="check"><input type="checkbox" id="t-hyd"><span data-i="tHyd"></span></label>
                 <label class="check"><input type="checkbox" id="t-iud"><span data-i="tIud"></span></label>
+                <label class="check" id="preBox" hidden><input type="checkbox" id="t-pre"><span data-i="tPre"></span></label>
               </div>
             </fieldset>
             <p class="hint" data-i="angle"></p>
@@ -570,6 +580,7 @@ const REF = {
   gomez: ['Gómez O et al. Reference ranges for uterine artery mean pulsatility index at 11–41 weeks of gestation. Ultrasound Obstet Gynecol 2008.', 'https://doi.org/10.1002/uog.5315'],
   kessler: ['Kessler J et al. Longitudinal reference ranges for ductus venosus flow velocities and waveform indices. Ultrasound Obstet Gynecol 2006.', 'https://doi.org/10.1002/uog.3857'],
   mari: ['Mari G et al. Noninvasive diagnosis by Doppler ultrasonography of fetal anemia due to maternal red-cell alloimmunization. N Engl J Med 2000.', 'https://doi.org/10.1056/NEJM200001063420102'],
+  smfm72: ['SMFM Consult Series #72: Twin-twin transfusion syndrome and twin anemia-polycythemia sequence. Am J Obstet Gynecol 2024.', 'https://doi.org/10.1016/j.ajog.2024.07.017'],
   smfm8: ['SMFM, Mari G et al. Clinical Guideline #8: The fetus at risk for anemia: diagnosis and management. Am J Obstet Gynecol 2015.', 'https://doi.org/10.1016/j.ajog.2015.01.059'],
   klaritsch: ['Klaritsch P et al. Reference ranges for middle cerebral artery peak systolic velocity in monochorionic diamniotic twins: a longitudinal study. Ultrasound Obstet Gynecol 2009.', 'https://doi.org/10.1002/uog.6436'],
   khalil: ['Khalil A et al. Consensus diagnostic criteria and monitoring of twin anemia–polycythemia sequence: Delphi procedure. Ultrasound Obstet Gynecol 2020.', 'https://doi.org/10.1002/uog.21882'],
@@ -590,7 +601,7 @@ const T = {
     cpr: v => `CPR = MCA PI / UA PI = ${v}`, cprNo: 'CPR = MCA PI / UA PI, računa se kad su unesena oba indeksa.',
     angle: 'Ugao insonacije što bliže 0°.', psvA: 'MCA-PSV, blizanac A', psvB: 'MCA-PSV, blizanac B', tapsChart: 'Referenca za medijan',
     tref: { mari: 'Mari 2000 (jednoplodni)', klar: 'Klaritsch 2009 (MCDA)' },
-    clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda',
+    clinLbl: 'Klinički znaci za stadij', tCard: 'Srčana ugroženost donora: AEDF/REDF u UA, pulsatilna umbilikalna vena, povišen PI ili reverzni tok u DV', tHyd: 'Hidrops donora', tIud: 'Smrt jednog ili oba ploda', tPre: 'TAPS je bio dokazan prije smrti ploda',
     fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
     dec: ',', send: 'Prenesi u Rast', sendPe: 'Prenesi u Rizik za preeklampsiju', sendHint: 'Otvara FGR procjenu u kalkulatoru rasta s ovim Doppler nalazom. Ništa se ne snima.',
     emp: ['Unesite gestacijsku dob i najmanje jedan Doppler nalaz.', 'Unesite gestacijsku dob (18+0 do 40+0) i MCA-PSV.', 'Unesite gestacijsku dob i MCA-PSV oba blizanca.'],
@@ -609,11 +620,11 @@ const T = {
     aneAct: 'MCA-PSV je na pragu kliničke odluke od 1,5 MoM ili iznad njega. SMFM #8: kod > 1,5 MoM razmotriti kordocentezu uz pripremu za intrauterinu transfuziju.',
     aneMild: 'Zona 1,29–1,49 MoM nema kliničku akciju; prag odluke je 1,5 MoM.', aneNone: 'Prag kliničke odluke je 1,5 MoM (SMFM #8).',
     curvePsv: n => `MCA-PSV (cm/s) prema sedmicama, ${n}`, lmed: 'medijan (1,0 MoM)', ldec: '1,5 MoM, prag odluke', lcut: '1,29 i 1,55 MoM', lcutT: '0,8 MoM', ldecT: '1,5 MoM',
-    tapsLbl: 'Delphi kriterij za TAPS (Khalil 2020)', taps: ['Kriterij nije ispunjen', 'Kriterij je ispunjen'], tapsIud: 'Smrt ploda', twin: s => `Blizanac ${s}`, delta: 'Razlika (ΔMoM)', stage: 'Stadij (Slaghekke 2010)', st: n => `Stadij ${n}`, stNo: 'nema',
+    tapsLbl: 'TAPS prema MCA-PSV, Delphi i SMFM', taps: ['Kriteriji nisu ispunjeni', 'Ispunjen je kriterij SMFM, Delphi nije', 'Ispunjeni su kriteriji Delphi i SMFM'], stUnk: 'nije određen', tapsIud: 'Smrt ploda', twin: s => `Blizanac ${s}`, delta: 'Razlika (ΔMoM)', stage: 'Stadij (Slaghekke 2010)', st: n => `Stadij ${n}`, stNo: 'nema',
     donor: s => `Blizanac ${s} ima viši MCA-PSV (mogući donor).`, tapsZ: ['policitemija', '', 'anemija'], tapsBar: s => `Blizanac ${s}, položaj prema MoM`,
-    dTitle: 'Delphi (dovoljan je jedan)', oTitle: 'Drugi kriteriji, za poređenje', t: { d1: 'Jedan blizanac ≥ 1,5 MoM i drugi ≤ 0,8 MoM', d2: 'Razlika ≥ 1,0 MoM', k1: 'Klasični: donor > 1,5 i recipijent < 1,0 MoM', k2: 'ΔMoM > 0,5 (Tollenaar 2019)' },
+    dTitle: 'Delphi, Khalil 2020 (dovoljan je jedan)', oTitle: 'SMFM #72, 2024 (dovoljan je jedan)', t: { d1: 'Jedan blizanac ≥ 1,5 MoM i drugi ≤ 0,8 MoM', d2: 'Razlika ≥ 1,0 MoM', k1: 'Klasični: donor > 1,5 i recipijent < 1,0 MoM', k2: 'ΔMoM > 0,5 (Tollenaar 2019)' },
     tapsTwo: 'Nalaz ponoviti prije odluke. Kontrole svake 2 sedmice, nakon dijagnoze sedmično.', stNone: 'Delphi kriterij je ispunjen, ali vrijednosti ne zadovoljavaju pragove za stadij 1 ni 2 po Slaghekke.',
-    stClin: 'Označeni klinički znaci ne mijenjaju stadij, jer MCA-PSV kriteriji za TAPS nisu ispunjeni.', stIud: 'Stadij 5 važi kad je smrti ploda prethodio TAPS.', klass: 'Delphi kriterij nije ispunjen, ali klasični jeste; stadij je naveden prema klasičnom.',
+    stClin: 'Označeni klinički znaci ne mijenjaju stadij, jer MCA-PSV kriteriji za TAPS nisu ispunjeni.', stIud: 'Stadij 5 se navodi samo kad je TAPS bio dokazan prije smrti ploda. Ako jeste, označite i tu kućicu.', onlySmfm: 'Razlika je veća od 0,5 MoM, što je dovoljno prema SMFM #72, ali ne i prema Delphi konsenzusu. Stadij po Slaghekke traži donora > 1,5 i recipijenta < 1,0 MoM.', klass: 'Delphi kriterij nije ispunjen, ali klasični jeste; stadij je naveden prema klasičnom.',
     early18: 'Prije 18. sedmice jednoplodne reference daju lažno pozitivne nalaze kod MCDA blizanaca (Klaritsch 2009).',
     how: ['Mjeriti u fetalnom mirovanju, bez disajnih pokreta. MCA: proksimalna trećina, blizu Willisovog kruga, bez pritiska na glavicu. Koriste se samo PI indeksi. Promjena krivulje mijenja percentil, pa kontrole pratiti na istoj krivulji.', 'MCA-PSV se mjeri u proksimalnoj trećini arterije, u fetalnom mirovanju, uz ugao insonacije što bliže 0° i bez korekcije ugla.', 'Važi za monohorionske diamnijske blizance. MCA-PSV oba blizanca mjeriti na istom pregledu, uz ugao insonacije što bliže 0°.'],
     ctx1: {
@@ -633,7 +644,7 @@ const T = {
       ig: 'INTERGROWTH-21st (Drukker 2020): jednadžbe za λ, μ i σ iz Tabele 6, na dan; z = [e^((y − μ)·λ/σ) − 1] / λ.',
       ach: 'Acharya 2005: Tabela II, interpolacija po danima, zatim između percentilnih kolona (2,5. do 97,5.).', ebb: 'Ebbing 2007: Tabela 3 (MCA PI) i Tabela 5 (CPR), interpolacija po danima, zatim između percentilnih kolona (2,5. do 97,5.).',
       rest: 'UtA: Gómez 2008, Tabela 2, interpolacija u ln prostoru. DV PIV: Kessler 2006, Tabela 4. Izvan raspona krivulje percentil se ne računa.',
-      mari: 'GA u sedmicama, raspon 18+0 do 40+0. Tekst rada navodi koeficijent 0,046, ali samo 0,04643 daje vrijednosti iz Tabele 3 istog rada (do 0,1 cm/s).',
+      mari: 'GA u sedmicama, raspon 18+0 do 40+0. Tekst rada navodi koeficijent 0,046, ali samo 0,04643 daje vrijednosti iz Tabele 3 istog rada (najveće odstupanje 0,25 cm/s).',
       klar: 'Klaritsch 2009: medijan MCA-PSV kod nekomplikovanih MCDA blizanaca, interpolacija po danima, raspon 15+0 do 37+0.'
     },
     rangeT: 'raspon', anD: [['< 1,29 MoM', 'bez znakova anemije'], ['1,29–1,49', 'blaga, bez kliničke akcije'], ['1,50–1,54', 'umjerena, prag odluke'], ['≥ 1,55 MoM', 'teška']]
@@ -650,7 +661,7 @@ const T = {
     cpr: v => `CPR = MCA PI / UA PI = ${v}`, cprNo: 'CPR = MCA PI / UA PI, computed once both indices are entered.',
     angle: 'Keep the angle of insonation as close to 0° as possible.', psvA: 'MCA-PSV, twin A', psvB: 'MCA-PSV, twin B', tapsChart: 'Reference for the median',
     tref: { mari: 'Mari 2000 (singletons)', klar: 'Klaritsch 2009 (MCDA)' },
-    clinLbl: 'Clinical signs for staging', tCard: 'Cardiac compromise of the donor: AEDF/REDF in the UA, pulsatile umbilical vein, raised PI or reversed flow in the DV', tHyd: 'Hydrops of the donor', tIud: 'Demise of one or both fetuses',
+    clinLbl: 'Clinical signs for staging', tCard: 'Cardiac compromise of the donor: AEDF/REDF in the UA, pulsatile umbilical vein, raised PI or reversed flow in the DV', tHyd: 'Hydrops of the donor', tIud: 'Demise of one or both fetuses', tPre: 'TAPS was proven before the demise',
     fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
     dec: '.', send: 'Transfer to Growth', sendPe: 'Transfer to Preeclampsia risk', sendHint: 'Opens the FGR assessment in the growth calculator with these Doppler findings. Nothing is saved.',
     emp: ['Enter the gestational age and at least one Doppler finding.', 'Enter the gestational age (18+0 to 40+0) and the MCA-PSV.', 'Enter the gestational age and the MCA-PSV of both twins.'],
@@ -669,11 +680,11 @@ const T = {
     aneAct: 'MCA-PSV is at or above the 1.5 MoM clinical decision threshold. SMFM #8: above 1.5 MoM consider fetal blood sampling with preparation for intrauterine transfusion.',
     aneMild: 'The 1.29–1.49 MoM zone carries no clinical action; the decision threshold is 1.5 MoM.', aneNone: 'The clinical decision threshold is 1.5 MoM (SMFM #8).',
     curvePsv: n => `MCA-PSV (cm/s) by week, ${n}`, lmed: 'median (1.0 MoM)', ldec: '1.5 MoM, decision threshold', lcut: '1.29 and 1.55 MoM', lcutT: '0.8 MoM', ldecT: '1.5 MoM',
-    tapsLbl: 'Delphi criterion for TAPS (Khalil 2020)', taps: ['Criterion not met', 'Criterion met'], tapsIud: 'Fetal demise', twin: s => `Twin ${s}`, delta: 'Difference (ΔMoM)', stage: 'Stage (Slaghekke 2010)', st: n => `Stage ${n}`, stNo: 'none',
+    tapsLbl: 'TAPS by MCA-PSV, Delphi and SMFM', taps: ['Criteria not met', 'SMFM criterion met, Delphi not met', 'Delphi and SMFM criteria met'], stUnk: 'not determined', tapsIud: 'Fetal demise', twin: s => `Twin ${s}`, delta: 'Difference (ΔMoM)', stage: 'Stage (Slaghekke 2010)', st: n => `Stage ${n}`, stNo: 'none',
     donor: s => `Twin ${s} has the higher MCA-PSV (possible donor).`, tapsZ: ['polycythemia', '', 'anemia'], tapsBar: s => `Twin ${s}, position by MoM`,
-    dTitle: 'Delphi (one is enough)', oTitle: 'Other criteria, for comparison', t: { d1: 'One twin ≥ 1.5 MoM and the other ≤ 0.8 MoM', d2: 'Difference ≥ 1.0 MoM', k1: 'Classic: donor > 1.5 and recipient < 1.0 MoM', k2: 'ΔMoM > 0.5 (Tollenaar 2019)' },
+    dTitle: 'Delphi, Khalil 2020 (one is enough)', oTitle: 'SMFM #72, 2024 (one is enough)', t: { d1: 'One twin ≥ 1.5 MoM and the other ≤ 0.8 MoM', d2: 'Difference ≥ 1.0 MoM', k1: 'Classic: donor > 1.5 and recipient < 1.0 MoM', k2: 'ΔMoM > 0.5 (Tollenaar 2019)' },
     tapsTwo: 'Repeat the measurement before any decision. Follow-up every 2 weeks, weekly after diagnosis.', stNone: 'The Delphi criterion is met, but the values do not reach the Slaghekke thresholds for stage 1 or 2.',
-    stClin: 'The marked clinical signs do not change the stage, because the MCA-PSV criteria for TAPS are not met.', stIud: 'Stage 5 applies when the demise was preceded by TAPS.', klass: 'The Delphi criterion is not met, but the classic one is; the stage follows the classic one.',
+    stClin: 'The marked clinical signs do not change the stage, because the MCA-PSV criteria for TAPS are not met.', stIud: 'Stage 5 is given only when TAPS was proven before the demise. If it was, tick that box too.', onlySmfm: 'The difference is above 0.5 MoM, which is enough by SMFM #72 but not by the Delphi consensus. The Slaghekke stage needs a donor > 1.5 and a recipient < 1.0 MoM.', klass: 'The Delphi criterion is not met, but the classic one is; the stage follows the classic one.',
     early18: 'Before 18 weeks singleton references give false positives in MCDA twins (Klaritsch 2009).',
     how: ['Measure during fetal quiescence, without breathing movements. MCA: proximal third, close to the circle of Willis, without pressure on the head. Only PI is used. Changing the chart changes the percentile, so follow up on the same chart.', 'Measure the MCA-PSV in the proximal third of the artery, during fetal quiescence, with the angle of insonation as close to 0° as possible and no angle correction.', 'Applies to monochorionic diamniotic twins. Measure the MCA-PSV of both twins at the same scan, with the angle of insonation as close to 0° as possible.'],
     ctx1: {
@@ -693,7 +704,7 @@ const T = {
       ig: 'INTERGROWTH-21st (Drukker 2020): equations for λ, μ and σ from Table 6, to the day; z = [e^((y − μ)·λ/σ) − 1] / λ.',
       ach: 'Acharya 2005: Table II, interpolation by day, then between percentile columns (2.5th to 97.5th).', ebb: 'Ebbing 2007: Table 3 (MCA PI) and Table 5 (CPR), interpolation by day, then between percentile columns (2.5th to 97.5th).',
       rest: 'UtA: Gómez 2008, Table 2, interpolation in ln space. DV PIV: Kessler 2006, Table 4. Outside the range of a chart no percentile is computed.',
-      mari: 'GA in weeks, range 18+0 to 40+0. The text of the paper states a coefficient of 0.046, but only 0.04643 gives the values in Table 3 of the same paper (within 0.1 cm/s).',
+      mari: 'GA in weeks, range 18+0 to 40+0. The text of the paper states a coefficient of 0.046, but only 0.04643 gives the values in Table 3 of the same paper (largest difference 0.25 cm/s).',
       klar: 'Klaritsch 2009: median MCA-PSV in uncomplicated MCDA twins, interpolation by day, range 15+0 to 37+0.'
     },
     rangeT: 'range', anD: [['< 1.29 MoM', 'no sign of anemia'], ['1.29–1.49', 'mild, no clinical action'], ['1.50–1.54', 'moderate, decision threshold'], ['≥ 1.55 MoM', 'severe']]
@@ -701,7 +712,7 @@ const T = {
 };
 
 const TABS = [{ id: 'fgr', hash: 'fgr' }, { id: 'ane', hash: 'anemija' }, { id: 'taps', hash: 'blizanci' }];
-const TAB_REFS = [['ciobanu', 'drukker', 'acharya', 'ebbing', 'gomez', 'kessler', 'gordijn', 'lees', 'smfm52', 'bhide'], ['mari', 'smfm8'], ['khalil', 'slaghekke', 'klaritsch', 'mari', 'tollenaar']];
+const TAB_REFS = [['ciobanu', 'drukker', 'acharya', 'ebbing', 'gomez', 'kessler', 'gordijn', 'lees', 'smfm52', 'bhide'], ['mari', 'smfm8'], ['khalil', 'smfm72', 'slaghekke', 'klaritsch', 'mari', 'tollenaar']];
 const SHORT = { smfm8: 'SMFM #8 2015', mari: 'Mari 2000', khalil: 'Khalil 2020', klaritsch: 'Klaritsch 2009', slaghekke: 'Slaghekke 2010' };
 
 const $ = id => document.getElementById(id);
@@ -946,9 +957,11 @@ const calcAne = n => {
   if (days && !inR(c, days)) n.nGa = L.outPsv(c.name, rng(c));
   if (!days || !v || !inR(c, days)) return false;
   const med = c.med(days), m = v / med, z = m < 1.29 ? 0 : m < 1.5 ? 1 : m < 1.55 ? 2 : 3;
+  /* one decimal, and more when it would show a value below the decision threshold as equal to it */
+  const thr = 1.5 * med; let k = 1; while (k < 3 && v < thr && v.toFixed(k) >= thr.toFixed(k)) k++;
   setCat(L.aneLbl, L.ane[z], z > 1, `${momTxt(m)} MoM`);
   $('kv').hidden = false;
-  $('kv').innerHTML = kvRow(L.mom, `<b>${fix(v, 1)}</b> cm/s`) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`) + kvRow(L.p15, `${fix(1.5 * med, 1)} cm/s`);
+  $('kv').innerHTML = kvRow(L.mom, `<b>${fix(v, k)}</b> cm/s`) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`) + kvRow(L.p15, `${fix(thr, k)} cm/s`);
   bar($('zA'), ANE, m, L.aneBar, L.aneZ, `${momTxt(m)} MoM`);
   setFlag(z > 1 ? L.aneAct : '');
   n.nInfo = z === 1 ? L.aneMild : z === 0 ? L.aneNone : '';
@@ -957,17 +970,19 @@ const calcAne = n => {
   return true;
 };
 
-/* TAPS. a, b = MoM of the twins. Delphi: Khalil 2020; classic and stages 1–2: Slaghekke 2010 */
+/* TAPS. a, b = MoM of the twins. Delphi: Khalil 2020 (d1, d2); SMFM #72, recommendation 12: classic k1 or difference k2; stages 1–2: Slaghekke 2010.
+   Stage 5 only when TAPS was proven before the demise (s.pre); otherwise a demise leaves the stage undetermined */
 const taps = (a, b, s) => {
   const hi = Math.max(a, b), lo = Math.min(a, b), dl = hi - lo, eps = 1e-9;
   const d1 = hi >= 1.5 - eps && lo <= 0.8 + eps, d2 = dl >= 1 - eps, k1 = hi > 1.5 + eps && lo < 1 - eps, k2 = dl > 0.5 + eps, met = d1 || d2;
   const base = hi > 1.7 + eps && lo < 0.8 - eps ? 2 : k1 ? 1 : 0;
-  const stage = s.iud ? 5 : s.hyd && (met || base) ? 4 : s.card && base ? 3 : base;
-  return { hi, lo, dl, d1, d2, k1, k2, met, base, stage };
+  const stage = s.iud ? (s.pre ? 5 : 0) : s.hyd && (met || base) ? 4 : s.card && base ? 3 : base;
+  return { hi, lo, dl, d1, d2, k1, k2, met, smfm: k1 || k2, base, stage };
 };
-console.assert(taps(1.6, 0.7, {}).stage === 1 && taps(1.6, 0.7, {}).met && taps(0.7, 1.8, {}).stage === 2 && taps(1.8, 0.7, { card: true }).stage === 3 && !taps(1.1, 1, { card: true }).stage && taps(2.2, 1.2, {}).met && !taps(2.2, 1.2, {}).stage, 'TAPS check failed');
+console.assert(taps(1.6, 0.7, {}).stage === 1 && taps(1.6, 0.7, {}).met && taps(0.7, 1.8, {}).stage === 2 && taps(1.8, 0.7, { card: true }).stage === 3 && !taps(1.1, 1, { card: true }).stage && taps(2.2, 1.2, {}).met && !taps(2.2, 1.2, {}).stage && taps(1.48, 0.89, {}).smfm && !taps(1.48, 0.89, {}).met && !taps(1.6, 0.7, { iud: true }).stage && taps(1.6, 0.7, { iud: true, pre: true }).stage === 5, 'TAPS check failed');
 const calcTaps = n => {
-  const L = tx(), days = gaDays(), bad = [], a = get('pa', bad), b = get('pb', bad), k = $('tapsRef').value || 'mari', c = PSV[k], s = { card: $('t-card').checked, hyd: $('t-hyd').checked, iud: $('t-iud').checked };
+  const L = tx(), days = gaDays(), bad = [], a = get('pa', bad), b = get('pb', bad), k = $('tapsRef').value || 'mari', c = PSV[k], s = { card: $('t-card').checked, hyd: $('t-hyd').checked, iud: $('t-iud').checked, pre: $('t-iud').checked && $('t-pre').checked };
+  $('preBox').hidden = !s.iud;
   if (bad.length) n.nUnit = `${L.unit(bad.join(', '))} ${L.unitPsv}`;
   if (days && !inR(c, days)) n.nGa = L.outPsv(c.name, rng(c)) + (k === 'mari' && days >= 105 && days < 126 ? ' ' + L.outKlar : '');
   if (k === 'mari' && days && days < 126) n.nInfo = L.early18;
@@ -975,17 +990,18 @@ const calcTaps = n => {
   if (!days || !a || !b || !inR(c, days)) {
     /* after a demise there may be no velocity to enter */
     if (!s.iud) return false;
-    setCat(L.stage, L.st(5), true, L.tapsIud); $('kv').hidden = true; n.nExtra = L.stIud;
+    if (s.pre) setCat(L.stage, L.st(5), true, L.tapsIud); else setCat(L.stage, L.stUnk, true, L.tapsIud);
+    $('kv').hidden = true; n.nExtra = s.pre ? '' : L.stIud;
     return true;
   }
   const med = c.med(days), ma = a / med, mb = b / med, r = taps(ma, mb, s);
-  setCat(L.tapsLbl, L.taps[+r.met], r.met, r.met && ma !== mb ? L.donor(ma > mb ? 'A' : 'B') : '');
-  $('kv').innerHTML = kvRow(L.twin('A'), `<b>${momTxt(ma)}</b> MoM`) + kvRow(L.twin('B'), `<b>${momTxt(mb)}</b> MoM`) + kvRow(L.delta, `<b>${momTxt(r.dl)}</b> MoM`) + kvRow(L.stage, r.stage ? `<b>${L.st(r.stage)}</b>` : L.stNo) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`);
+  setCat(L.tapsLbl, L.taps[r.met ? 2 : +r.smfm], r.smfm, r.smfm && ma !== mb ? L.donor(ma > mb ? 'A' : 'B') : '');
+  $('kv').innerHTML = kvRow(L.twin('A'), `<b>${momTxt(ma)}</b> MoM`) + kvRow(L.twin('B'), `<b>${momTxt(mb)}</b> MoM`) + kvRow(L.delta, `<b>${momTxt(r.dl)}</b> MoM`) + kvRow(L.stage, r.stage ? `<b>${L.st(r.stage)}</b>` : s.iud ? L.stUnk : L.stNo) + kvRow(`${L.med} (${gaTxt(days)})`, `${fix(med, 1)} cm/s`);
   bar($('zA'), TAPS, ma, L.tapsBar('A'), L.tapsZ, `A: ${momTxt(ma)} MoM`);
   bar($('zB'), TAPS, mb, L.tapsBar('B'), L.tapsZ, `B: ${momTxt(mb)} MoM`);
   $('crit').hidden = false;
   $('crit').innerHTML = crit(L.dTitle, [[L.t.d1, r.d1], [L.t.d2, r.d2]]) + crit(L.oTitle, [[L.t.k1, r.k1], [L.t.k2, r.k2]]);
-  n.nExtra = s.iud ? L.stIud : (s.card && !r.base || s.hyd && !r.met && !r.base) && !r.stage ? L.stClin : r.met && !r.stage ? L.stNone : !r.met && r.base ? L.klass : '';
+  n.nExtra = s.iud ? (s.pre ? '' : L.stIud) : (s.card && !r.base || s.hyd && !r.met && !r.base) && !r.stage ? L.stClin : r.met && !r.stage ? L.stNone : !r.met && r.base ? L.klass : r.smfm && !r.met ? L.onlySmfm : '';
   n.nDef = L.tapsTwo;
   $('curve').hidden = false;
   const far = Math.abs(a - b) < 6; /* close values: keep the two labels apart by joining them */
@@ -1125,6 +1141,29 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '#uaRef,#mcaRef,#tapsRef', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input,#panel select')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (false) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

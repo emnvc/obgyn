@@ -287,6 +287,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -338,7 +347,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Rast ploda</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Rast ploda</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -384,6 +393,7 @@ footer .notice{margin:0 0 16px}
                 <label class="check"><input type="checkbox" id="d-aedf"><span data-i="dAedf">AEDF/REDF u UA</span></label>
                 <label class="check" id="utBox"><input type="checkbox" id="d-utpi"><span data-i="dUtpi">UtA PI &gt; 95. p</span></label>
                 <label class="check" id="cprBox"><input type="checkbox" id="d-cpr"><span data-i="dCpr">CPR &lt; 5. p</span></label>
+                <label class="check"><input type="checkbox" id="d-done"><span data-i="dDone">Doppler je izmjeren, a neoznačeni nalazi su uredni</span></label>
               </div>
             </fieldset>
             <fieldset class="f" id="dropBox"><legend data-i="growLbl">Dinamika rasta</legend>
@@ -408,6 +418,7 @@ footer .notice{margin:0 0 16px}
               </div>
             </fieldset>
             <div class="acts"><button type="button" class="btn" id="addCur" data-i="addCur">Dodaj pregled iz taba Biometrija</button><button type="button" class="btn" id="clr" data-i="clr">Obriši</button></div>
+            <p class="hint warn" id="addMsg" role="status" data-i="addFull" hidden></p>
             <div class="fields" id="scans"></div>
           </div>
         </div>
@@ -575,12 +586,13 @@ const T = {
     inputs: 'Unos', gaLbl: 'Gestacijska dob', wk: 'sedm.', dd: 'dana', chart: 'Referentna krivulja',
     direct: 'Unosim EFW direktno (g)', acOpt: 'AC (opciono)',
     hintIg: 'Mjere u mm. INTERGROWTH-21st računa EFW iz HC i AC; BPD i FL ne utiču na rezultat.',
-    hintH3: 'Mjere u mm. EFW se računa iz HC, AC i FL (Hadlock 3); BPD ne utiče na rezultat.', hintDirect: 'EFW u gramima, npr. 1850.',
+    hintH3: 'Mjere u mm. EFW se računa iz HC, AC i FL (Hadlock 3); BPD ne utiče na rezultat.', hintDirect: 'EFW u gramima, npr. 1850.', hintAuto: 'EFW je preuzet iz računa prema unesenim mjerama i mijenja se zajedno s njima. Možete upisati svoju vrijednost.',
     fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos ili iz Doppler kalkulatora)', dopFrom: 'Iz Doppler kalkulatora', dopFlow: { present: 'prisutan dijastolni tok u UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5. p', ok: '5–95. p', hi: '> 95. p' }, dopNoP: 'bez percentila', dopGa: g => `Doppler nalaz važi za ${g}, a gore je unesena druga gestacijska dob, pa preneseni nalaz nije uračunat. Prenesite ga ponovo iz Doppler kalkulatora za ovu dob, ili kriterije označite ručno.`, dopLink: 'Otvori Doppler kalkulator', dUapi: 'UA PI > 95. p', dAedf: 'AEDF/REDF u UA', dUtpi: 'UtA PI > 95. p', dCpr: 'CPR < 5. p',
+    dDone: 'Doppler je izmjeren, a neoznačeni nalazi su uredni', dopAsk: 'Unesite Doppler nalaz. Ako je izmjeren i uredan, označite to ispod liste Doppler kriterija.', dropAsk: 'Dinamika rasta nije unesena. Pad > 2 kvartile uz EFW ili AC < 10. p ispunjava kriterije za kasni FGR.', aedfAlert: 'AEDF/REDF u umbilikalnoj arteriji je patološki nalaz i traži hitnu kliničku procjenu, i kad kriteriji za FGR nisu ispunjeni.', fgrNoSize: 'nema percentila EFW ni AC',
     growLbl: 'Dinamika rasta', dDrop: 'Pad AC ili EFW > 2 kvartile',
     dropAuto: s => `Uračunat pad iz taba Serijski pregledi (${s}).`, dropNo: s => `Serijski pregledi: bez pada > 2 kvartile (${s}).`, dropOld: s => `Pad iz taba Serijski pregledi nije uračunat, jer zadnji pregled tamo ne odgovara pregledu iz taba Biometrija (${s}). Dodajte sadašnji pregled u seriju, ili označite ručno.`, dropMan: k => `Pad ${k} nije izračunat jer za njega nema dva pregleda; označite ga ručno ako postoji.`, dropNone: 'Popunjava se samo kad su uneseni serijski pregledi.',
     whenLbl: 'Vrijeme pregleda', dateLbl: 'Datum', anchorLbl: 'Datum za koji važi gestacijska dob gore', whatLbl: 'Podaci', bioLbl: 'Biometrija',
-    addCur: 'Dodaj pregled iz taba Biometrija', clr: 'Obriši', scan: n => `Pregled ${n}`,
+    addCur: 'Dodaj pregled iz taba Biometrija', addFull: 'Pregled nije dodan, jer su sva četiri mjesta popunjena. Ispraznite jedan pregled, pa ga dodajte ponovo.', clr: 'Obriši', scan: n => `Pregled ${n}`,
     result: 'Rezultat', catLbl: 'Kategorija', fgrLbl: 'Procjena po Delphi konsenzusu', serLbl: 'Promjena percentila EFW i AC', l50: '50. p', lband: 'raspon 10–90. p', lext: (a, b) => `${a}. i ${b}. p`,
     fTitle: 'Formula', rTitle: 'Reference', ctxLbl: 'Klinički kontekst',
     how: 'Preduslov: gestacijska dob određena ranim ultrazvukom (CRL); ne redatirati kasnijom biometrijom (ISUOG 2019). Krivulje važe za jednoplodne trudnoće. Promjena krivulje mijenja percentil, pa kontrole pratiti na istoj krivulji.',
@@ -626,12 +638,13 @@ const T = {
     inputs: 'Input', gaLbl: 'Gestational age', wk: 'wk', dd: 'days', chart: 'Reference chart',
     direct: 'I enter the EFW directly (g)', acOpt: 'AC (optional)',
     hintIg: 'Measurements in mm. INTERGROWTH-21st computes EFW from HC and AC; BPD and FL do not affect the result.',
-    hintH3: 'Measurements in mm. EFW is computed from HC, AC and FL (Hadlock 3); BPD does not affect the result.', hintDirect: 'EFW in grams, e.g. 1850.',
+    hintH3: 'Measurements in mm. EFW is computed from HC, AC and FL (Hadlock 3); BPD does not affect the result.', hintDirect: 'EFW in grams, e.g. 1850.', hintAuto: 'The EFW is taken from the calculation with the entered measurements and changes together with them. You can type your own value.',
     fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry or from the Doppler calculator)', dopFrom: 'From the Doppler calculator', dopFlow: { present: 'end-diastolic flow present in the UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5th p', ok: '5th–95th p', hi: '> 95th p' }, dopNoP: 'no percentile', dopGa: g => `The Doppler findings apply to ${g}, but a different gestational age is entered above, so the transferred findings are not included. Transfer them again from the Doppler calculator for this age, or tick the criteria by hand.`, dopLink: 'Open the Doppler calculator', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
+    dDone: 'Doppler was measured and the findings left unticked are normal', dopAsk: 'Enter the Doppler findings. If Doppler was measured and is normal, tick that below the list of Doppler criteria.', dropAsk: 'The growth trend is not entered. A drop > 2 quartiles together with an EFW or AC < 10th p meets the criteria for late FGR.', aedfAlert: 'AEDF/REDF in the umbilical artery is an abnormal finding that needs urgent clinical assessment, even when the FGR criteria are not met.', fgrNoSize: 'no EFW or AC percentile',
     growLbl: 'Growth trend', dDrop: 'AC or EFW drop > 2 quartiles',
     dropAuto: s => `Drop from the Serial scans tab is included (${s}).`, dropNo: s => `Serial scans: no drop > 2 quartiles (${s}).`, dropOld: s => `The drop from the Serial scans tab is not included, because the last scan there does not match the scan on the Biometry tab (${s}). Add the current scan to the series, or tick the box by hand.`, dropMan: k => `The ${k} drop is not calculated because there are no two scans for it; tick it by hand if present.`, dropNone: 'Filled in automatically only when serial scans are entered.',
     whenLbl: 'Time of scan', dateLbl: 'Date', anchorLbl: 'Date on which the gestational age above applies', whatLbl: 'Data', bioLbl: 'Biometry',
-    addCur: 'Add the scan from the Biometry tab', clr: 'Clear', scan: n => `Scan ${n}`,
+    addCur: 'Add the scan from the Biometry tab', addFull: 'The scan was not added because all four places are filled. Empty one scan and add it again.', clr: 'Clear', scan: n => `Scan ${n}`,
     result: 'Result', catLbl: 'Category', fgrLbl: 'Assessment by the Delphi consensus', serLbl: 'Change in EFW and AC percentiles', l50: '50th p', lband: '10th–90th p range', lext: (a, b) => `${a === 3 ? '3rd' : a + 'th'} and ${b}th p`,
     fTitle: 'Formula', rTitle: 'References', ctxLbl: 'Clinical context',
     how: 'Prerequisite: gestational age set by early ultrasound (CRL); do not redate by later biometry (ISUOG 2019). The charts apply to singleton pregnancies. Changing the chart changes the percentile, so follow up on the same chart.',
@@ -947,15 +960,19 @@ const readDoppler = () => {
   d.on = { 'd-uapi': d.z.ua === 'hi', 'd-aedf': d.edf === 'absent' || d.edf === 'reversed', 'd-utpi': d.z.uta === 'hi', 'd-cpr': d.z.cpr === 'lo' };
   dop = d;
   DBOX.forEach(id => { $(id)._own = false; });
+  $('d-done').checked = false;
 };
 const dopStale = days => !!(dop && dop.days && days && dop.days !== days);
-/* State of the four boxes for the given age: true, false, or null = the transferred finding belongs to another age */
+/* A normal UA PI implies forward end-diastolic flow */
+const dopSeen = id => id === 'd-uapi' ? !!dop.z.ua : id === 'd-aedf' ? !!dop.edf || !!dop.z.ua && dop.z.ua !== 'hi' : !!dop.z[id === 'd-utpi' ? 'uta' : 'cpr'];
+/* State of the four boxes for the given age: true, false = measured and normal, null = not measured, or the transferred finding belongs to another age.
+   An empty box means "normal" only when the transferred finding contains that index or the user says that Doppler was measured (d-done) */
 const doppler = days => {
-  const old = dopStale(days), out = {};
+  const old = dopStale(days), done = $('d-done').checked, out = {};
   DBOX.forEach(id => {
     const el = $(id);
-    if (dop && !el._own) { el.checked = !old && dop.on[id]; el.indeterminate = old; }
-    out[id.slice(2)] = el.indeterminate ? null : el.checked;
+    if (dop && !el._own) { el.checked = !old && dop.on[id]; el.indeterminate = old && !done; }
+    out[id.slice(2)] = el.indeterminate ? null : el.checked ? true : done || dop && !old && dopSeen(id) ? false : null;
   });
   return out;
 };
@@ -973,12 +990,22 @@ const setCat = (text, bad, sub) => { $('cat').textContent = text; $('cat').class
 const kvRow = (k, v) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`;
 
 /* ---------- Calculation ---------- */
+/* An EFW carried over from the measurements follows them, checked against the same limits, until the user types a value */
+const syncEfw = () => {
+  const el = $('efw'); if (!$('direct').checked) return;
+  if (el._auto) {
+    const g = (id, k) => { const v = read(id); return badField(k, v) ? null : v; }, e = assess(null, { hc: g('hc', 'HC'), ac: g('ac', 'AC'), fl: g('fl', 'FL') }).efw;
+    el.value = e ? Math.round(e) : '';
+  }
+  $('bioHint').textContent = el._auto && el.value ? tx().hintAuto : tx().hintDirect;
+};
 const calc = () => {
+  syncEfw();
   const id = TABS[active].id, L = tx(), c = chart(), r = current(), rng = `${gaTxt(c.range[0])}–${gaTxt(c.range[1])}`;
   const n = { nUnit: '', nGa: '', nDop: '', nAc: '', nWho: '', nSrc: '', nDef: '' };
   const acText = r.acP !== null ? `<b>${esc(pTxt(r.acP))}</b>` : esc(L.acOut);
   const efwText = r.efwP !== null ? `<b>${esc(pTxt(r.efwP))}</b>` : esc(L.na);
-  const fName = r.dir ? L.typed : c.efw === 'ig' ? 'INTERGROWTH-21st, HC + AC' : 'Hadlock 3, HC + AC + FL';
+  const fName = r.dir && !$('efw')._auto ? L.typed : c.efw === 'ig' ? 'INTERGROWTH-21st, HC + AC' : 'Hadlock 3, HC + AC + FL';
   if (id !== 'ser') {
     if (r.bad.length) n.nUnit = L.unit(r.bad.join(', '));
     n.nGa = r.gaErr ? L.gaBad : r.noGa ? L.gaNone : !inRange(r.days) ? L.gaOut(c.name, rng) : '';
@@ -1019,15 +1046,18 @@ const calc = () => {
     $('dropHint').textContent = s.dup.length ? L.scanDup(s.dup.join(', ')) : now.length ? L.dropAuto(now.map(trackTxt).join('; ')) : oldDrop ? L.dropOld(s.drops.map(trackTxt).join('; ')) : s.enough ? [L.dropNo(s.tracks.filter(t => t.enough).map(trackTxt).join('; ')), ...s.tracks.filter(t => !t.enough).map(t => L.dropMan(t.name))].join(' ') : L.dropNone;
     $('fgrIn').innerHTML = `EFW: <b>${r.efw ? grams(r.efw) : L.na}</b>${r.efwP !== null ? `, <b>${esc(pTxt(r.efwP))}</b>` : ''}<br>AC: ${r.acP !== null ? `<b>${esc(pTxt(r.acP))}</b>` : esc(L.acOut)}`;
     const d = { ...doppler(r.days), drop: db.indeterminate ? null : db.checked };
-    ok = !!r.days && (r.efwP !== null || r.acP !== null || (early && d.aedf));
+    const g = delphi(r, d), size = r.efwP !== null || r.acP !== null, unk = [d.uapi, d.aedf, g.early ? d.utpi : d.cpr].includes(null);
+    ok = !!r.days && (size || !!d.aedf || g.met);
     if (ok) {
-      const g = delphi(r, d);
-      if (g.open) setCat(L.fgrOpen, g.lt10, L.fgrOpenSub(g.lt10));
+      /* a fetus that is not small, with no Doppler at all, stays "not SGA"; without EFW and AC nothing can be concluded */
+      const open = !g.met && (!size || g.open && (!g.early || g.lt10 || dopStale(r.days)));
+      if (open) setCat(L.fgrOpen, g.lt10 || d.aedf, size ? L.fgrOpenSub(g.lt10) : L.fgrNoSize);
       else setCat(L.fgrC[g.cat], g.cat > 0, g.cat > 1 ? (g.early ? L.early : L.late) : '');
       $('kv').innerHTML = kvRow(L.pE, efwText) + kvRow(L.pA, acText);
       const li = ([k, v]) => `<li class="${v ? 'y' : ''}"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">${BOX[v === null ? 'u' : v ? 'y' : 'n']}</svg><span>${esc(L.c[k])}${v === null ? ` (${esc(L.c.unk)})` : ''}</span></li>`;
       $('crit').innerHTML = `<h3>${esc(L.solo)}</h3><ul>${g.solo.map(li).join('')}</ul><h3>${esc(g.early ? L.comboE : L.comboL(g.combo.filter(x => x[1]).length))}</h3><ul>${g.combo.map(li).join('')}</ul>`;
-      if (!g.met && (d.uapi || d.aedf || (g.early ? d.utpi : d.cpr))) n.nDop = L.dopNoFgr;
+      if (!g.met) n.nDop = [d.aedf ? L.aedfAlert : d.uapi || (g.early ? d.utpi : d.cpr) ? L.dopNoFgr : '', size && unk && !dopStale(r.days) && (g.early || open) ? L.dopAsk : '',
+        !g.early && g.lt10 && !s.enough && d.drop === false ? L.dropAsk : ''].filter(Boolean).join(' ');
       n.nAc = r.acP === null ? L.fgrNoAc : r.efwP === null ? L.fgrNoEfw : '';
       if (chartId === 'who') n.nWho = L.who3f;
       if (r.acP !== null && c.acRef === 'chitty') n.nSrc = L.acSrc;
@@ -1162,7 +1192,7 @@ const txtToIso = t => {
   const d = +m[1], mo = +m[2], y = +m[3], dt = new Date(Date.UTC(y, mo - 1, d));
   return y >= 1900 && dt.getUTCMonth() === mo - 1 && dt.getUTCDate() === d ? `${y}-${pad2(mo)}-${pad2(d)}` : '';
 };
-$('anchor').value = todayIso();
+$('anchor').defaultValue = $('anchor').value = todayIso();
 const dateFields = [];
 document.querySelectorAll('.in input[type=date]').forEach(inp => {
   const box = inp.parentElement, txt = document.createElement('input');
@@ -1191,26 +1221,28 @@ $('chart').addEventListener('change', e => { chartId = e.target.value; layout();
 /* on 'input' and before the calc listeners, because calc() rewrites the box from _own */
 $('d-drop').addEventListener('input', e => { e.target._own = e.target.checked; });
 DBOX.forEach(id => $(id).addEventListener('input', e => { e.target._own = true; }));
+$('efw').addEventListener('input', e => { e.target._auto = false; });
+/* "measured and normal" was said about the transferred finding of the earlier age */
+['ga-w', 'ga-d'].forEach(id => $(id).addEventListener('input', () => { if (dop) $('d-done').checked = false; }));
 document.querySelectorAll('#panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
 ['ga-w', 'ga-d'].forEach(id => $(id).addEventListener('input', () => { writeHash(); if (TABS[active].id === 'fgr') notes(); }));
 $('direct').addEventListener('change', () => {
   /* carry the computed EFW into the direct field so switching never loses the value */
-  if ($('direct').checked && !$('efw').value) {
-    const g = id => { const v = read(id); return v && !isNaN(v) ? v : null; };
-    const e = assess(null, { hc: g('hc'), ac: g('ac'), fl: g('fl') }).efw; if (e) $('efw').value = Math.round(e);
-  }
+  if ($('direct').checked && !$('efw').value) $('efw')._auto = true;
   layout(); calc();
 });
 document.querySelectorAll('input[name=when],input[name=what]').forEach(r => r.addEventListener('change', () => { layout(); calc(); }));
 const scanIds = i => ['sw', 'sd', 'st', 'se', 'sh', 'sa', 'sf'].map(k => k + i);
-$('clr').addEventListener('click', () => { for (let i = 0; i < N; i++) scanIds(i).forEach(id => { $(id).value = ''; }); syncDates(); calc(); });
+$('clr').addEventListener('click', () => { for (let i = 0; i < N; i++) scanIds(i).forEach(id => { $(id).value = ''; }); $('addMsg').hidden = true; syncDates(); calc(); });
+$('scans').addEventListener('input', () => { $('addMsg').hidden = true; });
 $('addCur').addEventListener('click', () => {
   const r = current(); if (!r.efw || !r.days) return;
   let i = 0; while (i < N && scanIds(i).some(id => $(id).value)) i++;
+  $('addMsg').hidden = i < N;
   if (i === N) return;
   $('sw' + i).value = Math.floor(r.days / 7); $('sd' + i).value = r.days % 7; $('st' + i).value = $('anchor').value;
   $('se' + i).value = Math.round(r.efw);
-  if (!r.dir) ['hc', 'ac', 'fl'].forEach(k => { $('s' + k[0] + i).value = $(k).value; });
+  if (!r.dir || $('efw')._auto) ['hc', 'ac', 'fl'].forEach(k => { $('s' + k[0] + i).value = $(k).value; });
   syncDates(); calc();
 });
 
@@ -1256,6 +1288,30 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '#chart', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input,#panel select')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (!!dop) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    dop = null; DBOX.forEach(id => { $(id)._own = false; }); $('d-drop')._own = undefined; $('d-drop').disabled = false; $('efw')._auto = false; $('addMsg').hidden = true; syncDates();
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
