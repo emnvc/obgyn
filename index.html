@@ -269,14 +269,12 @@ const svg = (rows, cls) => {
   return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" fill="currentColor" aria-hidden="true">${r}</svg>`;
 };
 
-/* All seven calculators exist; inside a Claude artifact the dating card opens the calculator artifact */
-const IN_ARTIFACT = !!self.claude || /claude/.test(location.hostname);
-const HREF = [IN_ARTIFACT ? 'https://claude.ai/artifact/PDH6DXtBHboDwNvyZp3Ur8' : 'datiranje/index.html', 'trisomije/index.html', 'rast/index.html', 'plodova-voda/index.html', 'dopler/index.html', 'preeklampsija/index.html', 'adneksa/index.html'];
+const HREF = ['datiranje/index.html', 'trisomije/index.html', 'rast/index.html', 'plodova-voda/index.html', 'dopler/index.html', 'preeklampsija/index.html', 'adneksa/index.html'];
 const cardsEl = document.getElementById('cards');
 const renderCards = (lang, first) => {
   cardsEl.innerHTML = T[lang].cards.map(([t, d], i) => `
     <li class="${first ? `in d${i + 2}` : ''}">
-      <a class="card${HREF[i].startsWith('#') ? ' soon' : ''}" href="${HREF[i]}"${IN_ARTIFACT && i === 0 ? ' target="_top"' : ''}>
+      <a class="card${HREF[i].startsWith('#') ? ' soon' : ''}" href="${HREF[i]}">
         ${svg(ICONS[i], 'ico')}
         <div class="txt"><h2 class="swap">${t}</h2><p class="swap">${d}</p></div>
         ${svg(ARROW, 'go')}${HREF[i].startsWith('#') ? `<span class="soon-v">${T[lang].soon}</span>` : ''}

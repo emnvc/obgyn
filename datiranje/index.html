@@ -278,6 +278,7 @@ footer .notice{margin:0 0 16px}
 .bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
 @media (max-width:560px){.hdr-r{gap:10px}}
 @media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body data-module="1">
@@ -318,7 +319,7 @@ footer .notice{margin:0 0 16px}
               <label class="f"><span data-i="lmpDate">Prvi dan zadnje menstruacije</span><span class="in"><input type="date" id="lmp-date"></span></label>
               <label class="f"><span data-i="cycle">Dužina ciklusa</span><span class="in"><input type="text" id="lmp-cycle" inputmode="numeric" maxlength="2" value="28"><i data-i="days">dana</i></span></label>
             </div>
-            <p class="hint" data-i="cycleHint">Ciklus duži od 28 dana pomjera termin unaprijed, kraći unazad. Dozvoljeno 21–45 dana.</p>
+            <p class="hint" id="cycleHint" data-i="cycleHint">Ciklus duži od 28 dana pomjera termin unaprijed, kraći unazad. Dozvoljeno 21–45 dana.</p>
             <label class="check"><input type="checkbox" id="lmp-unsure"><span data-i="unsure">Ciklus neredovan, nesiguran datum ili hormonska kontracepcija u zadnja 3 mjeseca</span></label>
             <p class="hint warn" id="unsureNote" hidden data-i="unsureNote">LMP nije pouzdan za datiranje. Preporučuje se ultrazvuk.</p>
           </div>
@@ -395,12 +396,13 @@ footer .notice{margin:0 0 16px}
         </section>
       </div>
 
-      <section class="result enter d4" aria-live="polite">
+      <p class="vh" id="say" role="status"></p>
+      <section class="result enter d4">
         <h2 data-i="result">Rezultat</h2>
         <div id="filled">
           <p class="hint warn" id="hcAlert" style="margin-bottom:14px" hidden></p>
           <div class="now">
-            <span class="lbl" data-i="gaToday">Gestacijska dob danas</span>
+            <span class="lbl" id="gaLbl" data-i="gaToday">Gestacijska dob danas</span>
             <strong><span id="gaNow">9+0</span> <small data-i="wd">sedm.+dana</small></strong>
             <div class="gbar" id="gbar" style="--p:0.2143" role="img" aria-label="9+0 / 42+0">
               <div class="gtrack"><span class="gfill"></span><i style="left:33.333%"></i><i style="left:66.667%"></i><i class="term" style="left:95.238%"></i></div>
@@ -408,7 +410,7 @@ footer .notice{margin:0 0 16px}
             </div>
           </div>
           <div class="edd">
-            <span class="lbl" data-i="edd">Termin poroda</span>
+            <span class="lbl" id="eddLbl" data-i="edd">Termin poroda</span>
             <b id="eddDate">22. 7. 2027.</b>
             <small id="eddDay">četvrtak</small>
           </div>
@@ -423,6 +425,7 @@ footer .notice{margin:0 0 16px}
             </div>
           </div>
           <dl>
+            <dt data-i="src">Izračunato iz</dt><dd id="srcV">—</dd>
             <dt data-i="eqLmp">Ekvivalentni LMP</dt><dd id="eqLmpV">—</dd>
             <dt data-i="conc">Koncepcija (procjena)</dt><dd id="concV">—</dd>
             <dt data-i="tri">Tromjesečje</dt><dd id="triV">—</dd>
@@ -522,6 +525,7 @@ const T = {
     fl: 'FL (opcionalno)', hcHint: 'Koristi se samo kad nema ultrazvuka iz I tromjesečja. Upozorenje ako je procijenjena dob iznad 24 sedmice.',
     toPe: g => `Prenesi ${g} u Rizik za preeklampsiju`,
     result: 'Rezultat', edd: 'Termin poroda', gaToday: 'Gestacijska dob danas', gaOn: 'Gestacijska dob na dan', pickLbl: 'Izaberi datum', wd: 'sedm.+dana',
+    src: 'Izračunato iz', srcT: { lmp: (d, c) => `LMP ${d}, ciklus ${c} dana`, conc: (d, i) => `${['koncepcija', 'IUI', 'ovulacija'][i]} ${d}`, et: (d, n) => `transfer ${d}, embrij dan ${n}`, us: (d, m, f) => `UZ ${d}, ${m}, ${f}` },
     eqLmp: 'Ekvivalentni LMP', conc: 'Koncepcija (procjena)', tri: 'Tromjesečje', acc: 'Preciznost metode',
     fTitle: 'Formula', rTitle: 'Reference',
     twins: 'Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.',
@@ -536,9 +540,9 @@ const T = {
       et3: ['Termin = transfer + 263  (dan 3)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
       et5: ['Termin = transfer + 261  (dan 5)', 'Najpreciznija metoda. Formula je 266 dana od koncepcije umanjeno za starost embrija.'],
       rob: ['GA (dani) = 8,052 × √(1,037 × CRL) + 23,73', 'Korigirana verzija s faktorom 1,037 (bez faktora termin je oko 1 dan kasniji). Računaju se navršeni dani, bez decimala, kao u FMF kalkulatoru. Termin = datum pregleda + (280 − GA). CRL u mm, do 84 mm.'],
-      ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm, pa se prihvata 15–84 mm.'],
-      hcig: ['ln GA = 0,03243 × (ln HC)² + 0,001644 × FL × ln HC + 3,813', 'GA u danima, HC i FL u mm. Bez FL: ln GA = 0,05970 × (ln HC)² + 0,000000006409 × HC³ + 3,3258.'],
-      had: ['MA (sedm.) = 11,19 + 0,070 × HC × FL + 0,263 × HC', 'HC i FL u cm (Tabela 1 originalnog rada). Bez FL: MA = 8,96 + 0,540 × HC + 0,0003 × HC³.']
+      ig: ['GA (dani) = 40,9041 + 3,21585 × √CRL + 0,348956 × CRL', 'Termin = datum pregleda + (280 − GA). CRL u mm. Jednačina vrijedi za CRL 15–95 mm, a ACOG preporučuje CRL datiranje do 84 mm, pa se prihvata 15–84 mm. GA se zaokružuje na najbliži cijeli dan.'],
+      hcig: ['ln GA = 0,03243 × (ln HC)² + 0,001644 × FL × ln HC + 3,813', 'GA u danima, HC i FL u mm. Bez FL: ln GA = 0,05970 × (ln HC)² + 0,000000006409 × HC³ + 3,3258. GA se zaokružuje na najbliži cijeli dan.'],
+      had: ['MA (sedm.) = 11,19 + 0,070 × HC × FL + 0,263 × HC', 'HC i FL u cm (Tabela 1 originalnog rada). Bez FL: MA = 8,96 + 0,540 × HC + 0,0003 × HC³. GA se zaokružuje na najbliži cijeli dan.']
     }
   },
   en: {
@@ -558,6 +562,7 @@ const T = {
     fl: 'FL (optional)', hcHint: 'Use only when there is no first-trimester scan. Warns when the estimated age is above 24 weeks.',
     toPe: g => `Transfer ${g} to Preeclampsia risk`,
     result: 'Result', edd: 'Due date', gaToday: 'Gestational age today', gaOn: 'Gestational age on date', pickLbl: 'Choose date', wd: 'wk+days',
+    src: 'Calculated from', srcT: { lmp: (d, c) => `LMP ${d}, ${c}-day cycle`, conc: (d, i) => `${['conception', 'IUI', 'ovulation'][i]} ${d}`, et: (d, n) => `transfer ${d}, day ${n} embryo`, us: (d, m, f) => `scan ${d}, ${m}, ${f}` },
     eqLmp: 'Equivalent LMP', conc: 'Conception (estimate)', tri: 'Trimester', acc: 'Method accuracy',
     fTitle: 'Formula', rTitle: 'References',
     twins: 'Twins: the same formulas apply. In spontaneous pregnancies date by the larger CRL, after IVF by the transfer date.',
@@ -572,9 +577,9 @@ const T = {
       et3: ['Due date = transfer + 263  (day 3)', 'The most precise method: 266 days from conception minus the embryo age.'],
       et5: ['Due date = transfer + 261  (day 5)', 'The most precise method: 266 days from conception minus the embryo age.'],
       rob: ['GA (days) = 8.052 × √(1.037 × CRL) + 23.73', 'Corrected version with the 1.037 factor (without it the due date is about 1 day later). Completed days are used, without decimals, as in the FMF calculator. Due date = scan date + (280 − GA). CRL in mm, up to 84 mm.'],
-      ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm and ACOG recommends CRL dating up to 84 mm, so 15–84 mm is accepted.'],
-      hcig: ['ln GA = 0.03243 × (ln HC)² + 0.001644 × FL × ln HC + 3.813', 'GA in days, HC and FL in mm. Without FL: ln GA = 0.05970 × (ln HC)² + 0.000000006409 × HC³ + 3.3258.'],
-      had: ['MA (wks) = 11.19 + 0.070 × HC × FL + 0.263 × HC', 'HC and FL in cm (Table 1 of the original paper). Without FL: MA = 8.96 + 0.540 × HC + 0.0003 × HC³.']
+      ig: ['GA (days) = 40.9041 + 3.21585 × √CRL + 0.348956 × CRL', 'Due date = scan date + (280 − GA). CRL in mm. The equation holds for CRL 15–95 mm and ACOG recommends CRL dating up to 84 mm, so 15–84 mm is accepted. GA is rounded to the nearest whole day.'],
+      hcig: ['ln GA = 0.03243 × (ln HC)² + 0.001644 × FL × ln HC + 3.813', 'GA in days, HC and FL in mm. Without FL: ln GA = 0.05970 × (ln HC)² + 0.000000006409 × HC³ + 3.3258. GA is rounded to the nearest whole day.'],
+      had: ['MA (wks) = 11.19 + 0.070 × HC × FL + 0.263 × HC', 'HC and FL in cm (Table 1 of the original paper). Without FL: MA = 8.96 + 0.540 × HC + 0.0003 × HC³. GA is rounded to the nearest whole day.']
     }
   }
 };
@@ -698,7 +703,7 @@ const wk = days => `${Math.floor(days / 7)}+${days - Math.floor(days / 7) * 7}`;
 const num = id => {
   const s = String($(id).value).trim().replace(',', '.');
   if (s === '') return null;
-  const x = Number(s);
+  const x = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;   /* digits and one decimal mark; no 6e1, 0x3c or signs */
   return isFinite(x) && x > 0 ? x : NaN;
 };
 /* Limits in mm; outside them there is no result, so cm typed by mistake never gives one.
@@ -735,6 +740,15 @@ const METHOD = {
     return fromScan(toDay($('hc-date').value), hcGa(hc, fl));
   }
 };
+/* What the result was calculated from: the entry as typed, so a result left on the screen can be traced */
+const srcTxt = (id, W) => {
+  const d = k => dateTxt(toDay($(k).value)), mm = (n, k) => `${n}\u00a0${String(num(k)).replace('.', lang === 'bs' ? ',' : '.')}\u00a0mm`;
+  return id === 'lmp' ? W.lmp(d('lmp-date'), Math.round(num('lmp-cycle'))) :
+    id === 'conc' ? W.conc(d('conc-date'), $('conc-iui').checked ? 1 : $('conc-ov').checked ? 2 : 0) :
+    id === 'et' ? W.et(d('et-date'), $('et-d3').checked ? 3 : 5) :
+    id === 'crl' ? W.us(d('crl-date'), mm('CRL', 'crl-mm'), $('crl-ig').checked ? 'INTERGROWTH' : 'Robinson') :
+    W.us(d('hc-date'), mm('HC', 'hc-mm') + (num('fl-mm') !== null ? ', ' + mm('FL', 'fl-mm') : ''), $('hc-had').checked ? 'Hadlock' : 'INTERGROWTH');
+};
 const calc = () => {
   const t = TABS[active], tx = T[lang], lmp = METHOD[t.id]();
   /* method-specific warnings */
@@ -765,6 +779,7 @@ const calc = () => {
   $('eddDay').textContent = tx.wdN[new Date(edd * DAY).getUTCDay()];
   const od = toDay(onDate.value), on = od === null ? null : od - lmp;
   $('gaOn').textContent = on === null || on < 0 ? '—' : wk(on);
+  $('srcV').textContent = srcTxt(t.id, tx.srcT);
   $('eqLmpV').textContent = dateTxt(lmp);
   $('concV').textContent = dateTxt(lmp + 14);
   $('triV').textContent = now < 0 ? '—' : tx.triN[now < 98 ? 0 : now < 196 ? 1 : 2];
@@ -868,6 +883,30 @@ document.fonts?.ready.then(() => placeInk(true));
   say(0);
 }
 
+/* ---------- Screen readers ---------- */
+/* An entry outside its limits is marked with aria-invalid and tied to its message. A short result is announced once typing stops,
+   so the whole result is not read after every digit */
+const A11Y = {
+  desc: id => ({ 'crl-mm': 'crlHint', 'hc-mm': 'hcHint', 'fl-mm': 'hcHint', 'lmp-cycle': 'cycleHint' })[id],
+  bad: id => { const l = { 'lmp-cycle': [21, 45], 'crl-mm': crlLim(), 'hc-mm': hcLim(), 'fl-mm': FL_LIM }[id]; if (!l) return $(id).classList.contains('bad'); const v = num(id); return id === 'lmp-cycle' && v === null || v !== null && !inLim(v, l); },
+  main: ['gaLbl', 'gaNow', 'eddLbl', 'eddDate']
+};
+{
+  const wait = 900, shown = el => el && el.offsetParent !== null; let timer = 0, last = '';
+  const mark = () => document.querySelectorAll('#panel input[type=text], .panel input[type=text]').forEach(el => {
+    const on = shown(el) && !!el.id && A11Y.bad(el.id), d = on && A11Y.desc(el.id);
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (d) el.setAttribute('aria-describedby', d); else el.removeAttribute('aria-describedby');
+  });
+  const text = () => {
+    const get = el => el.textContent.trim().replace(/\s+/g, ' ').replace(/^· /, '');
+    const main = $('emptyState').hidden ? A11Y.main.map($).filter(shown).map(get) : [get($('emptyTxt'))];
+    return [...main, ...[...document.querySelectorAll('.flag, .hint.warn')].filter(shown).map(get)].filter(Boolean).join('. ').replace(/([.!?])\./g, '$1');
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { mark(); const t = text(); if (t !== last) { last = t; $('say').textContent = t; } }, wait); };
+  ['input', 'change', 'click'].forEach(e => document.querySelector('main').addEventListener(e, later));
+}
+
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
 document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
@@ -875,8 +914,6 @@ document.documentElement.classList.toggle('night', p === 'night');
 document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
 
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
-/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
-if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
 }
 </script>
 <script>
