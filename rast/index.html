@@ -326,6 +326,7 @@ footer .notice{margin:0 0 16px}
 .bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
 @media (max-width:560px){.hdr-r{gap:10px}}
 @media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body data-module="4">
@@ -424,7 +425,8 @@ footer .notice{margin:0 0 16px}
         </div>
       </section>
 
-      <section class="result enter d4" aria-live="polite">
+      <p class="vh" id="say" role="status"></p>
+      <section class="result enter d4">
         <h2 data-i="result">Rezultat</h2>
         <div id="filled">
           <div class="top">
@@ -620,9 +622,10 @@ const T = {
       ['SGA / FGR', 'nadzor Dopplerom umbilikalne arterije. Porod po SMFM #52: 38–39 sedmica kod EFW 3–10. p i urednog Dopplera; 37 sedmica kod EFW < 3. p ili UA PI > 95. p; 33–34 sedmice kod AEDF; 30–32 sedmice kod REDF.'],
       ['LGA', 'o opcijama poroda se razgovara kod EFW > 95. p (NICE). Probir s EFW ≥ 90. p u kasnom trećem tromjesečju prepoznaje oko 35–65 % LGA novorođenčadi i može povećati broj intervencija bez koristi za novorođenče.']
     ],
+    fmfEdge: 'Tabela rada FMF 2018 pokriva 20+3 do 41+3. Za ovu gestacijsku dob percentil EFW je procijenjen produženjem krivulje.',
     acSrc: 'AC percentil: Chitty 1994, krivulja za direktno mjeren obim. AC izračunat iz dva dijametra je u tom radu oko 3,5 % manji.',
     f: {
-      fmf: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nZ = [ln(EFW) − ln(medijan)] / SD', 'EFW po Hadlock 3 (1985), mjere u cm. Medijan i SD za dan trudnoće izvedeni su iz Tabele 1 rada Nicolaides 2018, jer rad ne navodi koeficijente; odstupanje od tabele je do 1,3 g. Raspon 20+0 do 41+6.'],
+      fmf: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nZ = [ln(EFW) − ln(medijan)] / SD', 'EFW po Hadlock 3 (1985), mjere u cm. Medijan i SD za dan trudnoće izvedeni su iz Tabele 1 rada Nicolaides 2018, jer rad ne navodi koeficijente; odstupanje od tabele je do 1,3 g. Raspon 20+0 do 41+6; tabela pokriva 20+3 do 41+3, a dani izvan toga su procijenjeni produženjem krivulje.'],
       had: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\nln(medijan) = 0,578 + 0,332·GA\n  − 0,00354·GA²\nZ = (EFW/medijan − 1) / 0,133', 'EFW po Hadlock 3 (1985), mjere u cm, GA u sedmicama. SD od 13,3 % odgovara percentilima u Tabeli 1 rada Hadlock 1991; tekst rada navodi 12,7 %. Raspon 14+0 do 40+0.'],
       ig: ['ln(EFW) = 5,084820 − 54,06633·(AC/100)³\n  − 95,80076·(AC/100)³·ln(AC/100)\n  + 3,136370·(HC/100)\nZ = [(ln(EFW)/μ)^λ − 1] / (σ·λ)', 'INTERGROWTH-21st: AC i HC u cm, EFW u g; λ, μ i σ zavise od gestacijske dobi (Stirnemann 2017, Tabela 2). Percentil se računa na dan, raspon 22+0 do 40+0.'],
       who: ['log₁₀(EFW) = 1,326 − 0,00326·AC·FL\n  + 0,0107·HC + 0,0438·AC + 0,158·FL\npercentil = interpolacija\n  u tabeli WHO 2017', 'EFW po Hadlock 3 (1985), mjere u cm. EFW (Tabela 11) i AC (Tabela 8), oba spola zajedno: linearna interpolacija po sedmicama + dani/7, zatim između percentilnih kolona. Raspon 14+0 do 40+0. Tabele daju 2,5. do 97,5. percentil.'],
@@ -672,9 +675,10 @@ const T = {
       ['SGA / FGR', 'umbilical artery Doppler surveillance. Delivery per SMFM #52: 38–39 weeks with EFW 3rd–10th p and normal Doppler; 37 weeks with EFW < 3rd p or UA PI > 95th p; 33–34 weeks with AEDF; 30–32 weeks with REDF.'],
       ['LGA', 'birth options are discussed when EFW is > 95th p (NICE). Screening with EFW ≥ 90th p in the late third trimester identifies about 35–65% of LGA newborns and may increase interventions without neonatal benefit.']
     ],
+    fmfEdge: 'The FMF 2018 table covers 20+3 to 41+3. At this gestational age the EFW percentile is estimated by extending the curve.',
     acSrc: 'AC percentile: Chitty 1994, chart for directly measured circumference. AC calculated from two diameters is about 3.5% smaller in that paper.',
     f: {
-      fmf: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\nZ = [ln(EFW) − ln(median)] / SD', 'EFW by Hadlock 3 (1985), measurements in cm. The median and SD for each day are derived from Table 1 of Nicolaides 2018, because the paper gives no coefficients; the deviation from the table is at most 1.3 g. Range 20+0 to 41+6.'],
+      fmf: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\nZ = [ln(EFW) − ln(median)] / SD', 'EFW by Hadlock 3 (1985), measurements in cm. The median and SD for each day are derived from Table 1 of Nicolaides 2018, because the paper gives no coefficients; the deviation from the table is at most 1.3 g. Range 20+0 to 41+6; the table covers 20+3 to 41+3, and the days outside it are estimated by extending the curve.'],
       had: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\nln(median) = 0.578 + 0.332·GA\n  − 0.00354·GA²\nZ = (EFW/median − 1) / 0.133', 'EFW by Hadlock 3 (1985), measurements in cm, GA in weeks. An SD of 13.3% matches the percentiles in Table 1 of Hadlock 1991; the text of the paper states 12.7%. Range 14+0 to 40+0.'],
       ig: ['ln(EFW) = 5.084820 − 54.06633·(AC/100)³\n  − 95.80076·(AC/100)³·ln(AC/100)\n  + 3.136370·(HC/100)\nZ = [(ln(EFW)/μ)^λ − 1] / (σ·λ)', 'INTERGROWTH-21st: AC and HC in cm, EFW in g; λ, μ and σ depend on gestational age (Stirnemann 2017, Table 2). The percentile is computed to the day, range 22+0 to 40+0.'],
       who: ['log₁₀(EFW) = 1.326 − 0.00326·AC·FL\n  + 0.0107·HC + 0.0438·AC + 0.158·FL\npercentile = interpolation\n  in the WHO 2017 table', 'EFW by Hadlock 3 (1985), measurements in cm. EFW (Table 11) and AC (Table 8), both sexes combined: linear interpolation by weeks + days/7, then between percentile columns. Range 14+0 to 40+0. The tables give the 2.5th to 97.5th percentile.'],
@@ -714,7 +718,7 @@ const crossfade = (el, apply) => {
 const read = id => {
   const s = String($(id).value).trim().replace(',', '.');
   if (s === '') return null;
-  const x = Number(s);
+  const x = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;   /* digits and one decimal mark; no 6e1, 0x3c or signs */
   return isFinite(x) && x >= 0 ? x : NaN;
 };
 /* GA in whole days; null = empty, NaN = not valid */
@@ -782,6 +786,8 @@ console.assert(Math.abs(CHARTS.fmf.cent(10, 255 / 7) - 2531) < 1.3 && Math.abs(C
   Math.abs(CHARTS.had.cent(3, 40) - 2714) < 1 && Math.abs(chittyMean(32) + ZQ[10] * chittySd(32) - 260.1) < 0.1, 'Chart check failed');
 let chartId = 'fmf';
 const chart = () => CHARTS[chartId];
+/* Table 1 of Nicolaides 2018 has 20+3 to 41+3; the fitted curve is extended by three days at each end */
+const fmfEdge = days => chartId === 'fmf' && (days < 143 || days > 290);
 const inRange = days => days >= chart().range[0] && days <= chart().range[1];
 
 /* Plausible input ranges in mm / g; outside them nothing is computed, so cm or kg typed by mistake never gives a result */
@@ -1032,7 +1038,7 @@ const calc = () => {
       }
       if (r.acP !== null && c.acRef === 'chitty') n.nSrc = L.acSrc;
       if (z !== null && ze === null) n.nAc = L.acOnly; else if (z !== null && ze !== z) n.nAc = L.byAc;
-      if (chartId === 'who') n.nWho = L.who3;
+      if (chartId === 'who') n.nWho = L.who3; else if (r.efwP !== null && fmfEdge(r.days)) n.nWho = L.fmfEdge;
       $('curve').hidden = false;
       drawCurve([{ ...r, bad: ze !== null && ze !== 2 }]);
     }
@@ -1059,7 +1065,7 @@ const calc = () => {
       if (!g.met) n.nDop = [d.aedf ? L.aedfAlert : d.uapi || (g.early ? d.utpi : d.cpr) ? L.dopNoFgr : '', size && unk && !dopStale(r.days) && (g.early || open) ? L.dopAsk : '',
         !g.early && g.lt10 && !s.enough && d.drop === false ? L.dropAsk : ''].filter(Boolean).join(' ');
       n.nAc = r.acP === null ? L.fgrNoAc : r.efwP === null ? L.fgrNoEfw : '';
-      if (chartId === 'who') n.nWho = L.who3f;
+      if (chartId === 'who') n.nWho = L.who3f; else if (r.efwP !== null && fmfEdge(r.days)) n.nWho = L.fmfEdge;
       if (r.acP !== null && c.acRef === 'chitty') n.nSrc = L.acSrc;
       n.nDef = L.smfm;
     }
@@ -1083,7 +1089,7 @@ const calc = () => {
       if (hasAc && c.acRef === 'chitty') n.nSrc = L.acSrc;
       $('curve').hidden = !s.scans.some(x => x.efw);
       drawCurve(s.scans.map(x => ({ ...x, bad: x.efwP !== null && zone(x.efwP) !== 2 })));
-      if (chartId === 'who') n.nWho = L.who3;
+      if (chartId === 'who') n.nWho = L.who3; else if (s.scans.some(x => x.efwP !== null && fmfEdge(x.days))) n.nWho = L.fmfEdge;
     }
     $('addCur').disabled = !r.efw || !r.days;
   }
@@ -1313,14 +1319,41 @@ document.fonts?.ready.then(() => placeInk(true));
   say(0);
 }
 
+/* ---------- Screen readers ---------- */
+/* An entry outside its limits is marked with aria-invalid and tied to its message. A short result is announced once typing stops,
+   so the whole result is not read after every digit */
+const A11Y = {
+  desc: id => /^ga-/.test(id) ? 'nGa' : 'nUnit',
+  bad: id => {
+    if (/^ga-/.test(id)) return Number.isNaN(gaDays('ga-w', 'ga-d'));
+    if (/^s[wd]\d$/.test(id)) return Number.isNaN(gaDays('sw' + id[2], 'sd' + id[2]));
+    const k = { bpd: 'BPD', hc: 'HC', ac: 'AC', fl: 'FL', efw: 'EFW', se: 'EFW', sh: 'HC', sa: 'AC', sf: 'FL' }[id.replace(/\d$/, '')];
+    return k ? badField(k, read(id)) : $(id).classList.contains('bad');
+  },
+  main: ['cat', 'catSub']
+};
+{
+  const wait = 900, shown = el => el && el.offsetParent !== null; let timer = 0, last = '';
+  const mark = () => document.querySelectorAll('#panel input[type=text], .panel input[type=text]').forEach(el => {
+    const on = shown(el) && !!el.id && A11Y.bad(el.id), d = on && A11Y.desc(el.id);
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (d) el.setAttribute('aria-describedby', d); else el.removeAttribute('aria-describedby');
+  });
+  const text = () => {
+    const get = el => el.textContent.trim().replace(/\s+/g, ' ').replace(/^· /, '');
+    const main = $('emptyState').hidden ? A11Y.main.map($).filter(shown).map(get) : [get($('emptyTxt'))];
+    return [...main, ...[...document.querySelectorAll('.flag, .hint.warn')].filter(shown).map(get)].filter(Boolean).join('. ').replace(/([.!?])\./g, '$1');
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { mark(); const t = text(); if (t !== last) { last = t; $('say').textContent = t; } }, wait); };
+  ['input', 'change', 'click'].forEach(e => document.querySelector('main').addEventListener(e, later));
+}
+
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
 document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
 document.documentElement.classList.toggle('night', p === 'night');
 document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
 
-/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
-if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
 }
 </script>
 <script>

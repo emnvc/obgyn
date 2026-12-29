@@ -294,6 +294,7 @@ footer .notice{margin:0 0 16px}
 .how .src{max-width:78ch;margin-bottom:16px}
 @media (max-width:420px){.seg.three span,#use span{padding:4px 6px;font-size:13px;white-space:normal;line-height:1.25}}
 @media (prefers-reduced-motion:reduce){#useBox:not([hidden]){animation:none}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body data-module="7">
@@ -341,7 +342,8 @@ footer .notice{margin:0 0 16px}
         </div>
       </section>
 
-      <section class="result enter d4" aria-live="polite">
+      <p class="vh" id="say" role="status"></p>
+      <section class="result enter d4">
         <h2 data-i="result">Rezultat</h2>
         <div id="filled">
           <div class="top bare">
@@ -355,7 +357,7 @@ footer .notice{margin:0 0 16px}
         </div>
         <div class="empty" id="emptyState" hidden>
           <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" id="emptyIco"></svg>
-          <p data-i="emp"></p>
+          <p id="emptyTxt" data-i="emp"></p>
         </div>
         <div class="rnotes">
           <p class="hint warn" id="nBad" hidden></p>
@@ -725,14 +727,36 @@ applyLang();
   say(0);
 }
 
+/* ---------- Screen readers ---------- */
+/* An entry outside its limits is marked with aria-invalid and tied to its message. A short result is announced once typing stops,
+   so the whole result is not read after every digit */
+const A11Y = {
+  desc: () => 'nBad',
+  bad: id => { if (!LIM[id]) return false; const b = []; get(id, b); return b.length > 0; },
+  main: ['cat', 'catSub']
+};
+{
+  const wait = 900, shown = el => el && el.offsetParent !== null; let timer = 0, last = '';
+  const mark = () => document.querySelectorAll('#panel input[type=text], .panel input[type=text]').forEach(el => {
+    const on = shown(el) && !!el.id && A11Y.bad(el.id), d = on && A11Y.desc(el.id);
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (d) el.setAttribute('aria-describedby', d); else el.removeAttribute('aria-describedby');
+  });
+  const text = () => {
+    const get = el => el.textContent.trim().replace(/\s+/g, ' ').replace(/^· /, '');
+    const main = $('emptyState').hidden ? A11Y.main.map($).filter(shown).map(get) : [get($('emptyTxt'))];
+    return [...main, ...[...document.querySelectorAll('.flag, .hint.warn')].filter(shown).map(get)].filter(Boolean).join('. ').replace(/([.!?])\./g, '$1');
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { mark(); const t = text(); if (t !== last) { last = t; $('say').textContent = t; } }, wait); };
+  ['input', 'change', 'click'].forEach(e => document.querySelector('main').addEventListener(e, later));
+}
+
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
 document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
 document.documentElement.classList.toggle('night', p === 'night');
 document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
 
-/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
-if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
 }
 </script>
 <script>

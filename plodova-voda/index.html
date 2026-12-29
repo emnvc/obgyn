@@ -283,6 +283,7 @@ footer .notice{margin:0 0 16px}
 .bug .msg{margin:0;font-size:13px;color:var(--ink-3)}
 @media (max-width:560px){.hdr-r{gap:10px}}
 @media (prefers-reduced-motion:reduce){.bug form{animation:none}.bug summary svg{transition:none}.bug button:active{transform:none}}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body data-module="3">
@@ -376,7 +377,8 @@ footer .notice{margin:0 0 16px}
         </div>
       </section>
 
-      <section class="result enter d4" aria-live="polite">
+      <p class="vh" id="say" role="status"></p>
+      <section class="result enter d4">
         <h2 data-i="result">Rezultat</h2>
         <p class="hint warn" id="nMm" style="margin-bottom:14px" hidden></p>
         <div id="filled">
@@ -560,7 +562,7 @@ const T = {
     ttts: 'Ispunjen kriterij razlike u plodovoj vodi kao kod TTTS; uputiti u fetalni centar.',
     mcdaOne: 'MCDA s odstupanjem plodove vode bez punog kriterija razlike: kraća kontrola, procjena rasta, Dopplera i mokraćnih mjehura.',
     dcdaDisc: 'Kod DCDA ovaj nalaz nije TTTS (nema zajedničke posteljice); procijeniti rast, anomalije i infekciju.',
-    uHigh: v => `Provjerite jedinicu: ${v} je neuobičajeno velika vrijednost. Ako ste upisali milimetre, izaberite mm.`, uMax: v => `Provjerite jedinicu: ${v} nije moguća vrijednost, pa rezultata nema. Ako ste upisali milimetre, izaberite mm.`,
+    uNum: 'Upišite samo broj, npr. 3,8.', uHigh: v => `Provjerite jedinicu: ${v} je neuobičajeno velika vrijednost. Ako ste upisali milimetre, izaberite mm.`, uMax: v => `Provjerite jedinicu: ${v} nije moguća vrijednost, pa rezultata nema. Ako ste upisali milimetre, izaberite mm.`,
     uLow: v => `Provjerite jedinicu: izabrani su milimetri, pa je upisano samo ${v}. Ako ste upisali centimetre, izaberite cm.`,
     trad: 'Tradicionalni kriterij za TTTS (jedna vreća ≤ 2 cm, druga ≥ 8 cm; SMFM #72) je ispunjen, a evropski prag od 10 cm poslije 20+0 nije. Uputiti u fetalni centar.', twTrad: 'Ispunjen tradicionalni kriterij za TTTS',
     gaLow: 'Ispod 16+0 količina plodove vode se procjenjuje subjektivno; percentilne krivulje počinju od 15. sedmice.',
@@ -609,7 +611,7 @@ const T = {
     ttts: 'The amniotic fluid discordance criterion of TTTS is met; refer to a fetal medicine centre.',
     mcdaOne: 'MCDA with abnormal fluid that does not meet the full discordance criterion: shorter follow-up, assess growth, Doppler and bladders.',
     dcdaDisc: 'In DCDA this is not TTTS (no shared placenta); assess growth, anomalies and infection.',
-    uHigh: v => `Check the unit: ${v} is an unusually large value. If you typed millimetres, choose mm.`, uMax: v => `Check the unit: ${v} is not a possible value, so there is no result. If you typed millimetres, choose mm.`,
+    uNum: 'Enter a number only, e.g. 3.8.', uHigh: v => `Check the unit: ${v} is an unusually large value. If you typed millimetres, choose mm.`, uMax: v => `Check the unit: ${v} is not a possible value, so there is no result. If you typed millimetres, choose mm.`,
     uLow: v => `Check the unit: millimetres are chosen, so the entry is only ${v}. If you typed centimetres, choose cm.`,
     trad: 'The traditional criterion for TTTS (one sac ≤ 2 cm, the other ≥ 8 cm; SMFM #72) is met, but the European cut-off of 10 cm after 20+0 is not. Refer to a fetal medicine centre.', twTrad: 'Traditional TTTS criterion met',
     gaLow: 'Below 16+0 amniotic fluid is assessed subjectively; percentile charts start at 15 weeks.',
@@ -674,7 +676,7 @@ const crossfade = (el, apply) => {
 const read = id => {
   const s = String($(id).value).trim().replace(',', '.');
   if (s === '') return null;
-  const x = Number(s);
+  const x = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;   /* digits and one decimal mark; no 6e1, 0x3c or signs */
   return isFinite(x) && x >= 0 ? x : NaN;
 };
 /* One decimal, before any category or percentile; toFixed(6) removes binary residue, so 0.6 + 1.0 + 2.7 + 0.7 is exactly 5 */
@@ -686,6 +688,7 @@ const readCm = id => { const v = read(id); return v !== null && $('u-mm').checke
 /* Doubtful size for the unit: [cm above which there is no result, cm from which to ask, cm up to which to ask when mm is chosen] */
 const POCKET = [30, 16, 1], SUM = [60, 35, 3];
 const unitMsg = (vals, [max, hi, lo]) => {
+  if (vals.some(x => x !== null && isNaN(x))) return tx().uNum;
   const L = tx(), v = vals.filter(x => x !== null && !isNaN(x)), top = Math.max(...v, 0), small = v.filter(x => x > 0 && x < lo);
   return top > max ? L.uMax(cm(top)) : top >= hi ? L.uHigh(cm(top)) : $('u-mm').checked && small.length ? L.uLow(cm(Math.min(...small))) : '';
 };
@@ -704,10 +707,10 @@ const interp = (table, w) => {
   if (w < first || w >= last + 1) return null;
   if (w >= last) return table[table.length - 1].slice(1);
   const i = Math.floor(w) - first, a = table[i], b = table[i + 1], t = w - Math.floor(w);
-  return a.slice(1).map((v, k) => v + (b[k + 1] - v) * t);
+  return a.slice(1).map((v, k) => +(v + (b[k + 1] - v) * t).toFixed(6));   /* no binary residue, so a value exactly on a line compares as equal */
 };
 const OWEN_P = [3, 5, 10, 50, 90, 95, 97];
-/* "< 3. p", "3.–5. p", … "> 97. p"; English "3rd–5th p". A value equal to a cut-off counts in the band below it, except at the top */
+/* "< 3. p", "3.–5. p", … "> 97. p"; English "3rd–5th p". A value equal to a cut-off counts in the band above it, except at the top */
 const ord = n => lang === 'en' ? `${n}${({ 3: 'rd' })[n] || 'th'}` : `${n}.`;
 const pctBand = (v, row, moore) => {
   const vals = moore ? [row[0], row[2]] : row, ps = moore ? [5, 95] : OWEN_P;
@@ -1009,14 +1012,36 @@ document.fonts?.ready.then(() => placeInk(true));
   say(0);
 }
 
+/* ---------- Screen readers ---------- */
+/* An entry outside its limits is marked with aria-invalid and tied to its message. A short result is announced once typing stops,
+   so the whole result is not read after every digit */
+const A11Y = {
+  desc: id => /^ga-/.test(id) ? 'nGa' : 'nMm',
+  bad: id => { if (/^ga-/.test(id)) return !!getGA().bad; const v = readCm(id); return v !== null && !(v <= (id === 'afi' ? SUM[0] : POCKET[0])); },
+  main: ['cat', 'valV', 'pctV', 'twCat']
+};
+{
+  const wait = 900, shown = el => el && el.offsetParent !== null; let timer = 0, last = '';
+  const mark = () => document.querySelectorAll('#panel input[type=text], .panel input[type=text]').forEach(el => {
+    const on = shown(el) && !!el.id && A11Y.bad(el.id), d = on && A11Y.desc(el.id);
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (d) el.setAttribute('aria-describedby', d); else el.removeAttribute('aria-describedby');
+  });
+  const text = () => {
+    const get = el => el.textContent.trim().replace(/\s+/g, ' ').replace(/^· /, '');
+    const main = $('emptyState').hidden ? A11Y.main.map($).filter(shown).map(get) : [get($('emptyTxt'))];
+    return [...main, ...[...document.querySelectorAll('.flag, .hint.warn')].filter(shown).map(get)].filter(Boolean).join('. ').replace(/([.!?])\./g, '$1');
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { mark(); const t = text(); if (t !== last) { last = t; $('say').textContent = t; } }, wait); };
+  ['input', 'change', 'click'].forEach(e => document.querySelector('main').addEventListener(e, later));
+}
+
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
 document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
 document.documentElement.classList.toggle('night', p === 'night');
 document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
 
-/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
-if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
 }
 </script>
 <script>

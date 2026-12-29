@@ -364,6 +364,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 .quad{align-items:end}
 @media (max-width:560px){.wide>svg{display:none}.gl th{width:1%;white-space:nowrap;padding-right:16px}}
 .idx .znames{margin-top:9px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body data-module="2">
@@ -455,7 +456,8 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
         </div>
       </section>
 
-      <section class="result enter d4" aria-live="polite">
+      <p class="vh" id="say" role="status"></p>
+      <section class="result enter d4">
         <h2 data-i="result">Rezultat</h2>
         <div id="filled">
           <div class="top" id="top">
@@ -738,7 +740,7 @@ const crossfade = (el, apply) => {
 const read = id => {
   const s = String($(id).value).trim().replace(',', '.');
   if (s === '') return null;
-  const x = Number(s);
+  const x = /^(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : NaN;   /* digits and one decimal mark; no 6e1, 0x3c or signs */
   return isFinite(x) && x >= 0 ? x : NaN;
 };
 const gaDays = () => {
@@ -1165,14 +1167,36 @@ document.fonts?.ready.then(() => placeInk(true));
   say(0);
 }
 
+/* ---------- Screen readers ---------- */
+/* An entry outside its limits is marked with aria-invalid and tied to its message. A short result is announced once typing stops,
+   so the whole result is not read after every digit */
+const A11Y = {
+  desc: id => /^ga-/.test(id) ? 'nGa' : 'nUnit',
+  bad: id => { if (/^ga-/.test(id)) return Number.isNaN(gaDays()); if (!LIM[id]) return false; const v = read(id); return v !== null && !(v >= LIM[id][0] && v <= LIM[id][1]); },
+  main: ['catLbl', 'cat', 'catSub']
+};
+{
+  const wait = 900, shown = el => el && el.offsetParent !== null; let timer = 0, last = '';
+  const mark = () => document.querySelectorAll('#panel input[type=text], .panel input[type=text]').forEach(el => {
+    const on = shown(el) && !!el.id && A11Y.bad(el.id), d = on && A11Y.desc(el.id);
+    if (on) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (d) el.setAttribute('aria-describedby', d); else el.removeAttribute('aria-describedby');
+  });
+  const text = () => {
+    const get = el => el.textContent.trim().replace(/\s+/g, ' ').replace(/^· /, '');
+    const main = $('emptyState').hidden ? A11Y.main.map($).filter(shown).map(get) : [get($('emptyTxt'))];
+    return [...main, ...[...document.querySelectorAll('.flag, .hint.warn')].filter(shown).map(get)].filter(Boolean).join('. ').replace(/([.!?])\./g, '$1');
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => { mark(); const t = text(); if (t !== last) { last = t; $('say').textContent = t; } }, wait); };
+  ['input', 'change', 'click'].forEach(e => document.querySelector('main').addEventListener(e, later));
+}
+
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
 document.querySelectorAll('.sky i').forEach(l => l.classList.toggle('on', l.classList.contains(p)));
 document.documentElement.classList.toggle('night', p === 'night');
 document.querySelector('meta[name=theme-color]').content = { morning: '#f5e2d5', noon: '#dbe7f0', evening: '#e3ddee', night: '#d0d8e9' }[p];
 
-/* Home links: on the website "../index.html" is the landing page; inside a Claude artifact open the landing artifact instead */
-if (self.claude || /claude/.test(location.hostname)) document.querySelectorAll('a.home').forEach(a => { a.href = 'https://claude.ai/artifact/7GZ5JSY86Fr2uiZ4KYfLYY'; a.target = '_top'; });
 }
 </script>
 <script>
