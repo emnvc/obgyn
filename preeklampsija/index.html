@@ -168,6 +168,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .flag{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:12px 14px;border:1px solid var(--warn);color:var(--warn);font-size:14px;line-height:1.45}
 .flag svg{flex:none;width:16px;height:16px;margin-top:2px;shape-rendering:crispEdges}
 .flag[hidden]{display:none}
+#alert{margin:0 0 20px}
 .rnotes{display:grid;gap:8px;margin-top:14px}
 .rnotes .hint[hidden]{display:none}
 .rnotes .hint{font-size:13.5px;color:var(--ink-2)}
@@ -286,6 +287,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -404,7 +414,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Rizik za preeklampsiju</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Rizik za preeklampsiju</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -520,7 +530,9 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
                 <label><input type="radio" name="gl" value="acog"><span>ACOG / USPSTF / SMFM</span></label>
               </div>
             </fieldset>
+            <p class="hint" id="facFrom" hidden></p>
             <div id="factors"></div>
+            <label class="check"><input type="checkbox" id="critDone"><span data-i="critDone">Pregledana je cijela lista i drugih faktora nema</span></label>
           </div>
 
           <div class="fields" id="p-bio" hidden>
@@ -549,7 +561,6 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
               <label class="f" id="mm-uta"><span>UtA-PI</span><span class="in"><input type="text" id="mo-uta" inputmode="decimal"><i>MoM</i></span></label>
             </div>
             <p class="hint" data-i="momHint"></p>
-            <label class="check"><input type="checkbox" id="onAsp"><span data-i="onAsp">Trudnica uzima aspirin</span></label>
             <div id="histB"></div>
           </div>
 
@@ -569,6 +580,7 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
 
       <section class="result enter d4" aria-live="polite">
         <h2 data-i="result">Rezultat</h2>
+        <p class="flag" id="alert" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="alertIco"></svg><span id="alertTxt"></span></p>
         <div id="filled">
           <div class="top bare">
             <span class="lbl" id="catLbl"></span>
@@ -762,10 +774,11 @@ const REF = {
   chappell: ['Chappell LC et al. Diagnostic Accuracy of Placental Growth Factor in Women With Suspected Preeclampsia. Circulation 2013.', 'https://doi.org/10.1161/CIRCULATIONAHA.113.003215'],
   dg49: ['NICE. PLGF-based testing to help diagnose suspected preterm pre-eclampsia. HTG630 (DG49).', 'https://www.nice.org.uk/guidance/htg630'],
   piers: ['von Dadelszen P et al. Prediction of adverse maternal outcomes in pre-eclampsia: development and validation of the fullPIERS model. Lancet 2011.', 'https://doi.org/10.1016/S0140-6736(10)61351-7'],
+  acog222: ['ACOG Practice Bulletin No. 222: Gestational Hypertension and Preeclampsia. Obstet Gynecol 2020.', 'https://doi.org/10.1097/AOG.0000000000003891'],
   pappa: ['Wright D et al. Serum PlGF compared with PAPP-A in first trimester screening for preterm pre-eclampsia: Adjusting for the effect of aspirin treatment. BJOG 2022.', 'https://doi.org/10.1111/1471-0528.17096'],
   cuckle: ['Cuckle H. Local validation and calibration of pre-eclampsia screening algorithms. Ultrasound Obstet Gynecol 2019.', 'https://doi.org/10.1002/uog.20182']
 };
-const VIEW_REFS = { fmf: ['wright20', 'tan', 'wright15', 'ogorman', 'pappa', 'cuckle'], crit: ['nice', 'uspstf', 'acog21', 'acog', 'smfm'], bio: ['zeisler', 'praecis', 'chappell', 'dg49', 'wright20'], piers: ['piers'] };
+const VIEW_REFS = { fmf: ['wright20', 'tan', 'wright15', 'ogorman', 'pappa', 'cuckle', 'acog222'], crit: ['nice', 'uspstf', 'acog21', 'acog', 'smfm'], bio: ['zeisler', 'praecis', 'chappell', 'dg49', 'wright20'], piers: ['piers', 'acog222'] };
 const ASP_REFS = ['figo', 'isuog', 'nice', 'uspstf', 'acog21', 'acog', 'smfm', 'rolnik', 'roberge', 'compl', 'stop'];
 
 const T = {
@@ -787,7 +800,7 @@ const T = {
     partHint: { crit: 'Faktori rizika prema smjernicama, za odluku o aspirinu.', bio: 'Poslije 20. sedmice, kod sumnje na PE ili praćenja.', piers: 'Samo za već dijagnosticiranu preeklampsiju: rizik komplikacija kod majke u narednih 48 sati.' },
     ga2: 'Gestacijska dob', ga2opt: 'Gestacijska dob (opciono)', glLbl: 'Smjernica', hi: 'Faktori visokog rizika', mo: 'Faktori umjerenog rizika',
     fac: { prevHt: 'Hipertenzija u prethodnoj trudnoći (uključuje PE)', prevPE: 'Preeklampsija u prethodnoj trudnoći', ckd: 'Hronična bolest bubrega', auto: 'Autoimuna bolest (SLE, antifosfolipidni sindrom)', dm: 'Dijabetes tip 1 ili 2', cht: 'Hronična hipertenzija', multi: 'Višeplodna trudnoća', nulli: 'Nulipara', age40: 'Dob ≥ 40 godina', int10: 'Razmak između trudnoća > 10 godina', bmi35: 'BMI ≥ 35 kg/m² na prvom pregledu', fam: 'Porodična anamneza PE (majka ili sestra)', bmi30: 'BMI > 30 kg/m²', black: 'Crna rasa', income: 'Nizak prihod', age35: 'Dob ≥ 35 godina', ivf: 'IVF', personal: 'Lična anamneza: SGA ili mala porođajna težina, raniji nepovoljan ishod, razmak > 10 godina' },
-    plLbl: 'Broj plodova', pl1: 'Jednoplodna', pl2: 'Blizanci', ratioLbl: 'Omjer sFlt-1/PlGF', ratioHint: 'Ako su unesene obje vrijednosti, omjer se računa iz njih.', ratioOut: v => `Omjer sFlt-1/PlGF: ${v}`, onAsp: 'Trudnica uzima aspirin',
+    plLbl: 'Broj plodova', pl1: 'Jednoplodna', pl2: 'Blizanci', ratioLbl: 'Omjer sFlt-1/PlGF', ratioHint: 'Ako su unesene obje vrijednosti, omjer se računa iz njih.', ratioOut: v => `Omjer sFlt-1/PlGF: ${v}`,
     momHint: 'Vrijednosti i MoM prepišite s nalaza. Kad unesete MoM, otvara se anamneza za račun rizika.', chest: 'Bol u grudima ili dispneja', plt: 'Trombociti', creat: 'Kreatinin', crUnit: 'Jedinica za kreatinin', spHint: 'Ako SpO₂ nije izmjeren, računa se s 97 %, kao u originalnom radu.',
     fTitle: 'Formula', rTitle: 'Reference',
     emp: { fmf: 'Unesite gestacijsku dob, dob majke, težinu i visinu.', bio: 'Unesite gestacijsku dob i vrijednosti ili MoM s nalaza.', bioH: 'Za rizik iz MoM unesite dob majke, težinu i visinu.', piers: 'Unesite gestacijsku dob, trombocite, kreatinin i AST.' },
@@ -796,22 +809,25 @@ const T = {
     in1: n => `1 u ${n}`, riskLbl: 'Rizik za PE s porodom prije 37. sedmice', high: 'Povišen rizik, granica je 1 u 100', low: 'Ispod granice od 1 u 100',
     barAria: 'Položaj rizika prema granici 1 u 100', zn: ['ispod granice', 'povišen rizik'],
     thRisk: 'Porod zbog PE', thAll: 'Ukupno', thHist: 'Samo anamneza', before: g => `prije ${g}. sedmice`, thMark: 'Marker', thVal: 'Vrijednost', only: 'Rizik je izračunat samo iz anamneze, jer nije unesen nijedan marker.', miss: s => `Nije uneseno: ${s}. Tačnost je najbolja sa sva tri markera (MAP, UtA-PI, PlGF).`,
+    fmfHist: 'Rizik samo iz anamneze je 1 u 100 ili veći, a nijedan marker nije unesen. To još nije puni FMF probir: izmjerite MAP i UtA-PI (i PlGF ako je dostupan), a odluku o aspirinu do tada donesite prema kriterijima smjernica (tab Procjena rizika).',
     fmfFlag: 'Rizik je 1 u 100 ili veći: razgovarati o aspirinu i početi prije 16. sedmice. Doze su u tabeli ispod.', fmfLow: 'Rizik ispod granice ne isključuje aspirin ako postoje kriteriji smjernica (tab Procjena rizika).',
-    crLbl: 'Aspirin prema smjernici', cr: ['Nije indiciran', 'Razmotriti', 'Indiciran'], crSub: (g, h, m) => `${g}, visoki faktori: ${h}, umjereni: ${m}`, crNone: 'Nijedan faktor nije označen.', crRule: { nice: 'NICE: najmanje jedan visoki ili dva umjerena faktora.', acog: 'ACOG/USPSTF/SMFM: najmanje jedan visoki ili dva umjerena faktora. Razmotriti ako je jedini faktor crna rasa ili nizak prihod.' },
+    crLbl: 'Aspirin prema smjernici', cr: ['Nije indiciran', 'Razmotriti', 'Indiciran'], crSub: (g, h, m) => `${g}, visoki faktori: ${h}, umjereni: ${m}`, crNone: 'Nijedan faktor nije označen.', critDone: 'Pregledana je cijela lista i drugih faktora nema', crOpen: 'Nije završeno', crOpenSub: 'Procjena faktora rizika nije završena.', crOpenInfo: 'Zaključak da aspirin nije indiciran prikazuje se tek kad potvrdite da je cijela lista pregledana.', facFrom: (s, h) => `Preuzeto iz već unesenih podataka: ${s}. Provjerite i dopunite ostalo.${h ? ' ' + h : ''}`, facDef: { age: 'Dob je uzeta na termin poroda.', bmi: 'BMI je izračunat iz unesene težine, a smjernica misli na prvi pregled.', fam: 'U tabu FMF pita se samo za majku trudnice, a ovdje i za sestru.' }, crRule: { nice: 'NICE: najmanje jedan visoki ili dva umjerena faktora.', acog: 'ACOG/USPSTF/SMFM: najmanje jedan visoki ili dva umjerena faktora. Razmotriti ako je jedini faktor crna rasa ili nizak prihod.' },
     gaIdeal: 'Prošla je 16. sedmica. Aspirin je najdjelotvorniji kad se počne ranije.', ga28: 'Prošla je 28. sedmica. ACOG preporučuje početak aspirina od 12. do 28. sedmice.', ga12: 'Aspirin se počinje od 12. sedmice (NICE, ACOG), odnosno od 11. sedmice (FIGO).',
     raLbl: 'Omjer sFlt-1/PlGF', pgLbl: 'PlGF', thTest: 'Ako je test', thMean: 'Tumačenje', bySub: 'Granice zavise od testa. Naziv testa piše na nalazu.', raEarly: '< 85: ispod granice za dijagnozu PE; za procjenu narednih sedmica granica važi od 24+0', dfR: ['≤ 50: PE se ne očekuje u naredne 4 sedmice', c => `50–${c}: između granica, PE nije isključena`, c => `≥ ${c}: podržava dijagnozu PE`], dfP: ['< 50 pg/mL: podržava dijagnozu PE', '50–149 pg/mL: između granica, PE nije isključena', '≥ 150 pg/mL: PE se ne očekuje u naredne 4 sedmice'], dfN: ['DELFIA (omjer)', 'DELFIA (PlGF)'],
     both: 'Omjer sFlt-1/PlGF nije uredan prema granicama bar jednog testa u tabeli. Nizak rizik iz MoM ne isključuje PE i ne umanjuje značaj omjera; procijeniti klinički.', noTest: 'Za ovu gestacijsku dob nema granica.',
     ra: ['≤ 38: PE se ne očekuje u narednoj sedmici', c => `38–${c}: povećan rizik za PE u naredne 4 sedmice`, c => `≥ ${c}: podržava dijagnozu PE`],
     kr: ['< 40: manji rizik za PE s teškim obilježjima u 2 sedmice', '≥ 40: povišen rizik za PE s teškim obilježjima u 2 sedmice'],
     pgC: ['< 12 pg/mL: jako abnormalan', '12–99 pg/mL: abnormalan', '≥ 100 pg/mL: normalan'],
-    val: 'Vrijednost', ref: 'Granice', twinRaw: 'Granice su utvrđene uglavnom u jednoplodnim trudnoćama; kod blizanaca su manje pouzdane.', stopOk: 'StopPRE (Elecsys): kod omjera ≤ 38 od 24+0 do 27+6 prekid aspirina nije bio lošiji od nastavka. Ispitane su jednoplodne trudnoće s visokim rizikom iz prvog tromjesečja.', notAlone: 'Uredan nalaz ne isključuje PE. Odluka se donosi uz klinički nalaz.',
+    val: 'Vrijednost', ref: 'Granice', twinRaw: 'Granice su utvrđene uglavnom u jednoplodnim trudnoćama; kod blizanaca su manje pouzdane.', notAlone: 'Uredan nalaz ne isključuje PE. Odluka se donosi uz klinički nalaz.',
     momTwin: 'MoM račun je urađen samo za jednoplodne trudnoće.', momOut: 'MoM račun postoji za 19+0–24+6, 30+0–34+6 i 35+0–37+6.', momLbl: 'Rizik poroda zbog PE u naredne 4 sedmice', within: n => `u naredne ${n} sedmice`, momHist: 'Uneseni markeri', before24: 'Model računa od 24+0, pa se prije toga ne prikazuje rizik za naredne 2 i 4 sedmice.', visit: v => `Pregled ${v}. sedmice, FMF model`,
     piLbl: 'Rizik teških komplikacija kod majke u 48 sati', pi: ['Nizak do umjeren', 'Visok', 'Vrlo visok'], piSub: ['ispod 10 %', '10 do 30 %', '30 % ili više'], piFlag: 'Rizik je 30 % ili veći: nadzor i liječenje u tercijarnoj ustanovi i procjena vremena poroda.', piNote: 'Model je razvijen za trudnice s dijagnosticiranom PE. Ne procjenjuje ishod ploda.', sp97: 'SpO₂ nije unesen, računa se s 97 %.',
+    bpSev: v => `Pritisak ${v} mmHg: sistolni 160 ili viši, ili dijastolni 110 ili viši, u bar jednom mjerenju. Ponovite mjerenje odmah i postupite prema protokolu za tešku hipertenziju. Prosjek i izračunati rizik ovo ne umanjuju.`, mapSev: v => `MAP ${v} mmHg znači da je sistolni pritisak 160 ili viši, ili dijastolni 110 ili viši. Ponovite mjerenje odmah i postupite prema protokolu za tešku hipertenziju. Izračunati rizik ovo ne umanjuje.`,
+    piSev: s => `Nalazi koji traže neposrednu kliničku procjenu, bez obzira na izračunati rizik: ${s}.`, sev: { chest: 'bol u grudima ili dispneja', spo2: 'SpO₂ ispod 90 %', plt: 'trombociti ispod 100 ×10⁹/L', creat: 'kreatinin iznad 97 µmol/L (1,1 mg/dL)', ast: 'AST iznad 70 U/L (oko dvostruke gornje granice, koja zavisi od laboratorije)' }, piCat: 'Potrebna klinička procjena', piCatSub: v => `fullPIERS: ${v}. Ovaj broj ne umanjuje značaj navedenih nalaza.`, piAst: 'Kod povišenog AST formula ovdje daje manji rizik nego kod AST 70 U/L, pa se na izračunati broj ne treba oslanjati.',
     lim: { age: 'dob majke', wt: 'težina', ht: 'visina', prevGA: 'sedmica prošlog poroda', interval: 'razmak trudnoća' },
     asp: { t: 'Aspirin', start: 'Početak', stop: 'Kraj',
       c: [['figo', 'FIGO 2019 / ISUOG', 'oko 150 mg navečer', '11+0 do 14+6 sedmica', '36. sedmica, porod ili dijagnoza PE'], ['nice', 'NICE NG133', '75–150 mg dnevno', 'od 12. sedmice', 'porod', 'Lokalna praksa: NICE doza, do 36. sedmice.'], ['uspstf', 'ACOG / USPSTF / SMFM', '81 mg dnevno', '12 do 28 sedmica, najbolje prije 16.', 'porod']],
-      l: [['Tablete', '100 mg = 1 tableta, u rasponu NICE doze. Doza od 150 mg ne može se dobiti od tableta od 100 mg, jer se gastrorezistentne tablete ne lome.', []], ['Redovnost', 'učinak u ASPRE bio je najveći kad je uzeto ≥ 90 % doza.', ['compl']], ['Raniji prekid', 'StopPRE: kod sFlt-1/PlGF ≤ 38 od 24+0 do 27+6 prekid nije bio lošiji od nastavka do 36. sedmice.', ['stop']], ['Kontraindikacije', 'alergija na aspirin, druge salicilate ili NSAIL, nosni polipi, astma s bronhospazmom na aspirin. Relativne: ranije krvarenje iz probavnog trakta, aktivni peptički ulkus, drugo krvarenje iz probavnog ili urogenitalnog trakta, teško oštećenje jetre.', ['acog']], ['Akušersko krvarenje', 'kod krvarenja ili rizika za krvarenje o nastavku odlučiti individualno.', ['acog']], ['Oprez', 'kod poremećaja koagulacije odluku donijeti individualno.', []], ['Blizanci', 'višeplodna trudnoća je visok faktor rizika po ACOG/USPSTF, a umjeren po NICE.', ['uspstf', 'nice']]] },
-    how: { fmf: ['Ovo nije službeni FMF kalkulator. Za poređenje: ', 'Tačnost zavisi od mjerenja MAP i UtA-PI po FMF protokolu. Prije rutinske upotrebe MoM medijane treba provjeriti na vlastitoj populaciji (Cuckle 2019).'], crit: ['Kriteriji i FMF račun mogu dati različit odgovor. FIGO i ISUOG prednost daju kombinovanom skriningu kad je dostupan.'], bio: ['Granice važe samo za navedeni test i gestacijsku dob. Nalaz se tumači uz pritisak, simptome i laboratoriju.'], piers: ['fullPIERS se računa iz najgorih vrijednosti u prvih 48 sati od prijema i može se ponavljati.', 'U originalnom radu teške komplikacije je imalo 1 % trudnica s rizikom ispod 2,5 %, a 59 % s rizikom od 30 % ili više. Prag od 5 % otkrio je više od 75 % komplikacija.'] },
+      l: [['Tablete', '100 mg = 1 tableta, u rasponu NICE doze. Doza od 150 mg ne može se dobiti od tableta od 100 mg, jer se gastrorezistentne tablete ne lome.', []], ['Redovnost', 'učinak u ASPRE bio je najveći kad je uzeto ≥ 90 % doza.', ['compl']], ['Raniji prekid', 'StopPRE: kod jednoplodnih trudnoća s visokim rizikom u prvom tromjesečju i omjerom sFlt-1/PlGF ≤ 38 (Elecsys) od 24+0 do 27+6 prekid nije bio lošiji od nastavka do 36. sedmice. Sam nizak omjer nije dovoljan za odluku o prekidu.', ['stop']], ['Kontraindikacije', 'alergija na aspirin, druge salicilate ili NSAIL, nosni polipi, astma s bronhospazmom na aspirin. Relativne: ranije krvarenje iz probavnog trakta, aktivni peptički ulkus, drugo krvarenje iz probavnog ili urogenitalnog trakta, teško oštećenje jetre.', ['acog']], ['Akušersko krvarenje', 'kod krvarenja ili rizika za krvarenje o nastavku odlučiti individualno.', ['acog']], ['Oprez', 'kod poremećaja koagulacije odluku donijeti individualno.', []], ['Blizanci', 'višeplodna trudnoća je visok faktor rizika po ACOG/USPSTF, a umjeren po NICE.', ['uspstf', 'nice']]] },
+    how: { fmf: ['Ovo nije službeni FMF kalkulator. Za poređenje: ', 'Tačnost zavisi od mjerenja MAP i UtA-PI po FMF protokolu. Prije rutinske upotrebe MoM medijane treba provjeriti na vlastitoj populaciji (Cuckle 2019).'], crit: ['Kriteriji i FMF račun mogu dati različit odgovor. FIGO i ISUOG prednost daju kombinovanom skriningu kad je dostupan.'], bio: ['Granice važe samo za navedeni test i gestacijsku dob. Nalaz se tumači uz pritisak, simptome i laboratoriju.'], piers: ['Upozorenja iznad rezultata nisu dio modela fullPIERS. Granice za trombocite, kreatinin i transaminaze su teška obilježja PE prema ACOG PB 222.', 'fullPIERS se računa iz najgorih vrijednosti u prvih 48 sati od prijema i može se ponavljati.', 'U originalnom radu teške komplikacije je imalo 1 % trudnica s rizikom ispod 2,5 %, a 59 % s rizikom od 30 % ili više. Prag od 5 % otkrio je više od 75 % komplikacija.'] },
     f: {
       fmf: 'r(g) = ∫₂₄ᵍ h(t) dt / ∫₂₄^∞ h(t) dt\nh(t) = N(t; μ, 6,8833) × MVN(log₁₀ MoM; b₀ + b₁·t, Σ)',
       fmfN: ['μ je očekivana sedmica poroda s PE iz anamneze (Wright 2020, Tabela 1); 54,36 za referentnu trudnicu. b₀, b₁, granice i Σ su iz Tabela 3–5.', 'MAP i UtA-PI: MoM = izmjereno / 10^(očekivani log₁₀), Tan 2018, Appendix S1. PlGF MoM se prepisuje s nalaza. Kao u FMF kalkulatoru, za MoM se računa s najviše 130 kg i razmakom do 20 godina. Granica 1 u 100 je za porod s PE prije 37. sedmice.', 'Rizik pretpostavlja da do poroda ne dođe iz drugog razloga.'],
@@ -838,7 +854,7 @@ const T = {
     partHint: { crit: 'Risk factors from the guidelines, for the aspirin decision.', bio: 'After 20 weeks, for suspected PE or follow-up.', piers: 'Only for diagnosed preeclampsia: risk of maternal complications in the next 48 hours.' },
     ga2: 'Gestational age', ga2opt: 'Gestational age (optional)', glLbl: 'Guideline', hi: 'High-risk factors', mo: 'Moderate-risk factors',
     fac: { prevHt: 'Hypertensive disease in a previous pregnancy (includes PE)', prevPE: 'Preeclampsia in a previous pregnancy', ckd: 'Chronic kidney disease', auto: 'Autoimmune disease (SLE, antiphospholipid syndrome)', dm: 'Type 1 or type 2 diabetes', cht: 'Chronic hypertension', multi: 'Multifetal pregnancy', nulli: 'Nulliparity', age40: 'Age ≥ 40 years', int10: 'Pregnancy interval > 10 years', bmi35: 'BMI ≥ 35 kg/m² at the first visit', fam: 'Family history of PE (mother or sister)', bmi30: 'BMI > 30 kg/m²', black: 'Black race', income: 'Lower income', age35: 'Age ≥ 35 years', ivf: 'IVF', personal: 'Personal history: SGA or low birth weight, previous adverse outcome, interval > 10 years' },
-    plLbl: 'Number of fetuses', pl1: 'Singleton', pl2: 'Twins', ratioLbl: 'sFlt-1/PlGF ratio', ratioHint: 'When both values are entered, the ratio is computed from them.', ratioOut: v => `sFlt-1/PlGF ratio: ${v}`, onAsp: 'The patient takes aspirin',
+    plLbl: 'Number of fetuses', pl1: 'Singleton', pl2: 'Twins', ratioLbl: 'sFlt-1/PlGF ratio', ratioHint: 'When both values are entered, the ratio is computed from them.', ratioOut: v => `sFlt-1/PlGF ratio: ${v}`,
     momHint: 'Copy the values and MoMs from the lab report. Once a MoM is entered, the history for the risk calculation opens.', chest: 'Chest pain or dyspnea', plt: 'Platelets', creat: 'Creatinine', crUnit: 'Creatinine unit', spHint: 'If SpO₂ was not measured, 97% is used, as in the original paper.',
     fTitle: 'Formula', rTitle: 'References',
     emp: { fmf: 'Enter the gestational age, maternal age, weight and height.', bio: 'Enter the gestational age and the values or MoMs from the report.', bioH: 'For the MoM risk enter maternal age, weight and height.', piers: 'Enter the gestational age, platelets, creatinine and AST.' },
@@ -847,22 +863,25 @@ const T = {
     in1: n => `1 in ${n}`, riskLbl: 'Risk of PE with delivery before 37 weeks', high: 'Increased risk, the cut-off is 1 in 100', low: 'Below the cut-off of 1 in 100',
     barAria: 'Position of the risk relative to the 1 in 100 cut-off', zn: ['below cut-off', 'increased risk'],
     thRisk: 'Delivery with PE', thAll: 'Combined', thHist: 'History only', before: g => `before ${g} weeks`, thMark: 'Marker', thVal: 'Value', only: 'The risk is computed from history alone, because no marker was entered.', miss: s => `Not entered: ${s}. Accuracy is best with all three markers (MAP, UtA-PI, PlGF).`,
+    fmfHist: 'The risk from history alone is 1 in 100 or higher and no marker was entered. This is not yet the full FMF screening: measure MAP and UtA-PI (and PlGF if available), and until then decide on aspirin by the guideline criteria (Risk assessment tab).',
     fmfFlag: 'The risk is 1 in 100 or higher: discuss aspirin and start before 16 weeks. Doses are in the table below.', fmfLow: 'A risk below the cut-off does not rule out aspirin when guideline criteria are present (Risk assessment tab).',
-    crLbl: 'Aspirin by guideline', cr: ['Not indicated', 'Consider', 'Indicated'], crSub: (g, h, m) => `${g}, high factors: ${h}, moderate: ${m}`, crNone: 'No factor is marked.', crRule: { nice: 'NICE: at least one high or two moderate factors.', acog: 'ACOG/USPSTF/SMFM: at least one high or two moderate factors. Consider if the only factor is Black race or lower income.' },
+    crLbl: 'Aspirin by guideline', cr: ['Not indicated', 'Consider', 'Indicated'], crSub: (g, h, m) => `${g}, high factors: ${h}, moderate: ${m}`, crNone: 'No factor is marked.', critDone: 'The whole list has been reviewed and there are no other factors', crOpen: 'Not complete', crOpenSub: 'The risk factor assessment is not complete.', crOpenInfo: 'The conclusion that aspirin is not indicated is shown only after you confirm that the whole list has been reviewed.', facFrom: (s, h) => `Taken from the data already entered: ${s}. Check it and complete the rest.${h ? ' ' + h : ''}`, facDef: { age: 'The age is that at the due date.', bmi: 'The BMI is computed from the weight entered; the guideline means the first visit.', fam: 'The FMF tab asks only about the patient’s mother, here a sister counts too.' }, crRule: { nice: 'NICE: at least one high or two moderate factors.', acog: 'ACOG/USPSTF/SMFM: at least one high or two moderate factors. Consider if the only factor is Black race or lower income.' },
     gaIdeal: 'It is past 16 weeks. Aspirin is most effective when started earlier.', ga28: 'It is past 28 weeks. ACOG recommends starting aspirin between 12 and 28 weeks.', ga12: 'Aspirin is started from 12 weeks (NICE, ACOG) or from 11 weeks (FIGO).',
     raLbl: 'sFlt-1/PlGF ratio', pgLbl: 'PlGF', thTest: 'If the test is', thMean: 'Meaning', bySub: 'Cut-offs depend on the test. Its name is on the lab report.', raEarly: '< 85: below the cut-off for a diagnosis of PE; the cut-off for the coming weeks applies from 24+0', dfR: ['≤ 50: PE is not expected within 4 weeks', c => `50–${c}: between the cut-offs, PE is not excluded`, c => `≥ ${c}: supports a diagnosis of PE`], dfP: ['< 50 pg/mL: supports a diagnosis of PE', '50–149 pg/mL: between the cut-offs, PE is not excluded', '≥ 150 pg/mL: PE is not expected within 4 weeks'], dfN: ['DELFIA (ratio)', 'DELFIA (PlGF)'],
     both: 'The sFlt-1/PlGF ratio is not normal by the cut-offs of at least one test in the table. A low MoM risk does not exclude PE or make the ratio less important; assess clinically.', noTest: 'There are no cut-offs for this gestational age.',
     ra: ['≤ 38: PE is not expected within the next week', c => `38–${c}: increased risk of PE within 4 weeks`, c => `≥ ${c}: supports a diagnosis of PE`],
     kr: ['< 40: lower risk of PE with severe features within 2 weeks', '≥ 40: increased risk of PE with severe features within 2 weeks'],
     pgC: ['< 12 pg/mL: highly abnormal', '12–99 pg/mL: abnormal', '≥ 100 pg/mL: normal'],
-    val: 'Value', ref: 'Cut-offs', twinRaw: 'The cut-offs come mainly from singleton pregnancies; in twins they are less reliable.', stopOk: 'StopPRE (Elecsys): with a ratio ≤ 38 from 24+0 to 27+6, stopping aspirin was non-inferior to continuing. The trial included singletons at high risk in the first trimester.', notAlone: 'A normal finding does not exclude PE. Decide together with the clinical findings.',
+    val: 'Value', ref: 'Cut-offs', twinRaw: 'The cut-offs come mainly from singleton pregnancies; in twins they are less reliable.', notAlone: 'A normal finding does not exclude PE. Decide together with the clinical findings.',
     momTwin: 'The MoM calculation is available for singleton pregnancies only.', momOut: 'The MoM calculation is available for 19+0–24+6, 30+0–34+6 and 35+0–37+6.', momLbl: 'Risk of delivery with PE within 4 weeks', within: n => `within ${n} weeks`, momHist: 'Markers entered', before24: 'The model starts at 24+0, so before that the 2- and 4-week risks are not shown.', visit: v => `${v}-week visit, FMF model`,
     piLbl: 'Risk of severe maternal complications within 48 hours', pi: ['Low to moderate', 'High', 'Very high'], piSub: ['below 10%', '10 to 30%', '30% or higher'], piFlag: 'The risk is 30% or higher: monitoring and treatment in a tertiary center and assessment of the time of delivery.', piNote: 'The model was developed for women with diagnosed PE. It does not assess fetal outcome.', sp97: 'SpO₂ was not entered, 97% is used.',
+    bpSev: v => `Blood pressure ${v} mmHg: systolic 160 or higher, or diastolic 110 or higher, in at least one reading. Repeat the measurement now and follow the protocol for severe hypertension. The mean and the calculated risk do not make this less important.`, mapSev: v => `A MAP of ${v} mmHg means that the systolic pressure is 160 or higher, or the diastolic 110 or higher. Repeat the measurement now and follow the protocol for severe hypertension. The calculated risk does not make this less important.`,
+    piSev: s => `Findings that need immediate clinical assessment, whatever the calculated risk: ${s}.`, sev: { chest: 'chest pain or dyspnea', spo2: 'SpO₂ below 90%', plt: 'platelets below 100 ×10⁹/L', creat: 'creatinine above 97 µmol/L (1.1 mg/dL)', ast: 'AST above 70 U/L (about twice the upper limit, which depends on the laboratory)' }, piCat: 'Clinical assessment needed', piCatSub: v => `fullPIERS: ${v}. This number does not make the listed findings less important.`, piAst: 'With a raised AST the formula gives a lower risk here than with an AST of 70 U/L, so do not rely on the calculated number.',
     lim: { age: 'maternal age', wt: 'weight', ht: 'height', prevGA: 'week of last delivery', interval: 'pregnancy interval' },
     asp: { t: 'Aspirin', start: 'Start', stop: 'Stop',
       c: [['figo', 'FIGO 2019 / ISUOG', 'about 150 mg at night', '11+0 to 14+6 weeks', '36 weeks, delivery or diagnosis of PE'], ['nice', 'NICE NG133', '75–150 mg daily', 'from 12 weeks', 'delivery', 'Local practice: NICE dose, until 36 weeks.'], ['uspstf', 'ACOG / USPSTF / SMFM', '81 mg daily', '12 to 28 weeks, best before 16', 'delivery']],
-      l: [['Tablets', '100 mg = 1 tablet, within the NICE dose range. A 150 mg dose cannot be made from 100 mg tablets, because gastro-resistant tablets must not be split.', []], ['Adherence', 'the effect in ASPRE was greatest when ≥ 90% of doses were taken.', ['compl']], ['Earlier stop', 'StopPRE: with sFlt-1/PlGF ≤ 38 from 24+0 to 27+6, stopping was non-inferior to continuing until 36 weeks.', ['stop']], ['Contraindications', 'allergy to aspirin, other salicylates or NSAIDs, nasal polyps, asthma with aspirin-induced bronchospasm. Relative: previous gastrointestinal bleeding, active peptic ulcer, other gastrointestinal or genitourinary bleeding, severe hepatic dysfunction.', ['acog']], ['Obstetric bleeding', 'with bleeding or risk factors for it, decide individually whether to continue.', ['acog']], ['Caution', 'in coagulation disorders decide individually.', []], ['Twins', 'multifetal pregnancy is a high-risk factor in ACOG/USPSTF and a moderate one in NICE.', ['uspstf', 'nice']]] },
-    how: { fmf: ['This is not the official FMF calculator. For comparison: ', 'Accuracy depends on measuring MAP and UtA-PI by the FMF protocol. Before routine use, check the MoM medians in your own population (Cuckle 2019).'], crit: ['The criteria and the FMF calculation can give different answers. FIGO and ISUOG prefer combined screening where available.'], bio: ['The cut-offs apply only to the stated test and gestational age. Read the result together with blood pressure, symptoms and laboratory findings.'], piers: ['fullPIERS uses the worst values in the first 48 hours after admission and can be repeated.', 'In the original study severe complications occurred in 1% of women with a risk below 2.5% and in 59% with a risk of 30% or more. A 5% threshold identified more than 75% of the complications.'] },
+      l: [['Tablets', '100 mg = 1 tablet, within the NICE dose range. A 150 mg dose cannot be made from 100 mg tablets, because gastro-resistant tablets must not be split.', []], ['Adherence', 'the effect in ASPRE was greatest when ≥ 90% of doses were taken.', ['compl']], ['Earlier stop', 'StopPRE: in singletons at high risk in the first trimester with sFlt-1/PlGF ≤ 38 (Elecsys) from 24+0 to 27+6, stopping was non-inferior to continuing until 36 weeks. A low ratio alone is not enough to decide on stopping.', ['stop']], ['Contraindications', 'allergy to aspirin, other salicylates or NSAIDs, nasal polyps, asthma with aspirin-induced bronchospasm. Relative: previous gastrointestinal bleeding, active peptic ulcer, other gastrointestinal or genitourinary bleeding, severe hepatic dysfunction.', ['acog']], ['Obstetric bleeding', 'with bleeding or risk factors for it, decide individually whether to continue.', ['acog']], ['Caution', 'in coagulation disorders decide individually.', []], ['Twins', 'multifetal pregnancy is a high-risk factor in ACOG/USPSTF and a moderate one in NICE.', ['uspstf', 'nice']]] },
+    how: { fmf: ['This is not the official FMF calculator. For comparison: ', 'Accuracy depends on measuring MAP and UtA-PI by the FMF protocol. Before routine use, check the MoM medians in your own population (Cuckle 2019).'], crit: ['The criteria and the FMF calculation can give different answers. FIGO and ISUOG prefer combined screening where available.'], bio: ['The cut-offs apply only to the stated test and gestational age. Read the result together with blood pressure, symptoms and laboratory findings.'], piers: ['The warnings above the result are not part of the fullPIERS model. The limits for platelets, creatinine and transaminases are the severe features of PE in ACOG PB 222.', 'fullPIERS uses the worst values in the first 48 hours after admission and can be repeated.', 'In the original study severe complications occurred in 1% of women with a risk below 2.5% and in 59% with a risk of 30% or more. A 5% threshold identified more than 75% of the complications.'] },
     f: {
       fmf: 'r(g) = ∫₂₄ᵍ h(t) dt / ∫₂₄^∞ h(t) dt\nh(t) = N(t; μ, 6.8833) × MVN(log₁₀ MoM; b₀ + b₁·t, Σ)',
       fmfN: ['μ is the expected week of delivery with PE from the history (Wright 2020, Table 1); 54.36 for the reference woman. b₀, b₁, the limits and Σ come from Tables 3–5.', 'MAP and UtA-PI: MoM = measured / 10^(expected log₁₀), Tan 2018, Appendix S1. The PlGF MoM is copied from the lab report. As in the FMF calculator, the MoM uses at most 130 kg and an interval of up to 20 years. The 1 in 100 cut-off is for delivery with PE before 37 weeks.', 'The risk assumes no delivery for other reasons.'],
@@ -889,7 +908,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const px = rows => rows.map((r, y) => [...r].map((c, x) => c === '#' ? `<rect x="${x}" y="${y}" width="1" height="1"/>` : '').join('')).join('');
 const GAUGE = ['.....######.....', '...##......##...', '..#..........#..', '.#.....#......#.', '.#..........#.#.', '#..#.......#...#', '#.........#....#', '#........#.....#', '#.......##...#.#', '#.......##.....#', '.#............#.', '.#...######...#.', '..#..........#..', '...##......##...', '.....######.....', '................'];
 $('emptyIco').innerHTML = $('howIco').innerHTML = px(GAUGE);
-$('flagIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
+$('flagIco').innerHTML = $('alertIco').innerHTML = px(['...##...','...##...','...##...','...##...','...##...','........','...##...','...##...']);
 const TICK = px(['#########','#.......#','#......##','#.....##.','##...##.#','#.#.##..#','#..##...#','#.......#','#########']);
 
 let lang = 'bs', active = 0, carried = '';
@@ -921,7 +940,8 @@ const gaDays = p => {
 const gaTxt = days => `${Math.floor(days / 7)}+${days % 7}`;
 const num = v => String(v).replace('.', tx().dec);
 const fix = (v, n) => num(v.toFixed(n));
-const pc = r => { const p = 100 * r; return (p > 0 && p < 0.01 ? '< ' + num(0.01) : fix(p, p < 1 ? 2 : p < 99.95 ? 1 : 0)) + (lang === 'en' ? '%' : '\u00a0%'); };
+/* below 1 % the text never rounds up to the cut-off itself */
+const pc = r => { const p = 100 * r; return (p > 0 && p < 0.01 ? '< ' + num(0.01) : p < 1 && p.toFixed(2) === '1.00' ? '< ' + fix(1, 2) : fix(p, p < 1 ? 2 : p < 99.95 ? 1 : 0)) + (lang === 'en' ? '%' : '\u00a0%'); };
 /* a risk below the cut-off never reads "1 in 100" */
 const oneIn = r => { let n = Math.round(1 / r); if (r < 0.01 && n <= 100) n = 101; return n > 99999 ? '< ' + tx().in1(99999) : tx().in1(n); };
 /* Plausible limits; a value outside them stops the calculation instead of being ignored */
@@ -968,15 +988,23 @@ const history_ = (n, bad) => {
 /* ---------- FMF tab ---------- */
 const readMap = (n, bad) => {
   const L = tx();
-  if (radio('mapm') === 'map') { setTxt('mapHint', L.mapHint); return get('map', bad); }
-  const list = []; let half = false, wrong = false;
+  if (radio('mapm') === 'map') {
+    const v = get('map', bad); setTxt('mapHint', L.mapHint);
+    /* 159/109 has a MAP of 125.7 and 160/110 one of 126.7: from there on at least one of the two pressures is severe */
+    if (v !== null && v >= 126.65) setAlert(L.mapSev(fix(v, 1)));
+    return v;
+  }
+  const list = [], high = []; let half = false, wrong = false;
   for (let i = 0; i < 4; i++) {
     const s = read('bs' + i), d = read('bd' + i);
     if (s === null && d === null) continue;
+    /* a single severe reading is reported by itself, before averaging and also from an incomplete pair */
+    if (s >= 160 && s <= 260 || d >= 110 && d <= 160 && !(s <= d && s !== null)) high.push(`${s === null || isNaN(s) ? '—' : s}/${d === null || isNaN(d) ? '—' : d}`);
     if (s === null || d === null) { half = true; continue; }
     if (!(s >= 60 && s <= 260 && d >= 30 && d <= 160 && s > d)) { wrong = true; continue; }
     list.push(d + (s - d) / 3);
   }
+  if (high.length) setAlert(L.bpSev(high.join(', ')));
   if (wrong) bad.push(L.bpBad);
   if (half && !wrong) n.nWarn = [n.nWarn, L.bpHalf].filter(Boolean).join(' ');
   const m = list.length ? list.reduce((a, b) => a + b) / list.length : null;
@@ -1015,28 +1043,62 @@ const calcFmf = n => {
   $('tbls').innerHTML = table(have.length ? [L.thRisk, L.thAll, L.thHist] : [L.thRisk, L.thHist], [row(34), row(37, true), row(42)]) +
     (have.length ? table([L.thMark, L.thVal, 'MoM'], have.map(k => [NM[k], k === 'map' ? `${fix(v.map, 1)} mmHg` : k === 'uta' ? fix(v.uta, 2) : pgv === null ? '—' : `${fix(pgv, 1)} pg/mL`, fix(moms[k], 2)])) : '');
   if (pgv !== null && v.plgf === null) n.nWarn = [n.nWarn, L.plgfNo].filter(Boolean).join(' ');
-  setFlag(high ? L.fmfFlag : '');
-  n.nInfo = !have.length ? L.only : have.length < 3 ? L.miss(ks.filter(k => v[k] === null).map(k => NM[k]).join(', ')) : '';
+  setFlag(high ? (have.length ? L.fmfFlag : L.fmfHist) : '');
+  n.nInfo = !have.length ? (high ? '' : L.only) : have.length < 3 ? L.miss(ks.filter(k => v[k] === null).map(k => NM[k]).join(', ')) : '';
   n.nDef = high ? '' : L.fmfLow;
   return true;
 };
+const setAlert = t => { setTxt('alertTxt', t); $('alert').hidden = !t; };
 const setFlag = t => { setTxt('flagTxt', t); $('flag').hidden = !t; };
 
 /* ---------- Guideline criteria ---------- */
-const marked = new Set();
-const isOn = k => marked.has(k) || (WIDER[k] || []).some(x => marked.has(x));
+/* marked: ticked by hand. auto: the same facts already entered elsewhere on the page (history, number of fetuses).
+   off: transferred facts that the user has unticked here; forgotten when the source changes */
+const marked = new Set(), off = new Set();
+let auto = new Set(), parTouched = false;
+const valid = id => { const v = read(id); return v === null || isNaN(v) || v < LIM[id][0] || v > LIM[id][1] ? null : v; };
+const readAuto = () => {
+  const a = new Set(), age = valid('age'), wt = valid('wt'), ht = valid('ht'), par = +radio('par'), bmi = wt && ht ? wt / (ht / 100) ** 2 : 0, gap = par === 1 ? valid('interval') : null;
+  if ($('cht').checked) a.add('cht');
+  if ($('sle').checked) a.add('auto');
+  if (+$('dm').value > 0) a.add('dm');
+  if (par === 2) a.add('prevPE');
+  /* "none" is the preset choice, so it counts only when chosen or when the FMF history is filled in */
+  if (par === 0 && (parTouched || age !== null && wt && ht)) a.add('nulli');
+  if (gap !== null && gap > 10) a.add('int10');
+  if (age !== null && age >= 40) a.add('age40'); else if (age !== null && age >= 35) a.add('age35');
+  if (bmi >= 35) a.add('bmi35'); else if (bmi > 30) a.add('bmi30');
+  if ($('fam').checked) a.add('fam');
+  if (CONC[+$('conc').value || 0] === 'ivf') a.add('ivf');
+  if (RACE[+$('race').value || 0] === 'black') a.add('black');
+  if (radio('pl') === '2') a.add('multi');
+  return a;
+};
+const syncAuto = () => {
+  const a = readAuto(); if ([...a].sort().join() === [...auto].sort().join()) return;
+  [...off].forEach(k => { if (!a.has(k)) off.delete(k); });
+  auto = a; $('critDone').checked = false;
+};
+const taken = k => [k, ...(WIDER[k] || [])].filter(x => auto.has(x) && !off.has(x));
+const isOn = k => [k, ...(WIDER[k] || [])].some(x => marked.has(x)) || taken(k).length > 0;
 const paintFactors = () => {
   const L = tx(), g = GL[radio('gl')];
   $('factors').innerHTML = [['hi', L.hi], ['mo', L.mo]].map(([k, t]) => `<div class="fgrp"><h3>${esc(t)}</h3><div class="checks">${g[k].map(f => `<label class="check"><input type="checkbox" data-f="${f}"${isOn(f) ? ' checked' : ''}><span>${esc(L.fac[f])}</span></label>`).join('')}</div></div>`).join('');
 };
 const calcCrit = (n, days) => {
   const L = tx(), id = radio('gl'), g = GL[id], hi = g.hi.filter(isOn), mo = g.mo.filter(isOn);
-  const lv = critLevel(id, hi, mo);
-  setCat(L.crLbl, L.cr[lv], lv === 2, L.crSub(GLN[id], hi.length, mo.length));
+  document.querySelectorAll('#factors input').forEach(el => { el.checked = isOn(el.dataset.f); });
+  const from = [...g.hi, ...g.mo].filter(k => taken(k).length), src = new Set(from.flatMap(taken)), D = L.facDef;
+  setTxt('facFrom', from.length ? L.facFrom(from.map(k => L.fac[k]).join('; '), [src.has('age40') || src.has('age35') ? D.age : '', src.has('bmi35') || src.has('bmi30') ? D.bmi : '', src.has('fam') ? D.fam : ''].filter(Boolean).join(' ')) : '');
+  $('facFrom').hidden = !from.length;
+  /* "not indicated" is a conclusion about the whole list, so it needs the confirmation that the list was reviewed */
+  const lv = critLevel(id, hi, mo), open = lv === 0 && !$('critDone').checked;
+  setCat(L.crLbl, open ? L.crOpen : L.cr[lv], lv === 2, open ? L.crOpenSub : L.crSub(GLN[id], hi.length, mo.length));
   const li = (t, a) => a.length ? `<h3>${esc(t)}</h3><ul>${a.map(f => `<li class="y"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">${TICK}</svg><span>${esc(L.fac[f])}</span></li>`).join('')}</ul>` : '';
   $('crit').innerHTML = hi.length || mo.length ? li(L.hi, hi) + li(L.mo, mo) : `<p class="hint">${esc(L.crNone)}</p>`;
   $('crit').hidden = false;
   if (days && days > 196) n.nWarn = L.ga28; else if (days && days >= 112) n.nWarn = L.gaIdeal; else if (days && days < 84) n.nInfo = L.ga12;
+  if (open) n.nInfo = [L.crOpenInfo, n.nInfo].filter(Boolean).join(' ');
   n.nDef = L.crRule[id];
   return true;
 };
@@ -1054,9 +1116,15 @@ const byTest = (ratio, pg, days) => {
   if (pg !== null) out.push(['Triage (PlGF)', [140, 245], L.pgC[pg < 12 ? 0 : pg < 100 ? 1 : 2]], [L.dfN[1], [140, 287], L.dfP[pg < 50 ? 0 : pg < 150 ? 1 : 2]]);
   return out.filter(r => days >= r[1][0] && days <= r[1][1]);
 };
+/* The cut-offs are applied to the exact ratio. It is shown with one decimal, and with more when one decimal would put it on another side of a cut-off */
+const RCUTS = [38, 40, 50, 70, 85, 90, 110];
+const ratioTxt = v => {
+  let k = 1; while (k < 5 && RCUTS.some(c => Math.sign(+v.toFixed(k) - c) !== Math.sign(v - c))) k++;
+  return fix(v, k);
+};
 const calcBio = (n, days, bad) => {
-  const L = tx(), twins = radio('pl') === '2', sf = get('sf', bad), pg = get('pg', bad), rd = get('ratio', bad), ratio0 = sf !== null && pg !== null ? sf / pg : rd, ratio = ratio0 === null ? null : Math.round(ratio0 * 10) / 10;
-  setTxt('ratioHint', sf !== null && pg !== null ? L.ratioOut(fix(ratio, 1)) : L.ratioHint);
+  const L = tx(), twins = radio('pl') === '2', sf = get('sf', bad), pg = get('pg', bad), rd = get('ratio', bad), ratio = sf !== null && pg !== null ? sf / pg : rd;
+  setTxt('ratioHint', sf !== null && pg !== null ? L.ratioOut(ratioTxt(ratio)) : L.ratioHint);
   const v = days ? PE.visitOf(days) : null, visit = v && v !== '12' ? v : null, moms = {};
   MK.forEach(k => { $('mm-' + k).hidden = !!visit && !PE.VISIT[visit].m[k]; });
   MK.forEach(k => { if (!$('mm-' + k).hidden) { const x = get('mo-' + k, bad); if (x !== null) moms[k] = x; } });
@@ -1076,14 +1144,13 @@ const calcBio = (n, days, bad) => {
     setCat(early ? L.riskLbl : L.momLbl, oneIn(top), false, `${pc(top)}. ${L.visit(visit)}.`);
     html = table([L.thRisk, L.thAll, L.thHist], early ? [row(L.before(34), 34), row(L.before(37), 37, true)] : [row(L.within(2), g + 2), row(L.within(4), g + 4, true), ...(g < 37 ? [row(L.before(37), 37)] : [])]);
     if (early) n.nInfo = L.before24;
-  } else setCat(ratio !== null ? L.raLbl : L.pgLbl, ratio !== null ? fix(ratio, 1) : `${fix(pg, Number.isInteger(pg) ? 0 : 1)} pg/mL`, false, L.bySub);
+  } else setCat(ratio !== null ? L.raLbl : L.pgLbl, ratio !== null ? ratioTxt(ratio) : `${fix(pg, Number.isInteger(pg) ? 0 : 1)} pg/mL`, false, L.bySub);
   if (raw) {
     const rows = byTest(ratio, pg, days);
-    if (risk) html += table([L.thMark, L.thVal], [...(ratio !== null ? [[L.raLbl, fix(ratio, 1)]] : []), ...(pg !== null ? [['PlGF', `${fix(pg, 1)} pg/mL`]] : [])]);
+    if (risk) html += table([L.thMark, L.thVal], [...(ratio !== null ? [[L.raLbl, ratioTxt(ratio)]] : []), ...(pg !== null ? [['PlGF', `${fix(pg, 1)} pg/mL`]] : [])]);
     html += rows.length ? table([L.thTest, L.thMean], rows.map(x => [x[0], x[2]]), ' txt') : `<p class="hint">${esc(L.noTest)}</p>`;
     if (twins) n.nWarn = L.twinRaw;
     if (risk && rows.some(x => x[3])) setFlag(L.both);
-    if ($('onAsp').checked && !twins && ratio !== null && ratio <= 38 && days >= 168 && days < 196) n.nInfo = [n.nInfo, L.stopOk].filter(Boolean).join(' ');
   }
   $('tbls').innerHTML = html;
   n.nDef = L.notAlone;
@@ -1096,11 +1163,15 @@ const calcPiers = (n, days, bad) => {
   const creat = c0 === null ? null : c0 * f;
   if (creat !== null && !(creat >= 15 && creat <= 1500)) bad.push(L.creat);
   if (days && (days < 140 || days > 300)) bad.push(L.gaBad);
+  /* Severe features are listed whatever the model says, also while the other fields are empty */
+  const chest = $('chest').checked, sev = [chest && 'chest', sp !== null && sp < 90 && 'spo2', plt !== null && plt < 100 && 'plt', creat !== null && creat <= 1500 && creat > 97.3 && 'creat', ast !== null && ast > 70 && 'ast'].filter(Boolean);
+  if (sev.length) setAlert(L.piSev(sev.map(k => L.sev[k]).join('; ')));
   if (bad.length) { n.nBad = L.bad(bad.join(', ')); return false; }
   if (!days || plt === null || ast === null || creat === null) return false;
-  const p = PE.fullPiers({ ga: days / 7, chest: $('chest').checked, creat, plt, ast, spo2: sp }), shown = Math.round(p * 1000) / 1000, z = shown < 0.1 ? 0 : shown < 0.3 ? 1 : 2;
-  setCat(L.piLbl, pc(p), z > 0, `${L.pi[z]} (${L.piSub[z]})`);
-  bar([0, 0.1, 0.3, 1], ['10 %', '30 %'].map(s => lang === 'en' ? s.replace(' ', '') : s), L.pi, ['', 'soft', 'full'], p, pc(p));
+  const q = { ga: days / 7, chest, creat, plt, ast, spo2: sp }, p = PE.fullPiers(q), shown = Math.round(p * 1000) / 1000, z = shown < 0.1 ? 0 : shown < 0.3 ? 1 : 2;
+  if (z === 0 && sev.length) setCat(L.piLbl, L.piCat, true, L.piCatSub(pc(p)));
+  else { setCat(L.piLbl, pc(p), z > 0, `${L.pi[z]} (${L.piSub[z]})`); bar([0, 0.1, 0.3, 1], ['10 %', '30 %'].map(s => lang === 'en' ? s.replace(' ', '') : s), L.pi, ['', 'soft', 'full'], p, pc(p)); }
+  if (ast > 70 && p < PE.fullPiers({ ...q, ast: 70 })) n.nWarn = L.piAst;
   setFlag(z === 2 ? L.piFlag : '');
   if (sp === null) n.nInfo = L.sp97;
   n.nDef = L.piNote;
@@ -1121,7 +1192,7 @@ const layout = () => {
 };
 const calc = () => {
   const L = tx(), id = view(), n = { nBad: '', nGa: '', nWarn: '', nInfo: '', nDef: '' };
-  layout();
+  layout(); syncAuto(); setAlert('');
   ['bar', 'crit'].forEach(k => { $(k).hidden = true; });
   $('tbls').innerHTML = ''; setFlag('');
   let ok;
@@ -1179,11 +1250,10 @@ const parseHash = () => {
   });
   return o;
 };
-/* Once a link carried values, the address follows what is currently in the fields */
+/* Once a link carried a gestational age, the address keeps the one that is in the fields. Measured values are taken from the link once and then removed from the address */
 const writeHash = () => {
   const had = parseHash(), d = gaDays(active ? 'gb' : 'ga'), a = [active ? PARTS[radio('part')] : 'fmf'];
   if (had.ga && d) a.push(`ga=${gaTxt(d)}`);
-  if (!active) ['utl', 'utr'].forEach(k => { const v = read(k); if (had[k] && v) a.push(`${k}=${v}`); });
   const h = a.join('&'); if (decodeURIComponent(location.hash.slice(1)) !== h) history.replaceState(null, '', '#' + h);
 };
 const applyHash = () => {
@@ -1220,11 +1290,12 @@ addEventListener('hashchange', () => { const t = applyHash(); select(t >= 0 ? t 
 $('bpBox').innerHTML = [0, 1, 2, 3].map(i => `<span id="bl${i}"></span><label class="in"><input type="text" id="bs${i}" inputmode="numeric" maxlength="3"></label><label class="in"><input type="text" id="bd${i}" inputmode="numeric" maxlength="3"></label>`).join('');
 $('panel').addEventListener('input', e => {
   const f = e.target.dataset.f;
-  if (f) { if (e.target.checked) marked.add(f); else [f, ...(WIDER[f] || [])].forEach(k => marked.delete(k)); }
+  if (f) { if (e.target.checked) { marked.add(f); off.delete(f); } else [f, ...(WIDER[f] || [])].forEach(k => { marked.delete(k); if (auto.has(k)) off.add(k); }); }
+  if (e.target.name === 'par') parTouched = true;
   if (['ga-w', 'ga-d', 'utl', 'utr'].includes(e.target.id)) carried = '';
-  if (e.target.name === 'gl') paintFactors();
+  if (e.target.name === 'gl') { $('critDone').checked = false; paintFactors(); }
   if (e.target.name === 'part') notes(); else calc();
-  if (e.target.name === 'part' || ['ga-w', 'ga-d', 'gb-w', 'gb-d', 'utl', 'utr'].includes(e.target.id)) writeHash();
+  if (e.target.name === 'part' || ['ga-w', 'ga-d', 'gb-w', 'gb-d'].includes(e.target.id)) writeHash();
 });
 
 /* ---------- Language ---------- */
@@ -1266,6 +1337,30 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=gl],[name=part],#crUnit,[data-f]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input,#panel select')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (marked.size > 0 || off.size > 0) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    marked.clear(); off.clear(); auto = new Set(); parTouched = false; carried = '';
+    history.replaceState(null, '', '#' + (active ? PARTS[radio('part')] : 'fmf'));
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

@@ -232,6 +232,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -316,6 +325,9 @@ footer .notice{margin:0 0 16px}
 #tbls .tbl tr.main td:first-child{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
 .src{margin:8px 0 0;font-size:13px;line-height:1.45;color:var(--ink-3)}
 .send{padding:16px 0 0}
+.again{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.again[hidden]{display:none}
+.again .btn[hidden]{display:none}
 .btn.main{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .btn svg{width:12px;height:12px;shape-rendering:crispEdges;transition:transform 200ms var(--ease-out)}
 .coef{overflow-x:auto;margin:0 0 12px;overscroll-behavior-x:contain}
@@ -357,7 +369,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Adneksalne mase</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Adneksalne mase</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -395,6 +407,10 @@ footer .notice{margin:0 0 16px}
         <!-- ADNEX -->
         <div class="sub fields" id="s-adnex" hidden>
           <p class="hint" id="carried" hidden></p>
+          <div class="again" id="again" hidden>
+            <button type="button" class="btn" id="reAdnex" data-i="reAdnex">Prenesi novi nalaz</button>
+            <button type="button" class="btn" id="ownAdnex" data-i="ownAdnex">Unosim ručno</button>
+          </div>
           <div class="quad">
             <label class="f"><span data-i="age">Dob</span><span class="in"><input type="text" id="age" inputmode="decimal"><i data-i="yr">god.</i></span></label>
             <label class="f"><span data-i="caLbl">CA-125 (opciono)</span><span class="in"><input type="text" id="ca" inputmode="decimal"><i>U/mL</i></span></label>
@@ -580,7 +596,7 @@ const T = {
     bdBig: 'Lezija je 100 mm ili veća, pa deskriptori ne važe.', bdPost: 'Prva dva deskriptora važe samo u premenopauzi.',
     srT: '2. Simple Rules', srHint: 'Označite sva obilježja koja vidite.', srLock: 'Zaključano dok ne odgovorite na deskriptore. Otključava se izborom „Nijedan opis ne odgovara“ ili kod lezije od 100 mm i veće.', srSkip: 'Nije potrebno, jer benigni deskriptor odgovara.', gB: 'Benigna obilježja', gM: 'Maligna obilježja', none: 'Nijedno od ovih obilježja',
     sr: { B1: 'Unilokularna cista', B2: 'Najveći solidni dio manji od 7 mm', B3: 'Akustične sjene', B4: 'Glatka multilokularna lezija manja od 100 mm', B5: 'Bez protoka na kolor dopleru (kolor skor 1)', M1: 'Nepravilna solidna lezija', M2: 'Ascites', M3: 'Najmanje 4 papilarne projekcije', M4: 'Nepravilna multilokularno-solidna lezija, 100 mm ili veća', M5: 'Vrlo jak protok (kolor skor 4)' },
-    emp: { bd: 'Izaberite deskriptor koji odgovara, ili „Nijedan opis ne odgovara“.', meno: 'Označite menopauzalni status: ovaj deskriptor važi samo u premenopauzi.', d: 'Unesite najveći promjer: deskriptori važe samo za lezije manje od 100 mm.', dSr: 'Unesite najveći promjer: obilježja B4 i M4 zavise od granice 100 mm.', sr: 'Označite obilježja koja vidite, ili „Nijedno od ovih obilježja“.', adnex: 'Unesite dob, najveći promjer lezije, najveći solidni dio i vrstu ustanove.' },
+    emp: { bd: 'Izaberite deskriptor koji odgovara, ili „Nijedan opis ne odgovara“.', meno: 'Označite menopauzalni status: ovaj deskriptor važi samo u premenopauzi.', d: 'Unesite najveći promjer: deskriptori važe samo za lezije manje od 100 mm.', dSr: 'Unesite najveći promjer: obilježja B4 i M4 zavise od granice 100 mm.', sr: 'Označite obilježja koja vidite, ili „Nijedno od ovih obilježja“.', adnex: 'Unesite dob, najveći promjer lezije, najveći solidni dio, broj papilarnih projekcija i vrstu ustanove.' },
     clash: (a, b) => `${a} i ${b} se po IOTA definicijama ne mogu javiti u istoj leziji. Ispravite izbor.`,
     bdLbl: k => `Benigni deskriptor ${k}`, ben: 'Benigno', mal: 'Maligno', inc: 'Neodređeno',
     bdSub: (a, k) => `Malignih u studiji: ${a} za deskriptor ${k}, 0,7\u00a0% za sva četiri zajedno.`, bdDef: 'Simple Rules i ADNEX nisu potrebni. Kontrola ili operacija prema simptomima i lokalnom protokolu.', bd4: 'IOTA sva četiri deskriptora vodi kao rizik ispod 1\u00a0%. Za četvrti je u studiji bio nešto viši.',
@@ -588,7 +604,8 @@ const T = {
     grp: ['Vrlo nizak rizik', 'Nizak rizik', 'Srednji rizik', 'Povišen rizik', 'Vrlo visok rizik'],
     thF: 'Nalaz', thM: 'Malignih', rows: ['Bez M, više od dva B', 'Bez M, dva B ili samo B1', 'Bez M, jedno B osim B1', 'Nijedno, jednako B i M, ili više B', 'Više M nego B'], srSrc: 'Udio malignih u studiji od 4848 operisanih pacijentica (Timmerman 2016).',
     nx: { low: 'Kontrola ili operacija prema simptomima i lokalnom protokolu.', mid: 'Pravila daju benigno, ali je s ovakvim nalazom u studiji bilo malignih 8,3\u00a0%. Izračunajte ADNEX ili zatražite ekspertni ultrazvuk.', inc: 'Pravila ne daju odgovor. Izračunajte ADNEX ili zatražite ekspertni ultrazvuk.', high: 'Uputiti ginekološkom onkologu. ADNEX može pomoći u procjeni vrste tumora.' },
-    toAdnex: 'Izračunaj ADNEX', yes: 'da', no: 'ne', car: s => `Preneseno iz IOTA pravila: ${s}. Provjerite i dopunite ostalo.`, carN: { d: 'promjer', sha: 'akustične sjene', asc: 'ascites', sol: 'solidni dio 0 mm', pap: 'papilarne projekcije > 3' },
+    toAdnex: 'Izračunaj ADNEX', car: s => `Preneseno iz IOTA pravila: ${s}.`, carNot: s => `Nije označeno, pa se računa kao da ne postoji: ${s}. Označite ako postoji.`, carAsk: s => `Unesite: ${s}.`, carN: { d: 'promjer', sha: 'akustične sjene', asc: 'ascites', sol0: 'solidni dio 0 mm', pap0: 'bez papilarnih projekcija', pap4: 'papilarne projekcije > 3', sol: 'najveći solidni dio', pap: 'broj papilarnih projekcija', loc: 'više od 10 lokula' },
+    stale: 'Nalaz u tabu IOTA pravila je promijenjen poslije prenosa. Rezultat se ne prikazuje dok ne prenesete novi nalaz ili ne unesete podatke ručno.', staleNo: 'Nalaz u tabu IOTA pravila je promijenjen poslije prenosa i nije dovršen. Dovršite ga tamo, ili unesite podatke ručno.', reAdnex: 'Prenesi novi nalaz', ownAdnex: 'Unosim ručno', solNeed: k => `obilježje ${k} znači da postoji solidni dio, pa on ne može biti 0 mm`,
     age: 'Dob', caLbl: 'CA-125 (opciono)', solLbl: 'Najveći solidni dio', solHint: 'Najveći promjer najvećeg solidnog dijela; 0 ako ga nema. Papilarna projekcija je solidni dio.', papLbl: 'Broj papilarnih projekcija', loc: 'Više od 10 lokula', sha: 'Akustične sjene', asc: 'Ascites (tečnost izvan Douglasovog prostora)',
     ocLbl: 'Ustanova u kojoj se radi pregled', oc1: 'Onkološki centar', oc0: 'Druga ustanova', ocHint: 'Onkološki centar je tercijarna ustanova s posebnim odjelom za ginekološku onkologiju.',
     lim: { age: 'dob (14–100)', ca: 'CA-125 (1–50000)', d: 'najveći promjer (5–500 mm)', sol: 'solidni dio (0–500 mm)' }, bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`, noSep: s => `${s}, hiljade pišite bez tačke, npr. 1250`, solBig: 'solidni dio je veći od lezije', papSol: 'papilarna projekcija je solidni dio visine najmanje 3 mm, pa i najveći solidni dio mora biti najmanje 3 mm',
@@ -619,7 +636,7 @@ const T = {
     bdBig: 'The lesion is 100 mm or larger, so the descriptors do not apply.', bdPost: 'The first two descriptors apply only before menopause.',
     srT: '2. Simple Rules', srHint: 'Mark every feature you see.', srLock: 'Locked until the descriptors are answered. “No description fits”, or a lesion of 100 mm or more, unlocks them.', srSkip: 'Not needed, because a benign descriptor fits.', gB: 'Benign features', gM: 'Malignant features', none: 'None of these features',
     sr: { B1: 'Unilocular cyst', B2: 'Largest solid component smaller than 7 mm', B3: 'Acoustic shadows', B4: 'Smooth multilocular lesion smaller than 100 mm', B5: 'No blood flow on color Doppler (color score 1)', M1: 'Irregular solid lesion', M2: 'Ascites', M3: 'At least 4 papillary projections', M4: 'Irregular multilocular-solid lesion, 100 mm or larger', M5: 'Very strong blood flow (color score 4)' },
-    emp: { bd: 'Choose the descriptor that fits, or “No description fits”.', meno: 'Select the menopausal status: this descriptor applies only before menopause.', d: 'Enter the largest diameter: the descriptors apply only to lesions smaller than 100 mm.', dSr: 'Enter the largest diameter: features B4 and M4 depend on the 100 mm limit.', sr: 'Mark the features you see, or “None of these features”.', adnex: 'Enter age, largest lesion diameter, largest solid component and type of center.' },
+    emp: { bd: 'Choose the descriptor that fits, or “No description fits”.', meno: 'Select the menopausal status: this descriptor applies only before menopause.', d: 'Enter the largest diameter: the descriptors apply only to lesions smaller than 100 mm.', dSr: 'Enter the largest diameter: features B4 and M4 depend on the 100 mm limit.', sr: 'Mark the features you see, or “None of these features”.', adnex: 'Enter age, largest lesion diameter, largest solid component, number of papillary projections and type of center.' },
     clash: (a, b) => `By the IOTA definitions, ${a} and ${b} cannot occur in the same lesion. Correct the selection.`,
     bdLbl: k => `Benign descriptor ${k}`, ben: 'Benign', mal: 'Malignant', inc: 'Inconclusive',
     bdSub: (a, k) => `Malignant in the study: ${a} for descriptor ${k}, 0.7% for all four together.`, bdDef: 'Simple Rules and ADNEX are not needed. Follow-up or surgery according to symptoms and local protocol.', bd4: 'IOTA treats all four descriptors as a risk below 1%. For the fourth it was somewhat higher in the study.',
@@ -627,7 +644,8 @@ const T = {
     grp: ['Very low risk', 'Low risk', 'Intermediate risk', 'Elevated risk', 'Very high risk'],
     thF: 'Finding', thM: 'Malignant', rows: ['No M, more than two B', 'No M, two B or only B1', 'No M, one B other than B1', 'None, equal B and M, or more B', 'More M than B'], srSrc: 'Share of malignant masses in a study of 4848 operated patients (Timmerman 2016).',
     nx: { low: 'Follow-up or surgery according to symptoms and local protocol.', mid: 'The rules say benign, but 8.3% of masses with this finding were malignant in the study. Calculate ADNEX or ask for an expert ultrasound.', inc: 'The rules give no answer. Calculate ADNEX or ask for an expert ultrasound.', high: 'Refer to a gynecologic oncologist. ADNEX can help estimate the type of tumor.' },
-    toAdnex: 'Calculate ADNEX', yes: 'yes', no: 'no', car: s => `Transferred from the IOTA rules: ${s}. Check it and fill in the rest.`, carN: { d: 'diameter', sha: 'acoustic shadows', asc: 'ascites', sol: 'solid component 0 mm', pap: 'papillary projections > 3' },
+    toAdnex: 'Calculate ADNEX', car: s => `Transferred from the IOTA rules: ${s}.`, carNot: s => `Not marked, so counted as absent: ${s}. Mark it if present.`, carAsk: s => `Enter: ${s}.`, carN: { d: 'diameter', sha: 'acoustic shadows', asc: 'ascites', sol0: 'solid component 0 mm', pap0: 'no papillary projections', pap4: 'papillary projections > 3', sol: 'largest solid component', pap: 'number of papillary projections', loc: 'more than 10 locules' },
+    stale: 'The finding on the IOTA rules tab was changed after the transfer. No result is shown until you transfer the new finding or enter the data by hand.', staleNo: 'The finding on the IOTA rules tab was changed after the transfer and is not complete. Complete it there, or enter the data by hand.', reAdnex: 'Transfer the new finding', ownAdnex: 'Enter by hand', solNeed: k => `feature ${k} means that there is a solid component, so it cannot be 0 mm`,
     age: 'Age', caLbl: 'CA-125 (optional)', solLbl: 'Largest solid component', solHint: 'Largest diameter of the largest solid component; 0 if there is none. A papillary projection is a solid component.', papLbl: 'Number of papillary projections', loc: 'More than 10 locules', sha: 'Acoustic shadows', asc: 'Ascites (fluid outside the pouch of Douglas)',
     ocLbl: 'Center where the scan is done', oc1: 'Oncology center', oc0: 'Other hospital', ocHint: 'An oncology center is a tertiary referral center with a specific gynecologic oncology unit.',
     lim: { age: 'age (14–100)', ca: 'CA-125 (1–50000)', d: 'largest diameter (5–500 mm)', sol: 'solid component (0–500 mm)' }, bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`, noSep: s => `${s}, write thousands without a comma, e.g. 1250`, solBig: 'the solid component is larger than the lesion', papSol: 'a papillary projection is a solid component at least 3 mm high, so the largest solid component must be at least 3 mm',
@@ -771,34 +789,61 @@ const calcIota = n => {
   $('send').hidden = false;
   return '';
 };
-/* Take over what the IOTA tab already answers; a unilocular mass, or a smooth multilocular one without B2, has no solid part */
+/* Take over what the IOTA tab already answers; a unilocular mass, or a smooth multilocular one without B2, has no solid part.
+   carried.key remembers the findings that were transferred: when they change, ADNEX gives no result until the transfer is repeated.
+   carried.own lists the fields that the user has changed since, so that they are not taken for transferred ones. */
+const findings = () => { const d = diam(); return S.bd > 0 ? ['B1'] : S.bd === 0 ? [...S.f].filter(k => AM.srOk(k, d)).sort() : []; };
+const iotaKey = () => [S.bd, S.none, ...findings()].join();
+const iotaDone = () => { const f = findings(); return S.bd > 0 || S.bd === 0 && (f.length > 0 || S.none) && !AM.CLASH.some(([a, b]) => f.includes(a) && f.includes(b)); };
+const isStale = () => !!carried && carried.key !== iotaKey();
+const setPap = v => document.querySelectorAll('input[name=pap]').forEach(el => { el.checked = v !== null && +el.value === v; });
 const toAdnex = () => {
-  const f = [...S.f], d = diam(), cystic = f.includes('B1') || f.includes('B4'), noSolid = cystic && !f.includes('B2');
-  carried = { d: d !== null, sha: f.includes('B3'), asc: f.includes('M2'), sol: noSolid, pap: f.includes('M3') };
-  $('sha').checked = carried.sha; $('asc').checked = carried.asc;
-  if (noSolid) $('sol').value = '0';
-  if (f.includes('B1')) $('loc').checked = false;
-  if (cystic || carried.pap) document.querySelector(`input[name=pap][value="${carried.pap ? 4 : 0}"]`).checked = true;
+  const f = findings(), d = diam(), same = !!carried && !isStale(), again = !!carried && !same, cystic = f.includes('B1') || f.includes('B4');
+  const solid = ['M1', 'M4'].find(k => f.includes(k)) || '', noSolid = cystic && !f.includes('B2'), sol = read('sol');
+  $('sha').checked = f.includes('B3') || S.bd === 2; $('asc').checked = f.includes('M2');
+  /* values that belonged to the earlier finding do not stay behind the new one; an own measurement is kept only for the same finding */
+  if (noSolid) $('sol').value = '0'; else if (again || solid && sol === 0) $('sol').value = '';
+  if (f.includes('M3')) setPap(4); else if (cystic) setPap(0); else if (!same) setPap(null);
+  if (f.includes('B1') || again) $('loc').checked = false;
+  carried = { key: iotaKey(), d: d !== null, sol0: noSolid, solid, pap: f.includes('M3') ? 4 : cystic ? 0 : null, loc: !f.includes('B1'), own: new Set() };
   select(1, true);
   const y = $('tabsScroll').getBoundingClientRect().top + scrollY - 16;
   if (y < scrollY) scrollTo({ top: y });
 };
+/* Leave the IOTA findings aside: what they had filled in is emptied, own entries stay */
+const ownEntry = () => {
+  const own = carried.own;
+  if (carried.sol0 && !own.has('sol')) $('sol').value = '';
+  if (carried.pap !== null && !own.has('pap')) setPap(null);
+  ['sha', 'asc'].forEach(k => { if (!own.has(k)) $(k).checked = false; });
+  carried = null; calc();
+};
 
 /* ---------- ADNEX tab ---------- */
 const paintCarried = () => {
-  const L = tx(), c = carried, N = L.carN;
-  setTxt('carried', c ? L.car([c.d ? N.d : '', `${N.sha} ${c.sha ? L.yes : L.no}`, `${N.asc} ${c.asc ? L.yes : L.no}`, c.sol ? N.sol : '', c.pap ? N.pap : ''].filter(Boolean).join(', ')) : '');
-  $('carried').hidden = !c;
+  const L = tx(), c = carried, N = L.carN, stale = isStale(), ls = a => a.filter(Boolean).join(', ');
+  let t = '';
+  if (c && stale) t = iotaDone() ? L.stale : L.staleNo;
+  else if (c) {
+    const sha = $('sha').checked, asc = $('asc').checked, yes = ls([c.d && N.d, sha && !c.own.has('sha') && N.sha, asc && !c.own.has('asc') && N.asc, c.sol0 && !c.own.has('sol') && N.sol0, !c.own.has('pap') && (c.pap === 4 ? N.pap4 : c.pap === 0 ? N.pap0 : '')]);
+    const no = ls([!sha && !c.own.has('sha') && N.sha, !asc && !c.own.has('asc') && N.asc, c.loc && !$('loc').checked && !c.own.has('loc') && N.loc]), ask = ls([read('sol') === null && N.sol, radio('pap') === null && N.pap]);
+    t = [yes && L.car(yes), no && L.carNot(no), ask && L.carAsk(ask)].filter(Boolean).join(' ');
+  }
+  setTxt('carried', t); $('carried').hidden = !t; $('carried').classList.toggle('warn', stale);
+  $('again').hidden = !stale; $('reAdnex').hidden = !iotaDone();
 };
 let shownModel = '';
 const calcAdnex = n => {
-  const L = tx(), bad = [], q = { age: get('age', 'age', bad), ca: get('ca', 'ca', bad), d: get('dA', 'd', bad), sol: get('sol', 'sol', bad), pap: +radio('pap'), loc: $('loc').checked, sha: $('sha').checked, asc: $('asc').checked }, oc = radio('oc');
+  const L = tx(), bad = [], q = { age: get('age', 'age', bad), ca: get('ca', 'ca', bad), d: get('dA', 'd', bad), sol: get('sol', 'sol', bad), pap: radio('pap') === null ? null : +radio('pap'), loc: $('loc').checked, sha: $('sha').checked, asc: $('asc').checked }, oc = radio('oc');
   if (q.d !== null && q.sol !== null && q.sol > q.d) bad.push(L.solBig);
   if (q.pap > 0 && q.sol !== null && q.sol < 3) bad.push(L.papSol);
+  if (carried && carried.solid && q.sol === 0 && !(q.pap > 0)) bad.push(L.solNeed(carried.solid));
   const model = q.ca === null ? 'noCa' : 'ca'; if (model !== shownModel) paintCoef(model);
   n.nCert = L.certS;
+  /* the findings behind the transferred values have changed */
+  if (isStale()) return iotaDone() ? L.stale : L.staleNo;
   if (bad.length) { n.nBad = L.bad(bad.join('; ')); return L.emp.adnex; }
-  if (q.age === null || q.d === null || q.sol === null || oc === null) return L.emp.adnex;
+  if (q.age === null || q.d === null || q.sol === null || q.pap === null || oc === null) return L.emp.adnex;
   q.oc = oc === '1';
   /* the threshold is read from the rounded value on screen, so 10.0 % is never "below 10 %" */
   const p = AM.adnex(q), total = 1 - p[0], r1 = x => Math.round(x * 1000) / 1000, hi = r1(total) >= 0.1;
@@ -894,11 +939,14 @@ $('panel').addEventListener('input', e => {
   if (el.id === 'srNone') { S.none = el.checked; if (S.none) { S.f.clear(); document.querySelectorAll('#sr input[data-f]').forEach(x => { x.checked = false; }); } }
   if (el.name === 'bd') S.bd = +el.value;
   /* one diameter, two fields */
+  if (carried) { const k = el.name === 'pap' ? 'pap' : el.id; if (['sol', 'pap', 'loc', 'sha', 'asc'].includes(k)) carried.own.add(k); }
   if (el.id === 'dI') $('dA').value = el.value; else if (el.id === 'dA') $('dI').value = el.value;
   calc();
 });
 $('panel').addEventListener('change', e => { if (['dI', 'dA'].includes(e.target.id) || e.target.name === 'meno') { prune(); calc(); } });
 $('toAdnex').addEventListener('click', toAdnex);
+$('reAdnex').addEventListener('click', toAdnex);
+$('ownAdnex').addEventListener('click', ownEntry);
 
 /* ---------- Language ---------- */
 const BH_ZONES = ['Europe/Sarajevo', 'Europe/Zagreb', 'Europe/Belgrade', 'Europe/Podgorica'];
@@ -932,6 +980,30 @@ applyLang();
 select(Math.max(0, hashTab()), false, true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=oc]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (S.bd !== null || S.f.size > 0 || S.none || !!carried) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    S.bd = null; S.f.clear(); S.none = false; carried = null;
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

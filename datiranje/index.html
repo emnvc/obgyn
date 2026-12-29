@@ -239,6 +239,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 .to-pe:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.to-pe:hover{border-color:var(--ink)}}
 @media (prefers-reduced-motion:reduce){.to-pe:active{transform:none}}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -290,7 +299,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Datiranje trudnoće</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Datiranje trudnoće</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -389,6 +398,7 @@ footer .notice{margin:0 0 16px}
       <section class="result enter d4" aria-live="polite">
         <h2 data-i="result">Rezultat</h2>
         <div id="filled">
+          <p class="hint warn" id="hcAlert" style="margin-bottom:14px" hidden></p>
           <div class="now">
             <span class="lbl" data-i="gaToday">Gestacijska dob danas</span>
             <strong><span id="gaNow">9+0</span> <small data-i="wd">sedm.+dana</small></strong>
@@ -516,7 +526,7 @@ const T = {
     fTitle: 'Formula', rTitle: 'Reference',
     twins: 'Blizanci: koriste se iste formule. Kod spontane trudnoće termin se određuje po većem CRL, kod IVF po datumu transfera.',
     wdN: ['nedjelja','ponedjeljak','utorak','srijeda','četvrtak','petak','subota'], triN: ['prvo','drugo','treće'], emp: ['Unesite prvi dan zadnje menstruacije i dužinu ciklusa (21–45 dana).','Unesite datum.','Unesite datum transfera.','Unesite datum pregleda i CRL.','Unesite datum pregleda i HC.'],
-    fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm koristite Robinson & Fleming.',
+    fut: 'Datum je kasnije od današnjeg, trudnoća prema ovome još nije počela. Provjerite unos.', post: 'Prema ovom unosu trudnoća je iznad 42+0 sedmica. Provjerite datum.', hcWarn: 'Procijenjena dob je iznad 24 sedmice, pa je greška procjene veća (preko ±2 sedmice u III tromjesečju). Termin uzmite s oprezom.', hcDiff: (a, b) => `Mjere se ne slažu: samo HC odgovara dobi ${a}, a HC i FL zajedno ${b}. Provjerite HC i FL prije upotrebe termina.`, hcOver: g => `Prema ovim mjerama dob na dan pregleda je ${g}, što je iznad 42+0. Provjerite mjere prije upotrebe termina.`, igLow: 'INTERGROWTH-21st jednačina je izvedena za CRL 15–95 mm. Ispod 15 mm koristite Robinson & Fleming.',
     hcLim: (a, b) => `HC se unosi u mm, za ovu formulu od ${a} do ${b}.`, flLim: 'FL se unosi u mm, od 7 do 85.', chk: 'Rezultat nije prikazan. Provjerite unos.', dph: 'dd.mm.gggg', dflt: 'Datum',
     hcPh: 'npr. 175', flPh: 'npr. 34',
     acc_: ['najmanje precizna', 'precizna uz potvrđenu ovulaciju', 'najpreciznija', '±5–7 dana', '±7–10 dana', '±10–14 dana', '±21–30 dana'],
@@ -552,7 +562,7 @@ const T = {
     fTitle: 'Formula', rTitle: 'References',
     twins: 'Twins: the same formulas apply. In spontaneous pregnancies date by the larger CRL, after IVF by the transfer date.',
     wdN: ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], triN: ['first','second','third'], emp: ['Enter the first day of the last period and the cycle length (21–45 days).','Enter the date.','Enter the transfer date.','Enter the scan date and CRL.','Enter the scan date and HC.'],
-    fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm use Robinson & Fleming.',
+    fut: 'The date is later than today, so by this entry the pregnancy has not started yet. Check the input.', post: 'By this entry the pregnancy is beyond 42+0 weeks. Check the date.', hcWarn: 'The estimated age is above 24 weeks, so the error is larger (over ±2 weeks in the third trimester). Use the due date with caution.', hcDiff: (a, b) => `The measurements do not agree: HC alone gives ${a}, HC and FL together give ${b}. Check HC and FL before using the due date.`, hcOver: g => `By these measurements the age on the day of the scan is ${g}, which is beyond 42+0. Check the measurements before using the due date.`, igLow: 'The INTERGROWTH-21st equation was derived for CRL 15–95 mm. Below 15 mm use Robinson & Fleming.',
     hcLim: (a, b) => `HC is entered in mm, for this formula from ${a} to ${b}.`, flLim: 'FL is entered in mm, from 7 to 85.', chk: 'No result is shown. Check the input.', dph: 'dd.mm.yyyy', dflt: 'Date',
     hcPh: 'e.g. 175', flPh: 'e.g. 34',
     acc_: ['least precise', 'precise with confirmed ovulation', 'most precise', '±5–7 days', '±7–10 days', '±10–14 days', '±21–30 days'],
@@ -699,6 +709,17 @@ const hcLim = () => $('hc-had').checked ? [70, 360] : [85, 330];
 const FL_LIM = [7, 85];
 /* Each method returns the equivalent first day of the last period (in days) or null; GA from a scan is rounded to whole days, Robinson CRL is cut to completed days as in the FMF calculator */
 const fromScan = (scan, ga) => scan === null || !isFinite(ga) ? null : scan - Math.round(ga);
+/* Age in days from HC, or from HC and FL */
+const hcGa = (hc, fl) => {
+  if ($('hc-had').checked) {
+    /* Hadlock 1984, Table 1: menstrual age in weeks, HC and FL in cm */
+    const H = hc / 10, F = fl / 10;
+    return 7 * (fl ? 11.19 + 0.070 * H * F + 0.263 * H : 8.96 + 0.540 * H + 0.0003 * H ** 3);
+  }
+  /* INTERGROWTH-21st, Papageorghiou 2016, Table 2: GA in days, HC and FL in mm */
+  const lh = Math.log(hc);
+  return Math.exp(fl ? 0.03243 * lh * lh + 0.001644 * fl * lh + 3.813 : 0.05970 * lh * lh + 0.000000006409 * hc ** 3 + 3.3258);
+};
 const METHOD = {
   lmp: () => { const l = toDay($('lmp-date').value), c = num('lmp-cycle'); return l === null || !c || c < 21 || c > 45 ? null : l + (Math.round(c) - 28); },
   conc: () => { const d = toDay($('conc-date').value); return d === null ? null : d - 14; },
@@ -711,17 +732,7 @@ const METHOD = {
   },
   hc: () => {
     const hc = num('hc-mm'), fl = num('fl-mm'); if (hc === null || !inLim(hc, hcLim()) || (fl !== null && !inLim(fl, FL_LIM))) return null;
-    let ga;
-    if ($('hc-had').checked) {
-      /* Hadlock 1984, Table 1: menstrual age in weeks, HC and FL in cm */
-      const H = hc / 10, F = fl / 10;
-      ga = 7 * (fl ? 11.19 + 0.070 * H * F + 0.263 * H : 8.96 + 0.540 * H + 0.0003 * H ** 3);
-    } else {
-      /* INTERGROWTH-21st, Papageorghiou 2016, Table 2: GA in days, HC and FL in mm */
-      const lh = Math.log(hc);
-      ga = Math.exp(fl ? 0.03243 * lh * lh + 0.001644 * fl * lh + 3.813 : 0.05970 * lh * lh + 0.000000006409 * hc ** 3 + 3.3258);
-    }
-    return fromScan(toDay($('hc-date').value), ga);
+    return fromScan(toDay($('hc-date').value), hcGa(hc, fl));
   }
 };
 const calc = () => {
@@ -737,6 +748,10 @@ const calc = () => {
   $('hcHint').textContent = hcMsg || tx.hcHint;
   $('hcHint').classList.toggle('warn', !!hcMsg);
   const ok = lmp !== null;
+  /* second trimester: HC and FL more than 3 weeks apart, or an age beyond 42+0 on the day of the scan. The entry is not corrected, only questioned */
+  const g1 = t.id === 'hc' && ok ? Math.round(hcGa(hc, null)) : 0, g2 = t.id === 'hc' && ok ? hd - lmp : 0;
+  const hcAlert = [Math.abs(g1 - g2) > 21 ? tx.hcDiff(wk(g1), wk(g2)) : '', g2 > 294 ? tx.hcOver(wk(g2)) : ''].filter(Boolean).join(' ');
+  $('hcAlert').textContent = hcAlert; $('hcAlert').hidden = !hcAlert;
   /* ACOG 700: second-trimester accuracy by gestational age on the day of the scan (from 22+0 and from 28+0) */
   const sg = t.id === 'hc' && ok ? hd - lmp : 0;
   $('acc').textContent = tx.acc_[sg >= 196 ? 6 : sg >= 154 ? 5 : t.acc];
@@ -764,7 +779,7 @@ document.querySelectorAll('.panel input').forEach(el => { el.addEventListener('i
 onDate.addEventListener('change', calc);
 /* scan dates default to today */
 const iso = d => new Date(d * DAY).toISOString().slice(0, 10);
-['crl-date', 'hc-date'].forEach(id => { if (!$(id).value) $(id).value = iso(todayDay()); });
+['crl-date', 'hc-date'].forEach(id => { $(id).defaultValue = iso(todayDay()); if (!$(id).value) $(id).value = iso(todayDay()); });
 dateFields.forEach(f => f());
 
 const select = (i, focus, instant) => {
@@ -827,6 +842,31 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 const ro = new ResizeObserver(() => placeInk(true)); ro.observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=crlf],[name=hcf]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('.panel input,#on-date')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (false) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    dateFields.forEach(f => f()); document.querySelectorAll('.dtxt').forEach(el => el.classList.remove('bad'));
+    $('unsureNote').hidden = true; $('pickDate').textContent = T[lang].pickLbl;
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

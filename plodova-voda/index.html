@@ -244,6 +244,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -295,7 +304,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Plodova voda</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Plodova voda</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <div class="tabs-scroll enter d2" id="tabsScroll">
       <div class="tabs" id="tabs">
@@ -314,20 +323,26 @@ footer .notice{margin:0 0 16px}
               <label class="in"><input type="text" id="ga-d" inputmode="numeric" maxlength="1" aria-label="Dani"><i data-i="dd">dana</i></label>
             </div>
           </fieldset>
+          <fieldset class="f"><legend data-i="unitLbl">Jedinica u kojoj upisujete</legend>
+            <div class="seg">
+              <label><input type="radio" name="unit" id="u-cm" checked><span>cm</span></label>
+              <label><input type="radio" name="unit" id="u-mm"><span>mm</span></label>
+            </div>
+          </fieldset>
 
           <!-- AFI -->
           <div class="sub fields" id="s-afi">
             <label class="check"><input type="checkbox" id="afi-only"><span data-i="sumOnly">Unosim samo zbir (AFI)</span></label>
             <div id="afi-q" class="fields">
               <div class="quad">
-                <label class="f"><span data-i="q1">Q1 desno gore</span><span class="in"><input type="text" id="q1" inputmode="decimal"><i>cm</i></span></label>
-                <label class="f"><span data-i="q2">Q2 lijevo gore</span><span class="in"><input type="text" id="q2" inputmode="decimal"><i>cm</i></span></label>
-                <label class="f"><span data-i="q3">Q3 lijevo dolje</span><span class="in"><input type="text" id="q3" inputmode="decimal"><i>cm</i></span></label>
-                <label class="f"><span data-i="q4">Q4 desno dolje</span><span class="in"><input type="text" id="q4" inputmode="decimal"><i>cm</i></span></label>
+                <label class="f"><span data-i="q1">Q1 desno gore</span><span class="in"><input type="text" id="q1" inputmode="decimal"><i class="u">cm</i></span></label>
+                <label class="f"><span data-i="q2">Q2 lijevo gore</span><span class="in"><input type="text" id="q2" inputmode="decimal"><i class="u">cm</i></span></label>
+                <label class="f"><span data-i="q3">Q3 lijevo dolje</span><span class="in"><input type="text" id="q3" inputmode="decimal"><i class="u">cm</i></span></label>
+                <label class="f"><span data-i="q4">Q4 desno dolje</span><span class="in"><input type="text" id="q4" inputmode="decimal"><i class="u">cm</i></span></label>
               </div>
               <div class="sum"><span data-i="sum">Zbir (AFI)</span><b id="sumV">13,6 cm</b></div>
             </div>
-            <label class="f" id="afi-one" hidden><span>AFI</span><span class="in"><input type="text" id="afi" inputmode="decimal" placeholder="npr. 12,5"><i>cm</i></span></label>
+            <label class="f" id="afi-one" hidden><span>AFI</span><span class="in"><input type="text" id="afi" inputmode="decimal" placeholder="npr. 12,5"><i class="u">cm</i></span></label>
             <fieldset class="f"><legend data-i="chart">Percentilne vrijednosti</legend>
               <div class="seg">
                 <label><input type="radio" name="afiref" id="ref-owen" checked><span>Owen 2019 (NICHD)</span></label>
@@ -338,7 +353,7 @@ footer .notice{margin:0 0 16px}
 
           <!-- DVP -->
           <div class="sub fields" id="s-dvp" hidden>
-            <label class="f"><span data-i="dvpLbl">Najdublji vertikalni džep (DVP)</span><span class="in"><input type="text" id="dvp" inputmode="decimal"><i>cm</i></span></label>
+            <label class="f"><span data-i="dvpLbl">Najdublji vertikalni džep (DVP)</span><span class="in"><input type="text" id="dvp" inputmode="decimal"><i class="u">cm</i></span></label>
           </div>
 
           <!-- Twins -->
@@ -351,18 +366,19 @@ footer .notice{margin:0 0 16px}
               </div>
             </fieldset>
             <div class="row2">
-              <label class="f"><span id="twALbl" data-i="twA">DVP blizanac A</span><span class="in"><input type="text" id="tw-a" inputmode="decimal"><i>cm</i></span></label>
-              <label class="f" id="twBBox"><span data-i="twB">DVP blizanac B</span><span class="in"><input type="text" id="tw-b" inputmode="decimal"><i>cm</i></span></label>
+              <label class="f"><span id="twALbl" data-i="twA">DVP blizanac A</span><span class="in"><input type="text" id="tw-a" inputmode="decimal"><i class="u">cm</i></span></label>
+              <label class="f" id="twBBox"><span data-i="twB">DVP blizanac B</span><span class="in"><input type="text" id="tw-b" inputmode="decimal"><i class="u">cm</i></span></label>
             </div>
             <p class="hint" id="mcmaHint" data-i="mcmaHint" hidden>MCMA: jedna zajednička amnionska vreća, unosi se jedan DVP.</p>
           </div>
 
-          <p class="hint" data-i="unitHint">Vrijednosti u cm, decimalni zarez ili tačka.</p>
+          <p class="hint" data-i="unitHint">Jedinica važi za sva polja, a rezultat je uvijek u cm. Decimalni zarez ili tačka.</p>
         </div>
       </section>
 
       <section class="result enter d4" aria-live="polite">
         <h2 data-i="result">Rezultat</h2>
+        <p class="hint warn" id="nMm" style="margin-bottom:14px" hidden></p>
         <div id="filled">
           <!-- singleton -->
           <div id="single">
@@ -401,7 +417,6 @@ footer .notice{margin:0 0 16px}
             <p class="flag" id="ttts" hidden><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="flagIco"></svg><span id="tttsTxt"></span></p>
           </div>
           <div class="rnotes">
-            <p class="hint warn" id="nMm" hidden></p>
             <p class="hint warn" id="nGa" hidden></p>
             <p class="hint" id="nPct" hidden></p>
             <p class="hint" id="nClin" hidden></p>
@@ -530,10 +545,10 @@ const T = {
     chart: 'Percentilne vrijednosti', dvpLbl: 'Najdublji vertikalni džep (DVP)', chor: 'Horionicitet',
     twA: 'DVP blizanac A', twB: 'DVP blizanac B', twOne: 'DVP (zajednička vreća)', mcmaHint: 'MCMA: jedna zajednička amnionska vreća, unosi se jedan DVP.',
     ctxLbl: 'Klinički kontekst',
-    unitHint: 'Vrijednosti u cm, decimalni zarez ili tačka.',
+    unitLbl: 'Jedinica u kojoj upisujete', unitHint: 'Jedinica važi za sva polja, a rezultat je uvijek u cm. Decimalni zarez ili tačka.',
     result: 'Rezultat', catLbl: 'Kategorija', l50: '50. p', l595: '5. i 95. p', lband: 'raspon 5–95. p',
     twANm: 'Blizanac A', twBNm: 'Blizanac B', sacNm: 'Zajednička vreća',
-    fTitle: 'Formula', rTitle: 'Reference', ph: 'npr. 12,5',
+    fTitle: 'Formula', rTitle: 'Reference', ph: 'npr. 12,5', phMm: 'npr. 125',
     how: 'Mjerenje: sonda okomito na pod (sagitalno), bez pritiska; džep bez pupčanika i ekstremiteta, širine najmanje 1 cm. AFI: zbir najdubljih džepova u četiri kvadranta podijeljena pupkom i linea nigra.',
     dec: ',', at: 'za', p: n => `${n}. p`,
     curve: s => `Percentilna krivulja, ${s} (cm prema sedmicama)`,
@@ -545,7 +560,9 @@ const T = {
     ttts: 'Ispunjen kriterij razlike u plodovoj vodi kao kod TTTS; uputiti u fetalni centar.',
     mcdaOne: 'MCDA s odstupanjem plodove vode bez punog kriterija razlike: kraća kontrola, procjena rasta, Dopplera i mokraćnih mjehura.',
     dcdaDisc: 'Kod DCDA ovaj nalaz nije TTTS (nema zajedničke posteljice); procijeniti rast, anomalije i infekciju.',
-    mm: v => `Vrijednost je izgledala kao mm, preračunato u cm (${v}). Provjerite unos.`,
+    uHigh: v => `Provjerite jedinicu: ${v} je neuobičajeno velika vrijednost. Ako ste upisali milimetre, izaberite mm.`, uMax: v => `Provjerite jedinicu: ${v} nije moguća vrijednost, pa rezultata nema. Ako ste upisali milimetre, izaberite mm.`,
+    uLow: v => `Provjerite jedinicu: izabrani su milimetri, pa je upisano samo ${v}. Ako ste upisali centimetre, izaberite cm.`,
+    trad: 'Tradicionalni kriterij za TTTS (jedna vreća ≤ 2 cm, druga ≥ 8 cm; SMFM #72) je ispunjen, a evropski prag od 10 cm poslije 20+0 nije. Uputiti u fetalni centar.', twTrad: 'Ispunjen tradicionalni kriterij za TTTS',
     gaLow: 'Ispod 16+0 količina plodove vode se procjenjuje subjektivno; percentilne krivulje počinju od 15. sedmice.',
     gaHigh: 'Gestacijska dob je iznad 42+0. Provjerite unos.', gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.',
     pctOut: r => `Za ovu gestacijsku dob nema percentila (${r}). Prikazana je samo kategorija.`, pctNoGa: 'Unesite gestacijsku dob za percentil.',
@@ -563,7 +580,7 @@ const T = {
       afi: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti za gestacijsku dob (sedmice + dani/7). Owen 2019: 15+0 do 40+6, kombinovana populacija.'],
       afiM: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti, 16+0 do 42+6. Iz Moore & Cayle (Tabela VI) koriste se 5., 50. i 95. percentil.'],
       dvp: ['DVP = najdublji vertikalni džep  (cm)', 'Percentil: linearna interpolacija između sedmičnih vrijednosti (Owen 2019, 15+0 do 40+6, kombinovana populacija).'],
-      tw: ['DVP u svakoj vreći (cm):  < 2 oligo · ≥ 8 poli', 'MCDA, kriterij razlike kao kod TTTS: jedna vreća ≤ 2 cm, druga ≥ 8 cm prije 20+0 ili ≥ 10 cm od 20+0 (evropski kriterij). Quintero stadij se ovdje ne određuje. Kod MCDA ultrazvuk svake 2 sedmice od 16. sedmice.']
+      tw: ['DVP u svakoj vreći (cm):  < 2 oligo · ≥ 8 poli', 'MCDA, kriterij razlike kao kod TTTS: jedna vreća ≤ 2 cm, druga ≥ 8 cm do 20+0 ili ≥ 10 cm od 20+1 (evropski kriterij, ISUOG). Tradicionalni kriterij je ≥ 8 cm u svakoj dobi (SMFM #72), pa se od 20+1 navodi posebno. Quintero stadij se ovdje ne određuje. Kod MCDA ultrazvuk svake 2 sedmice od 16. sedmice.']
     },
     catsAfi: [['≤ 5', 'oligohidramnion'], ['5,1–8', 'granično nisko (napomena)'], ['8,1–23,9', 'normalno'], ['24–29,9', 'blagi polihidramnion'], ['30–34,9', 'umjereni'], ['≥ 35', 'teški']],
     catsDvp: [['< 1', 'anhidramnion / teški oligohidramnion'], ['< 2', 'oligohidramnion'], ['2–7,9', 'normalno'], ['8–11,9', 'blagi polihidramnion'], ['12–15,9', 'umjereni'], ['≥ 16', 'teški']],
@@ -577,10 +594,10 @@ const T = {
     chart: 'Percentile values', dvpLbl: 'Deepest vertical pocket (DVP)', chor: 'Chorionicity',
     twA: 'DVP twin A', twB: 'DVP twin B', twOne: 'DVP (shared sac)', mcmaHint: 'MCMA: one shared amniotic sac, enter one DVP.',
     ctxLbl: 'Clinical context',
-    unitHint: 'Values in cm, decimal comma or point.',
+    unitLbl: 'Unit you are typing in', unitHint: 'The unit applies to all fields, the result is always in cm. Decimal comma or point.',
     result: 'Result', catLbl: 'Category', l50: '50th p', l595: '5th and 95th p', lband: '5th–95th p range',
     twANm: 'Twin A', twBNm: 'Twin B', sacNm: 'Shared sac',
-    fTitle: 'Formula', rTitle: 'References', ph: 'e.g. 12.5',
+    fTitle: 'Formula', rTitle: 'References', ph: 'e.g. 12.5', phMm: 'e.g. 125',
     how: 'Measuring: probe perpendicular to the floor (sagittal), no pressure; a pocket free of cord and limbs, at least 1 cm wide. AFI: sum of the deepest pockets in four quadrants divided by the umbilicus and linea nigra.',
     dec: '.', at: 'at', p: n => `${n}${({ 3: 'rd' })[n] || 'th'} p`,
     curve: s => `Percentile curve, ${s} (cm by week)`,
@@ -592,7 +609,9 @@ const T = {
     ttts: 'The amniotic fluid discordance criterion of TTTS is met; refer to a fetal medicine centre.',
     mcdaOne: 'MCDA with abnormal fluid that does not meet the full discordance criterion: shorter follow-up, assess growth, Doppler and bladders.',
     dcdaDisc: 'In DCDA this is not TTTS (no shared placenta); assess growth, anomalies and infection.',
-    mm: v => `The value looked like mm and was converted to cm (${v}). Check the input.`,
+    uHigh: v => `Check the unit: ${v} is an unusually large value. If you typed millimetres, choose mm.`, uMax: v => `Check the unit: ${v} is not a possible value, so there is no result. If you typed millimetres, choose mm.`,
+    uLow: v => `Check the unit: millimetres are chosen, so the entry is only ${v}. If you typed centimetres, choose cm.`,
+    trad: 'The traditional criterion for TTTS (one sac ≤ 2 cm, the other ≥ 8 cm; SMFM #72) is met, but the European cut-off of 10 cm after 20+0 is not. Refer to a fetal medicine centre.', twTrad: 'Traditional TTTS criterion met',
     gaLow: 'Below 16+0 amniotic fluid is assessed subjectively; percentile charts start at 15 weeks.',
     gaHigh: 'Gestational age is above 42+0. Check the input.', gaBad: 'Gestational age: weeks 10–44, days 0–6.',
     pctOut: r => `No percentiles for this gestational age (${r}). Only the category is shown.`, pctNoGa: 'Enter gestational age for the percentile.',
@@ -610,7 +629,7 @@ const T = {
       afi: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentile: linear interpolation between weekly values for gestational age (weeks + days/7). Owen 2019: 15+0 to 40+6, combined population.'],
       afiM: ['AFI = Q1 + Q2 + Q3 + Q4  (cm)', 'Percentile: linear interpolation between weekly values, 16+0 to 42+6. From Moore & Cayle (Table VI) the 5th, 50th and 95th percentiles are used.'],
       dvp: ['DVP = deepest vertical pocket  (cm)', 'Percentile: linear interpolation between weekly values (Owen 2019, 15+0 to 40+6, combined population).'],
-      tw: ['DVP in each sac (cm):  < 2 oligo · ≥ 8 poly', 'MCDA, TTTS-type discordance: one sac ≤ 2 cm, the other ≥ 8 cm before 20+0 or ≥ 10 cm from 20+0 (European criterion). Quintero staging is not done here. In MCDA scan every 2 weeks from 16 weeks.']
+      tw: ['DVP in each sac (cm):  < 2 oligo · ≥ 8 poly', 'MCDA, TTTS-type discordance: one sac ≤ 2 cm, the other ≥ 8 cm up to 20+0 or ≥ 10 cm from 20+1 (European criterion, ISUOG). The traditional criterion is ≥ 8 cm at any age (SMFM #72), so from 20+1 it is stated separately. Quintero staging is not done here. In MCDA scan every 2 weeks from 16 weeks.']
     },
     catsAfi: [['≤ 5', 'oligohydramnios'], ['5.1–8', 'borderline low (note)'], ['8.1–23.9', 'normal'], ['24–29.9', 'mild polyhydramnios'], ['30–34.9', 'moderate'], ['≥ 35', 'severe']],
     catsDvp: [['< 1', 'anhydramnios / severe oligohydramnios'], ['< 2', 'oligohydramnios'], ['2–7.9', 'normal'], ['8–11.9', 'mild polyhydramnios'], ['12–15.9', 'moderate'], ['≥ 16', 'severe']],
@@ -662,6 +681,14 @@ const read = id => {
 const r1 = v => Math.round(+(v * 10).toFixed(6)) / 10;
 const nf = v => (Math.round(v * 10) / 10).toFixed(1).replace('.', tx().dec);
 const cm = v => `${nf(v)} cm`;
+/* A field in the chosen unit, returned in cm; the unit is never guessed from the size of the number */
+const readCm = id => { const v = read(id); return v !== null && $('u-mm').checked ? v / 10 : v; };
+/* Doubtful size for the unit: [cm above which there is no result, cm from which to ask, cm up to which to ask when mm is chosen] */
+const POCKET = [30, 16, 1], SUM = [60, 35, 3];
+const unitMsg = (vals, [max, hi, lo]) => {
+  const L = tx(), v = vals.filter(x => x !== null && !isNaN(x)), top = Math.max(...v, 0), small = v.filter(x => x > 0 && x < lo);
+  return top > max ? L.uMax(cm(top)) : top >= hi ? L.uHigh(cm(top)) : $('u-mm').checked && small.length ? L.uLow(cm(Math.min(...small))) : '';
+};
 const getGA = () => {
   const w = read('ga-w'), d = read('ga-d');
   if (w === null) return { w: null };
@@ -738,6 +765,7 @@ const drawCurve = (table, moore, w, v, bad) => {
 const setNote = (id, text) => { const el = $(id); if (el.textContent !== text) el.textContent = text; el.hidden = !text; };
 
 /* ---------- Calculation ---------- */
+const q4Max = () => !$('afi-only').checked && ['q1', 'q2', 'q3', 'q4'].some(id => readCm(id) > POCKET[0]);
 const calc = () => {
   const t = TABS[active], L = tx(), ga = getGA();
   let mmMsg = '', gaMsg = ga.bad ? L.gaBad : '', pctMsg = '', clin = '', clin2 = '';
@@ -749,15 +777,16 @@ const calc = () => {
   if (single) {
     let v = null;
     if (t.id === 'afi') {
-      if ($('afi-only').checked) v = read('afi');
+      if ($('afi-only').checked) { v = readCm('afi'); mmMsg = unitMsg([v], SUM); }
       else {
-        const q = ['q1', 'q2', 'q3', 'q4'].map(read);
+        const q = ['q1', 'q2', 'q3', 'q4'].map(readCm);
+        mmMsg = unitMsg(q, POCKET);
         v = q.some(x => x === null) ? null : q.some(isNaN) ? NaN : q.reduce((a, b) => a + b, 0);
       }
-      if (v !== null && v > 60) { v = r1(v / 10); mmMsg = L.mm(cm(v)); }
+      if (v !== null && v > SUM[0]) { mmMsg = L.uMax(cm(v)); v = null; } else if (mmMsg && q4Max()) v = null;
     } else {
-      v = read('dvp');
-      if (v !== null && v > 30) { v = r1(v / 10); mmMsg = L.mm(cm(v)); }
+      v = readCm('dvp'); mmMsg = unitMsg([v], POCKET);
+      if (v > POCKET[0]) v = null;
     }
     if (v !== null) v = r1(v);
     if (t.id === 'afi') $('sumV').textContent = v === null || isNaN(v) || $('afi-only').checked ? '—' : cm(v);
@@ -788,16 +817,18 @@ const calc = () => {
   } else {
     const chor = $('ch-dcda').checked ? 'dcda' : $('ch-mcma').checked ? 'mcma' : 'mcda';
     const one = chor === 'mcma';
-    let a = read('tw-a'), b = one ? 0 : read('tw-b');
-    if (a !== null && a > 30) { a = r1(a / 10); mmMsg = L.mm(cm(a)); }
-    if (!one && b !== null && b > 30) { b = r1(b / 10); mmMsg = L.mm(cm(b)); }
+    let a = readCm('tw-a'), b = one ? 0 : readCm('tw-b');
+    mmMsg = unitMsg([a, b], POCKET);
+    if (a > POCKET[0]) a = null;
+    if (b > POCKET[0]) b = null;
     if (a !== null) a = r1(a);
     if (b !== null) b = r1(b);
     ok = ga.w !== null && a !== null && b !== null && !isNaN(a) && !isNaN(b);
     $('twB').hidden = one;
     $('twANm').textContent = one ? L.sacNm : L.twANm;
     if (ok) {
-      const late = ga.w >= 20, recip = late ? 10 : 8;
+      /* ISUOG 2025: ≥ 10 cm after 20 weeks, so 20+0 still has the 8 cm limit */
+      const late = ga.wk * 7 + ga.d > 140, recip = late ? 10 : 8;
       const ca = catTw(a), cb = catTw(b);
       const paint = (k, v, c) => {
         $(`tw${k}V`).textContent = cm(v);
@@ -808,12 +839,13 @@ const calc = () => {
       };
       paint('A', a, ca); if (!one) paint('B', b, cb);
       const ttts = chor === 'mcda' && ((a <= 2 && b >= recip) || (b <= 2 && a >= recip));
+      const trad = !ttts && chor === 'mcda' && late && ((a <= 2 && b >= 8) || (b <= 2 && a >= 8));
       const abn = [ca !== 1 ? 'A' : '', !one && cb !== 1 ? 'B' : ''].filter(Boolean);
-      $('twCat').textContent = ttts ? L.twTtts : one ? L.twC[ca] : abn.length === 0 ? L.twOk : abn.length === 2 ? L.twBoth : L.twOne1(abn[0]);
+      $('twCat').textContent = ttts ? L.twTtts : trad ? L.twTrad : one ? L.twC[ca] : abn.length === 0 ? L.twOk : abn.length === 2 ? L.twBoth : L.twOne1(abn[0]);
       $('twCat').classList.toggle('bad', ttts || abn.length > 0);
       $('ttts').hidden = !ttts;
       $('tttsTxt').textContent = L.ttts;
-      if (!ttts && chor === 'mcda' && abn.length) clin = L.mcdaOne;
+      if (!ttts && chor === 'mcda' && abn.length) clin = trad ? L.trad : L.mcdaOne;
       if (chor === 'dcda' && ((ca === 0 && cb === 2) || (ca === 2 && cb === 0))) clin = L.dcdaDisc;
     }
   }
@@ -894,12 +926,18 @@ const sumMode = () => {
   $('afi-q').hidden = only; $('afi-one').hidden = !only;
   /* carry the quadrant sum into the single field so switching never loses the value */
   if (only && !$('afi').value) {
-    const q = ['q1', 'q2', 'q3', 'q4'].map(read);
-    if (q.every(x => x !== null && !isNaN(x))) $('afi').value = nf(r1(q.reduce((a, b) => a + b, 0)));
+    const q = ['q1', 'q2', 'q3', 'q4'].map(readCm), s = r1(q.reduce((a, b) => a + b, 0));
+    if (q.every(x => x !== null && !isNaN(x))) $('afi').value = $('u-mm').checked ? Math.round(s * 10) : nf(s);
   }
   calc();
 };
 $('afi-only').addEventListener('change', sumMode);
+const unitMode = () => {
+  const mm = $('u-mm').checked;
+  document.querySelectorAll('#panel .u').forEach(el => { el.textContent = mm ? 'mm' : 'cm'; });
+  $('afi').placeholder = mm ? tx().phMm : tx().ph;
+};
+document.querySelectorAll('input[name=unit]').forEach(r => r.addEventListener('change', unitMode));
 const chorMode = () => {
   const one = $('ch-mcma').checked;
   $('twBBox').hidden = one; $('mcmaHint').hidden = !one;
@@ -924,7 +962,7 @@ const applyLang = () => {
   /* decimal separator follows the language in the fields too */
   const from = lang === 'en' ? ',' : '.', to = tx().dec;
   ['q1', 'q2', 'q3', 'q4', 'afi', 'dvp', 'tw-a', 'tw-b'].forEach(id => { $(id).value = $(id).value.replace(from, to); });
-  $('afi').placeholder = tx().ph;
+  unitMode();
   $('ga-w').setAttribute('aria-label', lang === 'en' ? 'Weeks' : 'Sedmice');
   $('ga-d').setAttribute('aria-label', lang === 'en' ? 'Days' : 'Dani');
   $('twALbl').textContent = $('ch-mcma').checked ? tx().twOne : tx().twA;
@@ -946,6 +984,30 @@ select(start >= 0 ? start : 0, false, true);
 placeInk(true);
 new ResizeObserver(() => placeInk(true)).observe(tabsEl);
 document.fonts?.ready.then(() => placeInk(true));
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '[name=afiref],[name=unit]', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (false) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    sumMode(); chorMode();
+    history.replaceState(null, '', '#' + TABS[active].hash);
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());

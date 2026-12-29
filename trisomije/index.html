@@ -212,6 +212,15 @@ footer p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
 /* BETA badge next to the language switch */
 .hdr-r{display:flex;align-items:center;gap:14px;flex:none}
 .beta{font-family:Pix,ui-monospace,monospace;font-size:13px;letter-spacing:.02em;font-weight:500;line-height:1;padding:5px 7px 4px;background:var(--ink);color:var(--paper);user-select:none;-webkit-user-select:none}
+/* New patient: asks once, then clears */
+.h1row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;margin:0 0 22px}
+.h1row h1{margin:0}
+.newpt{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);background:var(--field,rgb(255 255 255 / .8));color:var(--ink);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform 140ms var(--ease-out),border-color 150ms ease,background-color 150ms ease,color 150ms ease}
+.newpt.ask{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.newpt:active{transform:scale(.98)}
+.newpt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.newpt:hover{border-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.newpt{transition:none}.newpt:active{transform:none}}
 /* Notice: what the calculators are and are not */
 .notice{display:grid;grid-template-columns:32px minmax(0,1fr);gap:18px;margin:16px 0 0;padding:20px 26px 20px 18px;border:1px solid var(--line-strong);background:var(--card)}
 .n-ico{width:32px;height:32px;shape-rendering:crispEdges;color:var(--ink)}
@@ -306,7 +315,7 @@ footer .notice{margin:0 0 16px}
 <main>
   <div class="wrap">
     <a class="back enter home" href="../index.html"><svg viewBox="0 0 7 7" fill="currentColor" aria-hidden="true"><rect x="3" y="0" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="0" y="3" width="7" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/></svg><span data-i="back">Početna</span></a>
-    <h1 class="enter d1" data-i="h1">Rizik za trisomije 21, 18 i 13</h1>
+    <div class="h1row enter d1"><h1 data-i="h1">Rizik za trisomije 21, 18 i 13</h1><button type="button" class="newpt" id="newPt" aria-live="polite">Nova pacijentica</button></div>
 
     <aside class="cert enter d2" id="cert" role="note"><svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" id="certIco"></svg><p><b data-i="certB"></b> <span data-i="certT"></span></p></aside>
 
@@ -506,7 +515,7 @@ const T = {
     certB: 'Ovo nije certificirano medicinsko sredstvo.', certT: 'Nezavisan proračun bez biohemije, prema objavljenim radovima grupe Fetal Medicine Foundation (FMF). Nije FMF kalkulator, FMF ga nije odobrila i njen rezultat može biti drugačiji. Namijenjen je ljekarima obučenim za mjerenje NT i ne zamjenjuje kliničku procjenu.',
     certS: 'Nezavisan proračun, nije FMF kalkulator ni certificirano medicinsko sredstvo.',
     age: 'Dob na termin poroda', ntLbl: 'Nuhalna translucenca (NT)', fhrLbl: 'Srčana frekvencija (opciono)',
-    ga0: 'CRL od 45 do 84 mm. Samo jednoplodne trudnoće. Kod donirane jajne ćelije unosi se dob donorke.', ga: g => `Prema CRL: ${g} (Robinson i Fleming, navršeni dani).`,
+    ga0: 'CRL od 45 do 84 mm.', gaS: 'Samo jednoplodne trudnoće. Kod donirane jajne ćelije unosi se dob donorke.', trDef: '„Ima“ se bira kad regurgitacija traje bar pola sistole, a brzina je iznad 80 cm/s, jer je model tako izveden (Kagan 2009). FMF danas uzima iznad 60 cm/s; nalaz između 60 i 80 cm/s ovaj model ne obuhvata.', ga: g => `Prema CRL: ${g} (Robinson i Fleming, navršeni dani).`,
     mkT: 'Dodatni markeri (opciono)',
     mk: { nb: ['Nosna kost', 'Nije gledana', 'Vidljiva', 'Odsutna'], dv: ['Ductus venosus', 'Nije mjeren', 'Uredan', 'Obrnut a-val'], tr: ['Trikuspidalna regurgitacija', 'Nije mjerena', 'Nema', 'Ima'] },
     mkN: { nb: 'Nosna kost', dv: 'Ductus venosus', tr: 'Trikuspidalni protok' }, abn: { nb: 'odsutna nosna kost', dv: 'obrnut a-val u ductusu venosusu', tr: 'trikuspidalna regurgitacija' },
@@ -514,9 +523,9 @@ const T = {
     emp: 'Unesite dob, CRL i NT.',
     lim: { age: 'dob (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0,5–20 mm)', fhr: 'srčana frekvencija (100–220/min)' }, bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`,
     t21Lbl: 'Rizik za trisomiju 21', grp: ['Nizak rizik, manji od 1:1000.', 'Srednji rizik, od 1:51 do 1:1000.', 'Visok rizik, 1:50 ili veći.'], zn: ['nizak', 'srednji', 'visok'], barAria: 'Položaj rizika prema granicama 1:1000 i 1:50',
-    th: ['Uračunato', 'T21', 'T18', 'T13'], st: { age: 'Dob i trudnoća', nt: '+ NT', fhr: '+ srčana frekvencija', nb: '+ nosna kost', dv: '+ ductus venosus', tr: '+ trikuspidalni protok' }, src: 'Svaki red uključuje sve redove iznad.',
+    th: ['Uračunato', 'T21', 'T18', 'T13'], st: { age: 'Dob i trudnoća', nt: '+ NT', fhr: '+ srčana frekvencija', nb: '+ nosna kost', dv: '+ ductus venosus', tr: '+ trikuspidalni protok' }, src: 'Svaki red uključuje sve redove iznad. Rizici za T21, T18 i T13 se računaju odvojeno, svaki za sebe, i ne smiju se sabirati.',
     fl: { hi: 'Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.', other: (n, r) => `Rizik za trisomiju ${n} je ${r}. Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.`, nt35: `NT je veća od 3,5${N}mm: invazivna dijagnostika i detaljan pregled fetusa, i kad je izračunati rizik nizak (ISUOG 2023).`, nt3: `NT je 3,0${N}mm ili veća: savjetovanje i ponuda invazivne dijagnostike, i kad je izračunati rizik nizak (ACOG 226).`, left: s => `Nije u broju, a patološki je: ${s}. Stvarni rizik je vjerovatno veći od prikazanog.`, heart: 'Pregledati srce fetusa ili uputiti na fetalnu ehokardiografiju.' },
-    nx: ['Prema radu iz 2010. dalje testiranje nije potrebno. Nizak rizik ne isključuje trisomiju.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
+    nx: ['Nizak rizik ne isključuje trisomiju ni druge anomalije. Dalji postupak odredite prema cijelom nalazu i lokalnom protokolu.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
     mid: (n, r) => `Rizik za trisomiju ${n} je ${r}. Granice iz rada odnose se na trisomiju 21.`,
     fTitle: 'Formula', rTitle: 'Reference',
     f: 'šansa = p / (1 − p), p za dob i trudnoću\nšansa × LR(NT) × LR(FHR) × LR(marker)\nrizik = šansa / (1 + šansa)',
@@ -532,7 +541,7 @@ const T = {
     certB: 'This is not a certified medical device.', certT: 'An independent calculation without biochemistry, based on published papers of the Fetal Medicine Foundation (FMF) group. It is not the FMF calculator, the FMF has not endorsed it, and its result may differ. It is intended for clinicians trained in NT measurement and does not replace clinical assessment.',
     certS: 'Independent calculation, not the FMF calculator and not a certified medical device.',
     age: 'Age at due date', ntLbl: 'Nuchal translucency (NT)', fhrLbl: 'Fetal heart rate (optional)',
-    ga0: 'CRL from 45 to 84 mm. Singleton pregnancies only. With a donor egg, enter the age of the donor.', ga: g => `By CRL: ${g} (Robinson and Fleming, completed days).`,
+    ga0: 'CRL from 45 to 84 mm.', gaS: 'Singleton pregnancies only. With a donor egg, enter the age of the donor.', trDef: 'Choose “Yes” when regurgitation lasts at least half of systole and its velocity is above 80 cm/s, because the model was derived that way (Kagan 2009). The FMF now uses above 60 cm/s; a finding between 60 and 80 cm/s is not covered by this model.', ga: g => `By CRL: ${g} (Robinson and Fleming, completed days).`,
     mkT: 'Additional markers (optional)',
     mk: { nb: ['Nasal bone', 'Not assessed', 'Present', 'Absent'], dv: ['Ductus venosus', 'Not assessed', 'Normal', 'Reversed a-wave'], tr: ['Tricuspid regurgitation', 'Not assessed', 'No', 'Yes'] },
     mkN: { nb: 'Nasal bone', dv: 'Ductus venosus', tr: 'Tricuspid flow' }, abn: { nb: 'absent nasal bone', dv: 'reversed a-wave in the ductus venosus', tr: 'tricuspid regurgitation' },
@@ -540,9 +549,9 @@ const T = {
     emp: 'Enter age, CRL and NT.',
     lim: { age: 'age (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0.5–20 mm)', fhr: 'fetal heart rate (100–220/min)' }, bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`,
     t21Lbl: 'Risk of trisomy 21', grp: ['Low risk, below 1:1000.', 'Intermediate risk, 1:51 to 1:1000.', 'High risk, 1:50 or more.'], zn: ['low', 'intermediate', 'high'], barAria: 'Position of the risk relative to the limits 1:1000 and 1:50',
-    th: ['Included', 'T21', 'T18', 'T13'], st: { age: 'Age and gestation', nt: '+ NT', fhr: '+ fetal heart rate', nb: '+ nasal bone', dv: '+ ductus venosus', tr: '+ tricuspid flow' }, src: 'Each row includes all rows above it.',
+    th: ['Included', 'T21', 'T18', 'T13'], st: { age: 'Age and gestation', nt: '+ NT', fhr: '+ fetal heart rate', nb: '+ nasal bone', dv: '+ ductus venosus', tr: '+ tricuspid flow' }, src: 'Each row includes all rows above it. The risks for T21, T18 and T13 are calculated separately, each on its own, and must not be added up.',
     fl: { hi: 'Offer genetic counseling and invasive testing.', other: (n, r) => `The risk of trisomy ${n} is ${r}. Offer genetic counseling and invasive testing.`, nt35: `NT is above 3.5${N}mm: invasive testing and a detailed fetal scan, even when the calculated risk is low (ISUOG 2023).`, nt3: `NT is 3.0${N}mm or more: counseling and an offer of invasive testing, even when the calculated risk is low (ACOG 226).`, left: s => `Abnormal but not in the number: ${s}. The true risk is probably higher than shown.`, heart: 'Examine the fetal heart or refer for fetal echocardiography.' },
-    nx: ['By the 2010 paper no further testing is needed. A low risk does not exclude trisomy.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
+    nx: ['A low risk does not exclude trisomy or other anomalies. Decide on further steps from all findings and the local protocol.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
     mid: (n, r) => `The risk of trisomy ${n} is ${r}. The limits in the paper apply to trisomy 21.`,
     fTitle: 'Formula', rTitle: 'References',
     f: 'odds = p / (1 − p), p for age and GA\nodds × LR(NT) × LR(FHR) × LR(marker)\nrisk = odds / (1 + odds)',
@@ -595,7 +604,7 @@ const used = () => { const m = measured(); return m.includes(S.use) ? S.use : m.
 
 /* ---------- Output ---------- */
 const MAX_N = 20000;
-const show1 = p => { const n = TR.oneIn(p); return n < 2 ? '> 1:2' : n > MAX_N ? `< 1:${MAX_N}` : `1:${n}`; };
+const show1 = p => { const n = TR.oneIn(p); return p > 0.5 ? '> 1:2' : n > MAX_N ? `< 1:${MAX_N}` : `1:${n}`; };
 /* Zone bar on a log scale: 1 in 20000 or less on the left, 1 in 2 on the right; the pin moves with transform only */
 const bar = p => {
   const L = tx(), el = $('bar'), cuts = [1 / MAX_N, 1 / 1000, 1 / 50, 1 / 2].map(Math.log10), v = Math.log10(p), w = 100 / 3;
@@ -614,7 +623,7 @@ const calc = () => {
   const m = used(), ms = measured();
   q.marker = m; q.abn = m ? S[m] : false;
   const d = q.crl === null ? 0 : TR.crlDays(q.crl);
-  setTxt('gaHint', d ? L.ga(`${Math.floor(d / 7)}+${d % 7}`) : L.ga0);
+  setTxt('gaHint', `${d ? L.ga(`${Math.floor(d / 7)}+${d % 7}`) : L.ga0} ${L.gaS}`);
   $('useBox').hidden = ms.length < 2;
   document.querySelectorAll('#use label').forEach(l => { const r = l.firstElementChild; l.hidden = !ms.includes(r.value); r.checked = r.value === m; });
   show('nBad', bad.length ? L.bad(bad.join(', ')) : '');
@@ -622,7 +631,7 @@ const calc = () => {
   $('filled').hidden = !ok; $('emptyState').hidden = ok;
   const flags = [];
   /* Findings that matter by themselves are shown even before the number can be calculated */
-  if (!bad.length && q.nt !== null && q.nt >= 3) flags.push(q.nt > 3.5 ? L.fl.nt35 : L.fl.nt3);
+  if (q.nt !== null && q.nt >= 3) flags.push(q.nt > 3.5 ? L.fl.nt35 : L.fl.nt3);
   if (!ok) { show('nNext', flags.join(' ')); show('nInfo', ''); return; }
 
   const steps = TR.risk(q), p = steps[steps.length - 1].p, g = p.map(v => TR.group(TR.oneIn(v)));
@@ -636,7 +645,7 @@ const calc = () => {
   if (S.dv || S.tr) flags.push(L.fl.heart);
   $('flagTxt').innerHTML = flags.map(t => `<span>${esc(t)}</span>`).join(''); $('flag').hidden = !flags.length;
   $('tbls').innerHTML = `<table class="tbl"><thead><tr>${L.th.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${steps.map((s, i) => `<tr${i === steps.length - 1 ? ' class="main"' : ''}><td>${esc(L.st[s.id])}</td>${s.p.map(v => `<td>${esc(show1(v))}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="src">${esc(L.src)}</p>`;
-  /* "No further testing" is not said next to a finding that asks for it */
+  /* The general advice is not repeated next to a finding that asks for more */
   show('nNext', g[0] === 0 && (flags.length || g[1] || g[2]) ? '' : L.nx[g[0]]);
   show('nInfo', [1, 2].filter(i => g[i] === 1 && g[0] === 0).map(i => L.mid([21, 18, 13][i], show1(p[i]))).join(' '));
 };
@@ -645,7 +654,7 @@ const calc = () => {
 const link = (u, t) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const paintMarkers = () => {
   const L = tx();
-  $('mks').innerHTML = IDS.map(k => `<fieldset class="f"><legend>${esc(L.mk[k][0])}</legend><div class="seg three">${['', '0', '1'].map((v, i) => `<label><input type="radio" name="${k}" value="${v}"${(S[k] === null ? '' : String(+S[k])) === v ? ' checked' : ''}><span>${esc(L.mk[k][i + 1])}</span></label>`).join('')}</div></fieldset>`).join('');
+  $('mks').innerHTML = IDS.map(k => `<fieldset class="f"${k === 'tr' ? ' aria-describedby="trDef"' : ''}><legend>${esc(L.mk[k][0])}</legend><div class="seg three">${['', '0', '1'].map((v, i) => `<label><input type="radio" name="${k}" value="${v}"${(S[k] === null ? '' : String(+S[k])) === v ? ' checked' : ''}><span>${esc(L.mk[k][i + 1])}</span></label>`).join('')}</div></fieldset>${k === 'tr' ? `<p class="hint" id="trDef">${esc(L.trDef)}</p>` : ''}`).join('');
   $('use').innerHTML = ORDER.map(k => `<label><input type="radio" name="use" value="${k}"><span>${esc(L.mkN[k])}</span></label>`).join('');
 };
 const notes = () => {
@@ -692,6 +701,29 @@ sw.addEventListener('click', () => {
   crossfade(document.body, applyLang);
 });
 applyLang();
+
+/* ---------- New patient ---------- */
+/* Clears every field on all tabs, also hidden and transferred values and the address. Kept: language, tab and KEEP (references, units, institution).
+   When something was entered, the first press only asks; the second one, within 6 seconds, clears */
+{
+  const KEEP = '.none', btn = $('newPt'), W = { bs: ['Nova pacijentica', 'Potvrdi brisanje unosa', 'Unosi su obrisani'], en: ['New patient', 'Confirm clearing the entries', 'Entries cleared'] };
+  const all = () => [...document.querySelectorAll('#panel input:not([type=radio])')].filter(el => !el.classList.contains('dtxt') && !el.matches(KEEP));
+  const box = el => el.type === 'checkbox' || el.type === 'radio';
+  let at = 0, timer = 0;
+  const say = i => { clearTimeout(timer); at = i === 1 ? Date.now() : 0; btn.classList.toggle('ask', i === 1); btn.textContent = W[lang][i]; if (i) timer = setTimeout(() => say(0), i === 1 ? 6000 : 2500); };
+  btn.addEventListener('click', () => {
+    if (at && Date.now() - at < 350) return;               /* a double click is not a confirmation */
+    const used = (IDS.some(k => S[k] !== null)) || all().some(el => box(el) ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value !== el.defaultValue);
+    if (used && !at) { say(1); return; }
+    all().forEach(el => { if (box(el)) { el.checked = el.defaultChecked; el.indeterminate = false; } else if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = el.defaultValue; });
+    Object.keys(S).forEach(k => { S[k] = null; });
+    applyLang();
+    say(2);
+  });
+  btn.addEventListener('blur', () => { if (at) say(0); });
+  sw.addEventListener('click', () => say(0));
+  say(0);
+}
 
 /* Time-of-day background */
 const p = (h => h >= 5 && h < 11 ? 'morning' : h >= 11 && h < 17 ? 'noon' : h >= 17 && h < 21 ? 'evening' : 'night')(new Date().getHours());
