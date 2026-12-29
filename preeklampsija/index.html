@@ -543,6 +543,8 @@ a.btn svg{width:12px;height:12px;shape-rendering:crispEdges}
                 <label><input type="radio" name="pl" value="2"><span data-i="pl2">Blizanci</span></label>
               </div>
             </fieldset>
+            <label class="f"><span data-i="assayLbl">Test s nalaza</span><select class="sel" id="assay"></select></label>
+            <p class="hint" data-i="assayHint"></p>
             <fieldset class="f"><legend>sFlt-1</legend>
               <div class="quad">
                 <label class="in"><input type="text" id="sf" inputmode="decimal" aria-label="sFlt-1, pg/mL"><i>pg/mL</i></label>
@@ -751,7 +753,7 @@ const PE = (() => {
   };
   /* Robinson & Fleming 1975, corrected form, same as the dating calculator; whole days */
   const crlDays = crl => Math.floor(8.052 * Math.sqrt(1.037 * crl) + 23.73); /* completed days, as in the FMF calculator (48, 55 and 62 mm checked) */
-  return { TR, priorMean, expected, mom, VISIT, visitOf, riskFn, fullPiers, crlDays };
+  return { TR, MOM_MAX, priorMean, expected, mom, VISIT, visitOf, riskFn, fullPiers, crlDays };
 })();
 /* MODEL:END */
 
@@ -785,6 +787,9 @@ const ASP_REFS = ['figo', 'isuog', 'nice', 'uspstf', 'acog21', 'acog', 'smfm', '
 
 const T = {
   bs: {
+    assayLbl: 'Test s nalaza', assay: ['Nije poznat (sve granice)', 'Elecsys', 'Kryptor', 'Triage', 'DELFIA'], assayHint: 'Naziv testa piše na nalazu. Kad ga izaberete, prikazuju se samo njegove granice.',
+    thTest1: 'Test', bySub1: t => `Granice za ${t}.`, assayGa: t => `Za ${t} nema granica u ovoj gestacijskoj dobi.`, assayRatio: t => `Granice za ${t} važe za omjer. Unesite i sFlt-1 i PlGF, ili omjer s nalaza.`, assayPg: t => `Granice za ${t} važe samo za PlGF. Unesite PlGF.`,
+    both1: t => `Omjer sFlt-1/PlGF nije uredan prema granicama za ${t}. Nizak rizik iz MoM ne isključuje PE i ne umanjuje značaj omjera; procijeniti klinički.`,
     name: 'Emil dr Eminović', role: 'Specijalista ginekologije i akušerstva', back: 'Početna', h1: 'Rizik za preeklampsiju',
     tabs: ['FMF 11–13+6', 'Procjena rizika'], inputs: 'Unos', result: 'Rezultat', wk: 'sedm.', dd: 'dana', yr: 'god.', dec: ',',
     gaLbl: 'Gestacijska dob na dan mjerenja', gaWd: 'Sedmice i dani', gaHint: 'Od 11+0 do 14+1 (CRL 45–84 mm). Samo jednoplodne trudnoće.', gaCrl: g => `Prema CRL: ${g} (Robinson i Fleming, navršeni dani kao u FMF kalkulatoru).`, crlBad: 'CRL mora biti od 45 do 84 mm.',
@@ -801,13 +806,14 @@ const T = {
     partLbl: 'Vrsta procjene', pA: 'Kriteriji', pB: 'Biomarkeri',
     partHint: { crit: 'Faktori rizika prema smjernicama, za odluku o aspirinu.', bio: 'Poslije 20. sedmice, kod sumnje na PE ili praćenja.', piers: 'Samo za već dijagnosticiranu preeklampsiju: rizik komplikacija kod majke u narednih 48 sati.' },
     ga2: 'Gestacijska dob', ga2opt: 'Gestacijska dob (opciono)', glLbl: 'Smjernica', hi: 'Faktori visokog rizika', mo: 'Faktori umjerenog rizika',
-    fac: { prevHt: 'Hipertenzija u prethodnoj trudnoći (uključuje PE)', prevPE: 'Preeklampsija u prethodnoj trudnoći', ckd: 'Hronična bolest bubrega', auto: 'Autoimuna bolest (SLE, antifosfolipidni sindrom)', dm: 'Dijabetes tip 1 ili 2', cht: 'Hronična hipertenzija', multi: 'Višeplodna trudnoća', nulli: 'Nulipara', age40: 'Dob ≥ 40 godina', int10: 'Razmak između trudnoća > 10 godina', bmi35: 'BMI ≥ 35 kg/m² na prvom pregledu', fam: 'Porodična anamneza PE (majka ili sestra)', bmi30: 'BMI > 30 kg/m²', black: 'Crna rasa', income: 'Nizak prihod', age35: 'Dob ≥ 35 godina', ivf: 'IVF', personal: 'Lična anamneza: SGA ili mala porođajna težina, raniji nepovoljan ishod, razmak > 10 godina' },
+    fac: { prevHt: 'Hipertenzija u prethodnoj trudnoći (uključuje PE)', prevPE: 'Preeklampsija u prethodnoj trudnoći', ckd: 'Hronična bolest bubrega', auto: 'Autoimuna bolest (SLE, antifosfolipidni sindrom)', dm: 'Dijabetes tip 1 ili 2', cht: 'Hronična hipertenzija', multi: 'Višeplodna trudnoća', nulli: 'Nulipara', age40: 'Dob ≥ 40 godina', int10: 'Razmak između trudnoća > 10 godina', bmi35: 'BMI ≥ 35 kg/m² na prvom pregledu', fam: 'Porodična anamneza PE (majka ili sestra)', bmi30: 'BMI ≥ 30 kg/m²', black: 'Crna rasa', income: 'Nizak prihod', age35: 'Dob ≥ 35 godina', ivf: 'IVF', personal: 'Lična anamneza: SGA ili mala porođajna težina, raniji nepovoljan ishod, razmak > 10 godina' },
     plLbl: 'Broj plodova', pl1: 'Jednoplodna', pl2: 'Blizanci', ratioLbl: 'Omjer sFlt-1/PlGF', ratioHint: 'Ako su unesene obje vrijednosti, omjer se računa iz njih.', ratioOut: v => `Omjer sFlt-1/PlGF: ${v}`,
     momHint: 'Vrijednosti i MoM prepišite s nalaza. Kad unesete MoM, otvara se anamneza za račun rizika.', chest: 'Bol u grudima ili dispneja', plt: 'Trombociti', creat: 'Kreatinin', crUnit: 'Jedinica za kreatinin', spHint: 'Ako SpO₂ nije izmjeren, računa se s 97 %, kao u originalnom radu.',
     fTitle: 'Formula', rTitle: 'Reference',
     emp: { fmf: 'Unesite gestacijsku dob, dob majke, težinu i visinu.', bio: 'Unesite gestacijsku dob i vrijednosti ili MoM s nalaza.', bioH: 'Za rizik iz MoM unesite dob majke, težinu i visinu.', piers: 'Unesite gestacijsku dob, trombocite, kreatinin i AST.' },
     bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`, noSep: s => `${s} (hiljade pišite bez tačke, npr. 1250)`, gaBad: 'gestacijska dob', bpBad: 'krvni pritisak', bpHalf: 'Za svako mjerenje unesite i sistolni i dijastolni pritisak.', needPar: 'Unesite podatke o prošloj trudnoći (sedmica poroda, a bez PE i razmak).',
     fmfRange: 'Model prvog tromjesečja važi od 11+0 do 14+1. Za kasniju dob koristite Procjenu rizika, dio Biomarkeri.', trunc: s => `Izvan granica modela, računa se s graničnom vrijednošću: ${s}.`,
+    momCut: (m, s) => `Za očekivani ${m} računa se ${s}, kao u FMF kalkulatoru.`, momWt: v => `sa 130 kg umjesto unesenih ${v} kg`, momInt: v => `s razmakom od 20 godina umjesto unesenih ${v}`, and: ' i ',
     in1: n => `1 u ${n}`, riskLbl: 'Rizik za PE s porodom prije 37. sedmice', high: 'Povišen rizik, granica je 1 u 100', low: 'Ispod granice od 1 u 100',
     barAria: 'Položaj rizika prema granici 1 u 100', zn: ['ispod granice', 'povišen rizik'],
     thRisk: 'Porod zbog PE', thAll: 'Ukupno', thHist: 'Samo anamneza', before: g => `prije ${g}. sedmice`, thMark: 'Marker', thVal: 'Vrijednost', only: 'Rizik je izračunat samo iz anamneze, jer nije unesen nijedan marker.', miss: s => `Nije uneseno: ${s}. Tačnost je najbolja sa sva tri markera (MAP, UtA-PI, PlGF).`,
@@ -833,12 +839,15 @@ const T = {
     f: {
       fmf: 'r(g) = ∫₂₄ᵍ h(t) dt / ∫₂₄^∞ h(t) dt\nh(t) = N(t; μ, 6,8833) × MVN(log₁₀ MoM; b₀ + b₁·t, Σ)',
       fmfN: ['μ je očekivana sedmica poroda s PE iz anamneze (Wright 2020, Tabela 1); 54,36 za referentnu trudnicu. b₀, b₁, granice i Σ su iz Tabela 3–5.', 'MAP i UtA-PI: MoM = izmjereno / 10^(očekivani log₁₀), Tan 2018, Appendix S1. PlGF MoM se prepisuje s nalaza. Kao u FMF kalkulatoru, za MoM se računa s najviše 130 kg i razmakom do 20 godina. Granica 1 u 100 je za porod s PE prije 37. sedmice.', 'Rizik pretpostavlja da do poroda ne dođe iz drugog razloga.'],
-      crit: 'indicirano = visoki ≥ 1 ili umjereni ≥ 2', critN: ['ACOG 2021: kad postoji samo jedan umjereni faktor, aspirin se može razmotriti ako je to crna rasa ili nizak prihod. Drugi pojedinačni umjereni faktor nije dovoljan.'],
+      crit: 'indicirano = visoki ≥ 1 ili umjereni ≥ 2', critN: ['ACOG 2021: kad postoji samo jedan umjereni faktor, aspirin se može razmotriti ako je to crna rasa ili nizak prihod. Drugi pojedinačni umjereni faktor nije dovoljan.', 'BMI: računa se od 30 kg/m², kao u SMFM listi iz 2026. USPSTF 2021 navodi iznad 30.'],
       bio: 'omjer = sFlt-1 / PlGF\nr(g) = ∫ₛᵍ h(t) dt / ∫ₛ^∞ h(t) dt', bioN: ['Granice zavise od testa i gestacijske dobi.', 'Rizik iz MoM: isti model kao za 11–13 sedmica, s parametrima za pregled u 22, 32. ili 36. sedmici (Wright 2020, Tabele 3–5), od sadašnje gestacijske dobi (s), a najmanje od 24+0. Pretpostavlja da do poroda ne dođe iz drugog razloga.', 'Granica za Kryptor (PRAECIS) je ispitana kod trudnica hospitaliziranih zbog hipertenzije.'], bioD: [['Elecsys 20+0–23+6', '< 85, ≥ 85'], ['Elecsys 24+0–33+6', '≤ 38, 38–85, ≥ 85'], ['Elecsys 34+0–36+6', '≤ 38, 38–110, ≥ 110'], ['Kryptor 23+0–34+6', '≥ 40'], ['Triage, od 20. do 35. sedmice (NICE)', 'PlGF < 12, 12–99, ≥ 100 pg/mL'], ['DELFIA 20+0–33+6', '≤ 50, 50–70, ≥ 70'], ['DELFIA 34+0–41+0', '≤ 50, 50–90, ≥ 90'], ['DELFIA 20+0–41+0', 'PlGF < 50, 50–149, ≥ 150 pg/mL']],
       piers: 'logit = 2,68 − 0,0541·GA + 1,23·(bol/dispneja) − 0,0271·Kr\n      + 0,207·Tr + 4,00e−5·Tr² + 0,0101·AST − 3,05e−6·AST²\n      + 2,50e−4·Kr·Tr − 6,99e−5·Tr·AST − 2,56e−3·Tr·SpO₂', piersN: ['p = 1 / (1 + e^(−logit)). GA u sedmicama, kreatinin (Kr) µmol/L, trombociti (Tr) ×10⁹/L, AST U/L, SpO₂ %.']
     }
   },
   en: {
+    assayLbl: 'Test on the lab report', assay: ['Not known (all cut-offs)', 'Elecsys', 'Kryptor', 'Triage', 'DELFIA'], assayHint: 'The name of the test is on the lab report. Once chosen, only its cut-offs are shown.',
+    thTest1: 'Test', bySub1: t => `Cut-offs for ${t}.`, assayGa: t => `There are no cut-offs for ${t} at this gestational age.`, assayRatio: t => `The cut-offs for ${t} apply to the ratio. Enter both sFlt-1 and PlGF, or the ratio from the report.`, assayPg: t => `The cut-offs for ${t} apply to PlGF only. Enter PlGF.`,
+    both1: t => `The sFlt-1/PlGF ratio is not normal by the cut-offs for ${t}. A low MoM risk does not exclude PE or make the ratio less important; assess clinically.`,
     name: 'Emil Eminović, MD', role: 'OB/GYN Specialist', back: 'Home', h1: 'Preeclampsia risk',
     tabs: ['FMF 11–13+6', 'Risk assessment'], inputs: 'Input', result: 'Result', wk: 'wk', dd: 'days', yr: 'yr', dec: '.',
     gaLbl: 'Gestational age on the day of measurement', gaWd: 'Weeks and days', gaHint: 'From 11+0 to 14+1 (CRL 45–84 mm). Singleton pregnancies only.', gaCrl: g => `By CRL: ${g} (Robinson and Fleming, completed days as in the FMF calculator).`, crlBad: 'CRL must be 45 to 84 mm.',
@@ -855,13 +864,14 @@ const T = {
     partLbl: 'Type of assessment', pA: 'Criteria', pB: 'Biomarkers',
     partHint: { crit: 'Risk factors from the guidelines, for the aspirin decision.', bio: 'After 20 weeks, for suspected PE or follow-up.', piers: 'Only for diagnosed preeclampsia: risk of maternal complications in the next 48 hours.' },
     ga2: 'Gestational age', ga2opt: 'Gestational age (optional)', glLbl: 'Guideline', hi: 'High-risk factors', mo: 'Moderate-risk factors',
-    fac: { prevHt: 'Hypertensive disease in a previous pregnancy (includes PE)', prevPE: 'Preeclampsia in a previous pregnancy', ckd: 'Chronic kidney disease', auto: 'Autoimmune disease (SLE, antiphospholipid syndrome)', dm: 'Type 1 or type 2 diabetes', cht: 'Chronic hypertension', multi: 'Multifetal pregnancy', nulli: 'Nulliparity', age40: 'Age ≥ 40 years', int10: 'Pregnancy interval > 10 years', bmi35: 'BMI ≥ 35 kg/m² at the first visit', fam: 'Family history of PE (mother or sister)', bmi30: 'BMI > 30 kg/m²', black: 'Black race', income: 'Lower income', age35: 'Age ≥ 35 years', ivf: 'IVF', personal: 'Personal history: SGA or low birth weight, previous adverse outcome, interval > 10 years' },
+    fac: { prevHt: 'Hypertensive disease in a previous pregnancy (includes PE)', prevPE: 'Preeclampsia in a previous pregnancy', ckd: 'Chronic kidney disease', auto: 'Autoimmune disease (SLE, antiphospholipid syndrome)', dm: 'Type 1 or type 2 diabetes', cht: 'Chronic hypertension', multi: 'Multifetal pregnancy', nulli: 'Nulliparity', age40: 'Age ≥ 40 years', int10: 'Pregnancy interval > 10 years', bmi35: 'BMI ≥ 35 kg/m² at the first visit', fam: 'Family history of PE (mother or sister)', bmi30: 'BMI ≥ 30 kg/m²', black: 'Black race', income: 'Lower income', age35: 'Age ≥ 35 years', ivf: 'IVF', personal: 'Personal history: SGA or low birth weight, previous adverse outcome, interval > 10 years' },
     plLbl: 'Number of fetuses', pl1: 'Singleton', pl2: 'Twins', ratioLbl: 'sFlt-1/PlGF ratio', ratioHint: 'When both values are entered, the ratio is computed from them.', ratioOut: v => `sFlt-1/PlGF ratio: ${v}`,
     momHint: 'Copy the values and MoMs from the lab report. Once a MoM is entered, the history for the risk calculation opens.', chest: 'Chest pain or dyspnea', plt: 'Platelets', creat: 'Creatinine', crUnit: 'Creatinine unit', spHint: 'If SpO₂ was not measured, 97% is used, as in the original paper.',
     fTitle: 'Formula', rTitle: 'References',
     emp: { fmf: 'Enter the gestational age, maternal age, weight and height.', bio: 'Enter the gestational age and the values or MoMs from the report.', bioH: 'For the MoM risk enter maternal age, weight and height.', piers: 'Enter the gestational age, platelets, creatinine and AST.' },
     bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`, noSep: s => `${s} (write thousands without a separator, e.g. 1250)`, gaBad: 'gestational age', bpBad: 'blood pressure', bpHalf: 'Enter both systolic and diastolic pressure for each reading.', needPar: 'Enter the data on the last pregnancy (week of delivery and, without PE, the interval).',
     fmfRange: 'The first-trimester model applies from 11+0 to 14+1. For later ages use Risk assessment, Biomarkers.', trunc: s => `Outside the model limits, the limit value is used: ${s}.`,
+    momCut: (m, s) => `The expected ${m} uses ${s}, as in the FMF calculator.`, momWt: v => `130 kg instead of the entered ${v} kg`, momInt: v => `an interval of 20 years instead of the entered ${v}`, and: ' and ',
     in1: n => `1 in ${n}`, riskLbl: 'Risk of PE with delivery before 37 weeks', high: 'Increased risk, the cut-off is 1 in 100', low: 'Below the cut-off of 1 in 100',
     barAria: 'Position of the risk relative to the 1 in 100 cut-off', zn: ['below cut-off', 'increased risk'],
     thRisk: 'Delivery with PE', thAll: 'Combined', thHist: 'History only', before: g => `before ${g} weeks`, thMark: 'Marker', thVal: 'Value', only: 'The risk is computed from history alone, because no marker was entered.', miss: s => `Not entered: ${s}. Accuracy is best with all three markers (MAP, UtA-PI, PlGF).`,
@@ -887,7 +897,7 @@ const T = {
     f: {
       fmf: 'r(g) = ∫₂₄ᵍ h(t) dt / ∫₂₄^∞ h(t) dt\nh(t) = N(t; μ, 6.8833) × MVN(log₁₀ MoM; b₀ + b₁·t, Σ)',
       fmfN: ['μ is the expected week of delivery with PE from the history (Wright 2020, Table 1); 54.36 for the reference woman. b₀, b₁, the limits and Σ come from Tables 3–5.', 'MAP and UtA-PI: MoM = measured / 10^(expected log₁₀), Tan 2018, Appendix S1. The PlGF MoM is copied from the lab report. As in the FMF calculator, the MoM uses at most 130 kg and an interval of up to 20 years. The 1 in 100 cut-off is for delivery with PE before 37 weeks.', 'The risk assumes no delivery for other reasons.'],
-      crit: 'indicated = high ≥ 1 or moderate ≥ 2', critN: ['ACOG 2021: with only one moderate factor, aspirin can be considered if that factor is Black race or lower income. Any other single moderate factor is not enough.'],
+      crit: 'indicated = high ≥ 1 or moderate ≥ 2', critN: ['ACOG 2021: with only one moderate factor, aspirin can be considered if that factor is Black race or lower income. Any other single moderate factor is not enough.', 'BMI: counted from 30 kg/m², as in the 2026 SMFM checklist. USPSTF 2021 states above 30.'],
       bio: 'ratio = sFlt-1 / PlGF\nr(g) = ∫ₛᵍ h(t) dt / ∫ₛ^∞ h(t) dt', bioN: ['The cut-offs depend on the test and gestational age.', 'Risk from MoM: the same model as at 11–13 weeks, with parameters for the 22-, 32- or 36-week visit (Wright 2020, Tables 3–5), from the current gestational age (s), at least 24+0. It assumes no delivery for other reasons.', 'The Kryptor cut-off (PRAECIS) was tested in women hospitalized with a hypertensive disorder.'], bioD: [['Elecsys 20+0–23+6', '< 85, ≥ 85'], ['Elecsys 24+0–33+6', '≤ 38, 38–85, ≥ 85'], ['Elecsys 34+0–36+6', '≤ 38, 38–110, ≥ 110'], ['Kryptor 23+0–34+6', '≥ 40'], ['Triage, 20 to 35 weeks (NICE)', 'PlGF < 12, 12–99, ≥ 100 pg/mL'], ['DELFIA 20+0–33+6', '≤ 50, 50–70, ≥ 70'], ['DELFIA 34+0–41+0', '≤ 50, 50–90, ≥ 90'], ['DELFIA 20+0–41+0', 'PlGF < 50, 50–149, ≥ 150 pg/mL']],
       piers: 'logit = 2.68 − 0.0541·GA + 1.23·(pain/dyspnea) − 0.0271·Cr\n      + 0.207·Plt + 4.00e−5·Plt² + 0.0101·AST − 3.05e−6·AST²\n      + 2.50e−4·Cr·Plt − 6.99e−5·Plt·AST − 2.56e−3·Plt·SpO₂', piersN: ['p = 1 / (1 + e^(−logit)). GA in weeks, creatinine (Cr) µmol/L, platelets (Plt) ×10⁹/L, AST U/L, SpO₂ %.']
     }
@@ -1038,6 +1048,11 @@ const calcFmf = n => {
   if (!inside || !w.ok) return false;
   const NM = { map: 'MAP', uta: 'UtA-PI', plgf: 'PlGF' }, ks = Object.keys(NM), have = ks.filter(k => v[k] !== null), moms = {};
   have.forEach(k => { moms[k] = k === 'plgf' ? v.plgf : PE.mom(k, v[k], w, days); });
+  /* the weight limit acts on MAP and UtA-PI, the interval only on MAP */
+  const exp = ['map', 'uta'].filter(k => v[k] !== null), M = PE.MOM_MAX, cuts = [];
+  if (exp.length && w.wt > M.wt) cuts.push(L.momCut(exp.map(k => NM[k]).join(L.and), L.momWt(num(w.wt))));
+  if (v.map !== null && w.interval !== null && w.interval > M.interval) cuts.push(L.momCut('MAP', L.momInt(num(w.interval))));
+  if (cuts.length) n.nWarn = [n.nWarn, ...cuts].filter(Boolean).join(' ');
   const mean = PE.priorMean(w), R = PE.riskFn(mean, 12, moms, days / 7), H = PE.riskFn(mean, 12, {}, days / 7), r = R(37), high = r >= 0.01;
   setCat(L.riskLbl, oneIn(r), high, `${pc(r)}. ${high ? L.high : L.low}.`);
   bar([-4, -3, -2, -1, 0], [1000, 100, 10].map(L.in1), L.zn, ['', '', 'full', 'full'], Math.log10(r), `${L.barAria}: ${oneIn(r)}`);
@@ -1060,7 +1075,7 @@ const marked = new Set(), off = new Set();
 let auto = new Set(), parTouched = false;
 const valid = id => { const v = read(id); return v === null || isNaN(v) || v < LIM[id][0] || v > LIM[id][1] ? null : v; };
 const readAuto = () => {
-  const a = new Set(), age = valid('age'), wt = valid('wt'), ht = valid('ht'), par = +radio('par'), bmi = wt && ht ? wt / (ht / 100) ** 2 : 0, gap = par === 1 ? valid('interval') : null;
+  const a = new Set(), age = valid('age'), wt = valid('wt'), ht = valid('ht'), par = +radio('par'), bmi = wt && ht ? +(wt / (ht / 100) ** 2).toFixed(6) : 0, gap = par === 1 ? valid('interval') : null;
   if ($('cht').checked) a.add('cht');
   if ($('sle').checked) a.add('auto');
   if (+$('dm').value > 0) a.add('dm');
@@ -1069,7 +1084,7 @@ const readAuto = () => {
   if (par === 0 && (parTouched || age !== null && wt && ht)) a.add('nulli');
   if (gap !== null && gap > 10) a.add('int10');
   if (age !== null && age >= 40) a.add('age40'); else if (age !== null && age >= 35) a.add('age35');
-  if (bmi >= 35) a.add('bmi35'); else if (bmi > 30) a.add('bmi30');
+  if (bmi >= 35) a.add('bmi35'); else if (bmi >= 30) a.add('bmi30');   /* SMFM 2026 checklist: >= 30; USPSTF 2021: > 30 */
   if ($('fam').checked) a.add('fam');
   if (CONC[+$('conc').value || 0] === 'ivf') a.add('ivf');
   if (RACE[+$('race').value || 0] === 'black') a.add('black');
@@ -1107,16 +1122,18 @@ const calcCrit = (n, days) => {
 
 /* ---------- Biomarkers after 20 weeks ---------- */
 const MK = ['map', 'uta', 'plgf', 'sflt'];
-/* Cut-offs of every test for the given value; the test is not chosen, its name is read from the lab report.
+/* [name, needs the ratio, needs PlGF]; index 0 = the test is not known, so the cut-offs of all tests are listed */
+const ASSAY = [null, ['Elecsys', 1, 0], ['Kryptor', 1, 0], ['Triage', 0, 1], ['DELFIA', 1, 1]];
+/* Cut-offs of every test for the given value; when a test is chosen, only its rows are kept, so no message comes from another analyzer.
    Elecsys, Triage and DELFIA: NICE HTG630, Tables 1-4; Kryptor: PRAECIS. Row: [name, days, text, ratio not normal] */
-const byTest = (ratio, pg, days) => {
+const byTest = (ratio, pg, days, name) => {
   const L = tx(), late = days >= 238, c = late ? 110 : 85, d = late ? 90 : 70, out = [];
   if (ratio !== null) out.push(
     ['Elecsys', [140, 258], ratio >= c ? L.ra[2](c) : days < 168 ? L.raEarly : ratio <= 38 ? L.ra[0] : L.ra[1](c), ratio >= c || (days >= 168 && ratio > 38)],
     ['Kryptor', [161, 244], L.kr[+(ratio >= 40)], ratio >= 40],
     [L.dfN[0], [140, 287], ratio <= 50 ? L.dfR[0] : L.dfR[ratio < d ? 1 : 2](d), ratio > 50]);
   if (pg !== null) out.push(['Triage (PlGF)', [140, 245], L.pgC[pg < 12 ? 0 : pg < 100 ? 1 : 2]], [L.dfN[1], [140, 287], L.dfP[pg < 50 ? 0 : pg < 150 ? 1 : 2]]);
-  return out.filter(r => days >= r[1][0] && days <= r[1][1]);
+  return out.filter(r => days >= r[1][0] && days <= r[1][1] && (!name || r[0].startsWith(name)));
 };
 /* The cut-offs are applied to the exact ratio. It is shown with one decimal, and with more when one decimal would put it on another side of a cut-off */
 const RCUTS = [38, 40, 50, 70, 85, 90, 110];
@@ -1135,7 +1152,7 @@ const calcBio = (n, days, bad) => {
   const w = some && !twins ? history_(n, bad) : { ok: false };
   if (bad.length) { n.nBad = L.bad(bad.join(', ')); return false; }
   if (some && twins) n.nGa = L.momTwin; else if (some && days && !visit) n.nGa = L.momOut;
-  const risk = any && visit && w.ok, raw = days && (ratio !== null || pg !== null);
+  const as = ASSAY[+$('assay').value || 0], risk = any && visit && w.ok, raw = days && (ratio !== null || pg !== null);
   if (any && visit && !w.ok && !twins) n.nGa = n.nGa || L.emp.bioH;
   if (!risk && !raw) return false;
   let html = '';
@@ -1146,13 +1163,14 @@ const calcBio = (n, days, bad) => {
     setCat(early ? L.riskLbl : L.momLbl, oneIn(top), false, `${pc(top)}. ${L.visit(visit)}.`);
     html = table([L.thRisk, L.thAll, L.thHist], early ? [row(L.before(34), 34), row(L.before(37), 37, true)] : [row(L.within(2), g + 2), row(L.within(4), g + 4, true), ...(g < 37 ? [row(L.before(37), 37)] : [])]);
     if (early) n.nInfo = L.before24;
-  } else setCat(ratio !== null ? L.raLbl : L.pgLbl, ratio !== null ? ratioTxt(ratio) : `${fix(pg, Number.isInteger(pg) ? 0 : 1)} pg/mL`, false, L.bySub);
+  } else setCat(ratio !== null ? L.raLbl : L.pgLbl, ratio !== null ? ratioTxt(ratio) : `${fix(pg, Number.isInteger(pg) ? 0 : 1)} pg/mL`, false, as ? L.bySub1(as[0]) : L.bySub);
   if (raw) {
-    const rows = byTest(ratio, pg, days);
+    const rows = byTest(ratio, pg, days, as && as[0]);
+    const none = !as ? L.noTest : (as[1] && ratio !== null) || (as[2] && pg !== null) ? L.assayGa(as[0]) : as[1] ? L.assayRatio(as[0]) : L.assayPg(as[0]);
     if (risk) html += table([L.thMark, L.thVal], [...(ratio !== null ? [[L.raLbl, ratioTxt(ratio)]] : []), ...(pg !== null ? [['PlGF', `${fix(pg, 1)} pg/mL`]] : [])]);
-    html += rows.length ? table([L.thTest, L.thMean], rows.map(x => [x[0], x[2]]), ' txt') : `<p class="hint">${esc(L.noTest)}</p>`;
+    html += rows.length ? table([as ? L.thTest1 : L.thTest, L.thMean], rows.map(x => [x[0], x[2]]), ' txt') : `<p class="hint">${esc(none)}</p>`;
     if (twins) n.nWarn = L.twinRaw;
-    if (risk && rows.some(x => x[3])) setFlag(L.both);
+    if (risk && rows.some(x => x[3])) setFlag(as ? L.both1(as[0]) : L.both);
   }
   $('tbls').innerHTML = html;
   n.nDef = L.notAlone;
@@ -1318,7 +1336,7 @@ const applyLang = () => {
   /* decimal separator follows the language in the fields too */
   const from = lang === 'en' ? ',' : '.';
   document.querySelectorAll('#panel input[inputmode=decimal]').forEach(el => { el.value = el.value.replace(from, L.dec); });
-  ['race', 'conc', 'dm'].forEach(id => fill(id, L[id].map((t, i) => [i, t])));
+  ['race', 'conc', 'dm', 'assay'].forEach(id => fill(id, L[id].map((t, i) => [i, t])));
   L.bpRow.forEach((t, i) => { $('bl' + i).textContent = t; [['bs', L.sys], ['bd', L.dia]].forEach(([k, s]) => { $(k + i).placeholder = s; $(k + i).setAttribute('aria-label', `${t}, ${s}`); }); });
   $('utl').setAttribute('aria-label', `UtA-PI, ${L.left}`); $('utr').setAttribute('aria-label', `UtA-PI, ${L.right}`);
   ['ga', 'gb'].forEach(p => { $(p + '-w').setAttribute('aria-label', lang === 'en' ? 'Weeks' : 'Sedmice'); $(p + '-d').setAttribute('aria-label', lang === 'en' ? 'Days' : 'Dani'); });
