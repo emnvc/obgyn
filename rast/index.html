@@ -127,6 +127,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .check input{appearance:none;flex:none;width:20px;height:20px;margin:1px 0 0;border:1px solid var(--line-strong);background:var(--field);display:grid;place-content:center;cursor:pointer;transition:transform 120ms var(--ease-out),background-color 120ms ease,border-color 120ms ease}
 .check input:checked{background:var(--ink);border-color:var(--ink)}
 .check input:checked::after{content:"";width:10px;height:6px;border:2px solid var(--paper);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.check input:indeterminate::after{content:"";width:10px;height:2px;background:var(--ink-3)}
 .check input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .check input:active{transform:scale(.9)}
 
@@ -575,9 +576,9 @@ const T = {
     direct: 'Unosim EFW direktno (g)', acOpt: 'AC (opciono)',
     hintIg: 'Mjere u mm. INTERGROWTH-21st računa EFW iz HC i AC; BPD i FL ne utiču na rezultat.',
     hintH3: 'Mjere u mm. EFW se računa iz HC, AC i FL (Hadlock 3); BPD ne utiče na rezultat.', hintDirect: 'EFW u gramima, npr. 1850.',
-    fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos ili iz Doppler kalkulatora)', dopFrom: 'Iz Doppler kalkulatora', dopFlow: { present: 'prisutan dijastolni tok u UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5. p', ok: '5–95. p', hi: '> 95. p' }, dopNoP: 'bez percentila', dopGa: g => `Doppler nalaz važi za ${g}, a gore je unesena druga gestacijska dob. Provjerite percentile u Doppler kalkulatoru.`, dopLink: 'Otvori Doppler kalkulator', dUapi: 'UA PI > 95. p', dAedf: 'AEDF/REDF u UA', dUtpi: 'UtA PI > 95. p', dCpr: 'CPR < 5. p',
+    fromBio: 'Iz taba Biometrija', dopLbl: 'Doppler (ručni unos ili iz Doppler kalkulatora)', dopFrom: 'Iz Doppler kalkulatora', dopFlow: { present: 'prisutan dijastolni tok u UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5. p', ok: '5–95. p', hi: '> 95. p' }, dopNoP: 'bez percentila', dopGa: g => `Doppler nalaz važi za ${g}, a gore je unesena druga gestacijska dob, pa preneseni nalaz nije uračunat. Prenesite ga ponovo iz Doppler kalkulatora za ovu dob, ili kriterije označite ručno.`, dopLink: 'Otvori Doppler kalkulator', dUapi: 'UA PI > 95. p', dAedf: 'AEDF/REDF u UA', dUtpi: 'UtA PI > 95. p', dCpr: 'CPR < 5. p',
     growLbl: 'Dinamika rasta', dDrop: 'Pad AC ili EFW > 2 kvartile',
-    dropAuto: s => `Uračunat pad iz taba Serijski pregledi (${s}).`, dropNo: s => `Serijski pregledi: bez pada > 2 kvartile (${s}).`, dropMan: k => `Pad ${k} nije izračunat jer za njega nema dva pregleda; označite ga ručno ako postoji.`, dropNone: 'Popunjava se samo kad su uneseni serijski pregledi.',
+    dropAuto: s => `Uračunat pad iz taba Serijski pregledi (${s}).`, dropNo: s => `Serijski pregledi: bez pada > 2 kvartile (${s}).`, dropOld: s => `Pad iz taba Serijski pregledi nije uračunat, jer zadnji pregled tamo ne odgovara pregledu iz taba Biometrija (${s}). Dodajte sadašnji pregled u seriju, ili označite ručno.`, dropMan: k => `Pad ${k} nije izračunat jer za njega nema dva pregleda; označite ga ručno ako postoji.`, dropNone: 'Popunjava se samo kad su uneseni serijski pregledi.',
     whenLbl: 'Vrijeme pregleda', dateLbl: 'Datum', anchorLbl: 'Datum za koji važi gestacijska dob gore', whatLbl: 'Podaci', bioLbl: 'Biometrija',
     addCur: 'Dodaj pregled iz taba Biometrija', clr: 'Obriši', scan: n => `Pregled ${n}`,
     result: 'Rezultat', catLbl: 'Kategorija', fgrLbl: 'Procjena po Delphi konsenzusu', serLbl: 'Promjena percentila EFW i AC', l50: '50. p', lband: 'raspon 10–90. p', lext: (a, b) => `${a}. i ${b}. p`,
@@ -593,15 +594,16 @@ const T = {
     macro45: 'EFW ≥ 4500 g od 39+0: suspektna makrosomija; prosječna greška procjene EFW je oko 8 %, a kod novorođenčadi iznad 4500 g oko 13 % (ACOG PB 216).',
     unit: s => `Provjerite unos: ${s}. Mjere se unose u mm, EFW u gramima.`,
     gaBad: 'Gestacijska dob: sedmice 10–44, dani 0–6.', gaNone: 'Unesite gestacijsku dob.', gaOut: (n, r) => `Gestacijska dob je izvan raspona krivulje ${n} (${r}), pa nema percentila.`,
+    scanDup: s => `Pregledi ${s} imaju istu gestacijsku dob. Za pad rasta potrebna su mjerenja u različito vrijeme, pa ispravite dob ili datum, ili ostavite samo jedan pregled.`,
     scanBad: s => `Pregled ${s}: provjerite vrijeme pregleda i vrijednosti; nije uračunat.`,
     acOnly: 'Kategorija je određena samo prema AC.', byAc: 'Kategorija je određena prema AC; percentil EFW je u drugoj zoni.', fgrNoAc: 'AC percentil nije uračunat. Unesite AC u tabu Biometrija.', fgrNoEfw: 'EFW percentil nije uračunat.',
     who3: 'WHO 2017 nema 3. i 97. percentil: zone su 2,5. i 97,5. percentil.', who3f: 'WHO 2017 nema 3. percentil: kriterij < 3. p procijenjen je interpolacijom između 2,5. i 5. percentila.',
     smfm: 'SMFM #52 i ACOG PB 227 nazivaju FGR svaki EFW ili AC < 10. percentila.',
-    fgrC: ['Nije SGA', 'SGA bez kriterija FGR', 'Rani FGR', 'Kasni FGR'], early: 'rani oblik, < 32+0', late: 'kasni oblik, ≥ 32+0',
+    fgrC: ['Nije SGA', 'SGA bez kriterija FGR', 'Rani FGR', 'Kasni FGR'], fgrOpen: 'Procjena FGR nije završena', fgrOpenSub: g => `${g ? 'SGA' : 'nije SGA'}, a za Doppler ili dinamiku rasta nema podatka za ovu gestacijsku dob`, early: 'rani oblik, < 32+0', late: 'kasni oblik, ≥ 32+0',
     dopNoFgr: 'Označen je patološki Doppler, ali Delphi kriteriji nisu ispunjeni. Nalaz traži zasebnu kliničku procjenu.',
     solo: 'Samostalni kriteriji (dovoljan je jedan)', comboE: 'Kombinovani kriteriji (dovoljan je jedan)', comboL: n => `Najmanje 2 od 3 (ispunjeno: ${n})`,
     c: { e3: 'EFW < 3. p', a3: 'AC < 3. p', aedf: 'AEDF/REDF u UA', ua: 'AC ili EFW < 10. p uz UA PI > 95. p', ut: 'AC ili EFW < 10. p uz UtA PI > 95. p', lt10: 'AC ili EFW < 10. p', drop: 'Pad AC ili EFW > 2 kvartile', dop: 'CPR < 5. p ili UA PI > 95. p (AEDF/REDF se računa kao UA PI > 95. p)', unk: 'nema podatka' },
-    serC: ['Bez pada > 2 kvartile', 'Pad > 2 kvartile'], serSub: 'Označeni pad se prenosi u tab FGR procjena.', th: ['Dob', 'EFW', 'EFW p', '±', 'AC p', '±'],
+    serC: ['Bez pada > 2 kvartile', 'Pad > 2 kvartile'], serSub: 'Pad se prenosi u tab FGR procjena kad zadnji pregled odgovara pregledu iz taba Biometrija.', th: ['Dob', 'EFW', 'EFW p', '±', 'AC p', '±'],
     ctxL: [
       ['SGA / FGR', 'nadzor Dopplerom umbilikalne arterije. Porod po SMFM #52: 38–39 sedmica kod EFW 3–10. p i urednog Dopplera; 37 sedmica kod EFW < 3. p ili UA PI > 95. p; 33–34 sedmice kod AEDF; 30–32 sedmice kod REDF.'],
       ['LGA', 'o opcijama poroda se razgovara kod EFW > 95. p (NICE). Probir s EFW ≥ 90. p u kasnom trećem tromjesečju prepoznaje oko 35–65 % LGA novorođenčadi i može povećati broj intervencija bez koristi za novorođenče.']
@@ -625,9 +627,9 @@ const T = {
     direct: 'I enter the EFW directly (g)', acOpt: 'AC (optional)',
     hintIg: 'Measurements in mm. INTERGROWTH-21st computes EFW from HC and AC; BPD and FL do not affect the result.',
     hintH3: 'Measurements in mm. EFW is computed from HC, AC and FL (Hadlock 3); BPD does not affect the result.', hintDirect: 'EFW in grams, e.g. 1850.',
-    fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry or from the Doppler calculator)', dopFrom: 'From the Doppler calculator', dopFlow: { present: 'end-diastolic flow present in the UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5th p', ok: '5th–95th p', hi: '> 95th p' }, dopNoP: 'no percentile', dopGa: g => `The Doppler findings apply to ${g}, but a different gestational age is entered above. Check the percentiles in the Doppler calculator.`, dopLink: 'Open the Doppler calculator', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
+    fromBio: 'From the Biometry tab', dopLbl: 'Doppler (manual entry or from the Doppler calculator)', dopFrom: 'From the Doppler calculator', dopFlow: { present: 'end-diastolic flow present in the UA', absent: 'AEDF', reversed: 'REDF' }, dopZ: { lo: '< 5th p', ok: '5th–95th p', hi: '> 95th p' }, dopNoP: 'no percentile', dopGa: g => `The Doppler findings apply to ${g}, but a different gestational age is entered above, so the transferred findings are not included. Transfer them again from the Doppler calculator for this age, or tick the criteria by hand.`, dopLink: 'Open the Doppler calculator', dUapi: 'UA PI > 95th p', dAedf: 'AEDF/REDF in the UA', dUtpi: 'UtA PI > 95th p', dCpr: 'CPR < 5th p',
     growLbl: 'Growth trend', dDrop: 'AC or EFW drop > 2 quartiles',
-    dropAuto: s => `Drop from the Serial scans tab is included (${s}).`, dropNo: s => `Serial scans: no drop > 2 quartiles (${s}).`, dropMan: k => `The ${k} drop is not calculated because there are no two scans for it; tick it by hand if present.`, dropNone: 'Filled in automatically only when serial scans are entered.',
+    dropAuto: s => `Drop from the Serial scans tab is included (${s}).`, dropNo: s => `Serial scans: no drop > 2 quartiles (${s}).`, dropOld: s => `The drop from the Serial scans tab is not included, because the last scan there does not match the scan on the Biometry tab (${s}). Add the current scan to the series, or tick the box by hand.`, dropMan: k => `The ${k} drop is not calculated because there are no two scans for it; tick it by hand if present.`, dropNone: 'Filled in automatically only when serial scans are entered.',
     whenLbl: 'Time of scan', dateLbl: 'Date', anchorLbl: 'Date on which the gestational age above applies', whatLbl: 'Data', bioLbl: 'Biometry',
     addCur: 'Add the scan from the Biometry tab', clr: 'Clear', scan: n => `Scan ${n}`,
     result: 'Result', catLbl: 'Category', fgrLbl: 'Assessment by the Delphi consensus', serLbl: 'Change in EFW and AC percentiles', l50: '50th p', lband: '10th–90th p range', lext: (a, b) => `${a === 3 ? '3rd' : a + 'th'} and ${b}th p`,
@@ -643,15 +645,16 @@ const T = {
     macro45: 'EFW ≥ 4500 g from 39+0: suspected macrosomia; the mean EFW error is about 8%, and about 13% in newborns above 4500 g (ACOG PB 216).',
     unit: s => `Check the input: ${s}. Measurements are in mm, EFW in grams.`,
     gaBad: 'Gestational age: weeks 10–44, days 0–6.', gaNone: 'Enter the gestational age.', gaOut: (n, r) => `Gestational age is outside the range of the ${n} chart (${r}), so there is no percentile.`,
+    scanDup: s => `Scans ${s} have the same gestational age. A growth drop needs measurements at different times, so correct the age or date, or keep only one of the scans.`,
     scanBad: s => `Scan ${s}: check the time of the scan and the values; not included.`,
     acOnly: 'The category is based on AC only.', byAc: 'The category is based on AC; the EFW percentile is in another zone.', fgrNoAc: 'The AC percentile is not included. Enter the AC on the Biometry tab.', fgrNoEfw: 'The EFW percentile is not included.',
     who3: 'WHO 2017 has no 3rd and 97th percentile: the zones use the 2.5th and 97.5th percentile.', who3f: 'WHO 2017 has no 3rd percentile: the < 3rd p criterion is estimated by interpolation between the 2.5th and 5th percentile.',
     smfm: 'SMFM #52 and ACOG PB 227 call every EFW or AC < 10th percentile FGR.',
-    fgrC: ['Not SGA', 'SGA without FGR criteria', 'Early FGR', 'Late FGR'], early: 'early form, < 32+0', late: 'late form, ≥ 32+0',
+    fgrC: ['Not SGA', 'SGA without FGR criteria', 'Early FGR', 'Late FGR'], fgrOpen: 'FGR assessment is not complete', fgrOpenSub: g => `${g ? 'SGA' : 'not SGA'}, but there are no Doppler or growth trend data for this gestational age`, early: 'early form, < 32+0', late: 'late form, ≥ 32+0',
     dopNoFgr: 'An abnormal Doppler finding is marked, but the Delphi criteria are not met. The finding needs its own clinical assessment.',
     solo: 'Solitary criteria (one is enough)', comboE: 'Combined criteria (one is enough)', comboL: n => `At least 2 of 3 (met: ${n})`,
     c: { e3: 'EFW < 3rd p', a3: 'AC < 3rd p', aedf: 'AEDF/REDF in the UA', ua: 'AC or EFW < 10th p with UA PI > 95th p', ut: 'AC or EFW < 10th p with UtA PI > 95th p', lt10: 'AC or EFW < 10th p', drop: 'AC or EFW drop > 2 quartiles', dop: 'CPR < 5th p or UA PI > 95th p (AEDF/REDF counts as UA PI > 95th p)', unk: 'no data' },
-    serC: ['No drop > 2 quartiles', 'Drop > 2 quartiles'], serSub: 'A flagged drop is carried over to the FGR assessment tab.', th: ['GA', 'EFW', 'EFW p', '±', 'AC p', '±'],
+    serC: ['No drop > 2 quartiles', 'Drop > 2 quartiles'], serSub: 'A drop is carried over to the FGR assessment tab when the last scan matches the scan on the Biometry tab.', th: ['GA', 'EFW', 'EFW p', '±', 'AC p', '±'],
     ctxL: [
       ['SGA / FGR', 'umbilical artery Doppler surveillance. Delivery per SMFM #52: 38–39 weeks with EFW 3rd–10th p and normal Doppler; 37 weeks with EFW < 3rd p or UA PI > 95th p; 33–34 weeks with AEDF; 30–32 weeks with REDF.'],
       ['LGA', 'birth options are discussed when EFW is > 95th p (NICE). Screening with EFW ≥ 90th p in the late third trimester identifies about 35–65% of LGA newborns and may increase interventions without neonatal benefit.']
@@ -882,44 +885,51 @@ const serial = () => {
     if (!any && (days === null || byDate)) { if (days !== null && isNaN(days)) bad.push(i + 1); continue; }
     if (!any) continue;                                   /* time typed, value not yet */
     if (days === null || isNaN(days) || vals.some(v => v !== null && isNaN(v))) { bad.push(i + 1); continue; }
-    const r = assess(days, m);
+    const r = { ...assess(days, m), i: i + 1 };
     if (r.efw && r.efwP === null) out = true;
     if (r.efw || r.acP !== null) scans.push(r);
   }
   scans.sort((a, b) => a.days - b.days);
-  /* EFW and AC are followed separately: highest earlier percentile minus the last one */
+  const dup = scans.filter(a => scans.some(b => b !== a && b.days === a.days)).map(x => x.i).sort();
+  /* EFW and AC are followed separately: highest percentile from an earlier day minus the last one */
   const track = (name, k) => {
     const ok = scans.filter(s => s[k] !== null), last = ok[ok.length - 1];
     let top = null;
-    ok.slice(0, -1).forEach(s => { if (!top || s[k] > top[k]) top = s; });
-    const enough = ok.length > 1 && ok[0].days < last.days;
+    ok.forEach(s => { if (s.days < last.days && (!top || s[k] > top[k])) top = s; });
+    const enough = !!top && !dup.length;
     return { name, k, enough, top, last, drop: enough && top[k] - last[k] > 50 };
   };
   const tracks = [track('EFW', 'efwP'), track('AC', 'acP')], drops = tracks.filter(t => t.drop);
-  return { scans, bad, out, tracks, drops, enough: tracks.some(t => t.enough), drop: drops.length > 0 };
+  return { scans, bad, dup, out, tracks, drops, enough: tracks.some(t => t.enough), drop: drops.length > 0 };
 };
 const trackTxt = t => `${t.name} ${pTxt(t.top[t.k])} → ${pTxt(t.last[t.k])}, ${gaTxt(t.top.days)} → ${gaTxt(t.last.days)}`;
 
 /* ---------- FGR, Delphi consensus (Gordijn 2016). true / false / null = unknown ---------- */
 const delphi = (r, d) => {
-  const lt = (p, n) => p === null ? null : p < n, or = (a, b) => a || b ? true : a === null && b === null ? null : false;
+  const lt = (p, n) => p === null ? null : p < n, or = (a, b) => a || b ? true : a === null && b === null ? null : false, and = (a, b) => a === false || b === false ? false : a === null || b === null ? null : true;
   const e3 = lt(r.efwP, 3), a3 = lt(r.acP, 3), lt10 = or(lt(r.efwP, 10), lt(r.acP, 10)), early = r.days < 224;
+  const dops = [d.cpr, d.uapi, d.aedf];
   let solo, combo, met;
   if (early) {
     solo = [['e3', e3], ['a3', a3], ['aedf', d.aedf]];
-    combo = [['ua', lt10 && d.uapi], ['ut', lt10 && d.utpi]];
+    combo = [['ua', and(lt10, d.uapi)], ['ut', and(lt10, d.utpi)]];
     met = solo.some(x => x[1]) || combo.some(x => x[1]);
   } else {
     solo = [['e3', e3], ['a3', a3]];
-    combo = [['lt10', lt10], ['drop', d.drop], ['dop', d.cpr || d.uapi || d.aedf]];
+    combo = [['lt10', lt10], ['drop', d.drop], ['dop', dops.includes(true) ? true : dops.includes(null) ? null : false]];
     met = solo.some(x => x[1]) || combo.filter(x => x[1]).length >= 2;
   }
-  return { early, solo, combo, met, cat: met ? (early ? 2 : 3) : lt10 ? 1 : 0 };
+  /* not met, but an unknown Doppler or growth finding could still change that */
+  const unk = [d.uapi, d.aedf, early ? d.utpi : d.cpr, early ? false : d.drop].includes(null);
+  const open = !met && unk && (early ? d.aedf === null || combo.some(x => x[1] === null) : combo.filter(x => x[1] !== false).length >= 2);
+  return { early, solo, combo, met, open, lt10, cat: met ? (early ? 2 : 3) : lt10 ? 1 : 0 };
 };
 
 /* ---------- Doppler findings carried over from the Doppler calculator ----------
    #fgr&ga=34+2&ua=1.35&uaz=hi&mca=1.20&mcaz=lo&cpr=0.89&cprz=lo&uta=1.10&utaz=hi&edf=absent (z = zone by percentile: lo, ok, hi).
-   They only tick the boxes; nothing is stored, and the boxes stay editable. */
+   They only tick the boxes; nothing is stored, and the boxes stay editable.
+   A box that the user has changed carries _own. The others hold the transferred finding, which counts only for its own gestational age. */
+const DBOX = ['d-uapi', 'd-aedf', 'd-utpi', 'd-cpr'];
 let dop = null;
 const readDoppler = () => {
   const q = new Map(decodeURIComponent(location.hash.slice(1)).split('&').map(p => p.split('=')));
@@ -928,14 +938,29 @@ const readDoppler = () => {
     if (/^\d{1,2}(\.\d{1,3})?$/.test(q.get(k) || '')) { d.v[k] = Number(q.get(k)); if (/^(lo|ok|hi)$/.test(q.get(k + 'z') || '')) d.z[k] = q.get(k + 'z'); }
   });
   if (/^(present|absent|reversed)$/.test(q.get('edf') || '')) d.edf = q.get('edf');
-  if (!Object.keys(d.v).length && !d.edf) return;
+  if (!Object.keys(d.v).length && !d.edf) {
+    /* a link with a gestational age but no readable finding replaces the earlier finding too */
+    if (dop && ['ga', 'ua', 'mca', 'cpr', 'uta', 'edf'].some(k => q.has(k))) { DBOX.forEach(id => { if (!$(id)._own) $(id).checked = $(id).indeterminate = false; }); dop = null; }
+    return;
+  }
   const g = /^(\d{1,2})[+ ](\d)$/.exec(q.get('ga') || ''); if (g) d.days = g[1] * 7 + +g[2];
+  d.on = { 'd-uapi': d.z.ua === 'hi', 'd-aedf': d.edf === 'absent' || d.edf === 'reversed', 'd-utpi': d.z.uta === 'hi', 'd-cpr': d.z.cpr === 'lo' };
   dop = d;
-  $('d-uapi').checked = d.z.ua === 'hi'; $('d-utpi').checked = d.z.uta === 'hi'; $('d-cpr').checked = d.z.cpr === 'lo';
-  $('d-aedf').checked = d.edf === 'absent' || d.edf === 'reversed';
+  DBOX.forEach(id => { $(id)._own = false; });
+};
+const dopStale = days => !!(dop && dop.days && days && dop.days !== days);
+/* State of the four boxes for the given age: true, false, or null = the transferred finding belongs to another age */
+const doppler = days => {
+  const old = dopStale(days), out = {};
+  DBOX.forEach(id => {
+    const el = $(id);
+    if (dop && !el._own) { el.checked = !old && dop.on[id]; el.indeterminate = old; }
+    out[id.slice(2)] = el.indeterminate ? null : el.checked;
+  });
+  return out;
 };
 const showDoppler = days => {
-  const L = tx(); $('dopBox').hidden = !dop; $('dopWarn').hidden = !(dop && dop.days && days && dop.days !== days);
+  const L = tx(); $('dopBox').hidden = !dop; $('dopWarn').hidden = !dopStale(days);
   if (!dop) return;
   const name = { ua: 'UA PI', mca: 'MCA PI', cpr: 'CPR', uta: 'UtA PI' };
   $('dopIn').innerHTML = [...Object.keys(dop.v).map(k => `${name[k]} <b>${esc(num(dop.v[k].toFixed(2)))}</b> (${esc(dop.z[k] ? L.dopZ[dop.z[k]] : L.dopNoP)})`), ...(dop.edf ? [esc(L.dopFlow[dop.edf])] : [])].join('<br>');
@@ -988,14 +1013,17 @@ const calc = () => {
     const s = serial(), early = r.days && r.days < 224;
     showDoppler(r.days);
     $('utBox').hidden = !!r.days && !early; $('cprBox').hidden = $('dropBox').hidden = !!r.days && !!early;
-    $('d-drop').disabled = s.drop; $('d-drop').checked = s.drop || $('d-drop')._own === true;
-    $('dropHint').textContent = s.drop ? L.dropAuto(s.drops.map(trackTxt).join('; ')) : s.enough ? [L.dropNo(s.tracks.filter(t => t.enough).map(trackTxt).join('; ')), ...s.tracks.filter(t => !t.enough).map(t => L.dropMan(t.name))].join(' ') : L.dropNone;
+    /* a drop counts only when the series ends with the scan that is being assessed */
+    const now = s.drops.filter(t => t.last.days === r.days && (r[t.k] === null || Math.abs(r[t.k] - t.last[t.k]) <= 1)), db = $('d-drop'), oldDrop = s.drop && !now.length;
+    db.disabled = now.length > 0; db.checked = now.length > 0 || db._own === true; db.indeterminate = oldDrop && db._own === undefined;
+    $('dropHint').textContent = s.dup.length ? L.scanDup(s.dup.join(', ')) : now.length ? L.dropAuto(now.map(trackTxt).join('; ')) : oldDrop ? L.dropOld(s.drops.map(trackTxt).join('; ')) : s.enough ? [L.dropNo(s.tracks.filter(t => t.enough).map(trackTxt).join('; ')), ...s.tracks.filter(t => !t.enough).map(t => L.dropMan(t.name))].join(' ') : L.dropNone;
     $('fgrIn').innerHTML = `EFW: <b>${r.efw ? grams(r.efw) : L.na}</b>${r.efwP !== null ? `, <b>${esc(pTxt(r.efwP))}</b>` : ''}<br>AC: ${r.acP !== null ? `<b>${esc(pTxt(r.acP))}</b>` : esc(L.acOut)}`;
-    const d = { uapi: $('d-uapi').checked, aedf: $('d-aedf').checked, utpi: $('d-utpi').checked, cpr: $('d-cpr').checked, drop: $('d-drop').checked };
+    const d = { ...doppler(r.days), drop: db.indeterminate ? null : db.checked };
     ok = !!r.days && (r.efwP !== null || r.acP !== null || (early && d.aedf));
     if (ok) {
       const g = delphi(r, d);
-      setCat(L.fgrC[g.cat], g.cat > 0, g.cat > 1 ? (g.early ? L.early : L.late) : '');
+      if (g.open) setCat(L.fgrOpen, g.lt10, L.fgrOpenSub(g.lt10));
+      else setCat(L.fgrC[g.cat], g.cat > 0, g.cat > 1 ? (g.early ? L.early : L.late) : '');
       $('kv').innerHTML = kvRow(L.pE, efwText) + kvRow(L.pA, acText);
       const li = ([k, v]) => `<li class="${v ? 'y' : ''}"><svg viewBox="0 0 9 9" fill="currentColor" aria-hidden="true">${BOX[v === null ? 'u' : v ? 'y' : 'n']}</svg><span>${esc(L.c[k])}${v === null ? ` (${esc(L.c.unk)})` : ''}</span></li>`;
       $('crit').innerHTML = `<h3>${esc(L.solo)}</h3><ul>${g.solo.map(li).join('')}</ul><h3>${esc(g.early ? L.comboE : L.comboL(g.combo.filter(x => x[1]).length))}</h3><ul>${g.combo.map(li).join('')}</ul>`;
@@ -1007,7 +1035,7 @@ const calc = () => {
     }
   } else {
     const s = serial();
-    if (s.bad.length) n.nUnit = L.scanBad(s.bad.join(', '));
+    n.nUnit = [s.bad.length ? L.scanBad(s.bad.join(', ')) : '', s.dup.length ? L.scanDup(s.dup.join(', ')) : ''].filter(Boolean).join(' ');
     if (s.out) n.nGa = L.gaOut(c.name, rng);
     if ($('by-date').checked && (r.gaErr || r.noGa)) n.nGa = r.gaErr ? L.gaBad : L.gaNone;
     ok = s.enough;
@@ -1162,6 +1190,7 @@ syncDates();
 $('chart').addEventListener('change', e => { chartId = e.target.value; layout(); notes(); });
 /* on 'input' and before the calc listeners, because calc() rewrites the box from _own */
 $('d-drop').addEventListener('input', e => { e.target._own = e.target.checked; });
+DBOX.forEach(id => $(id).addEventListener('input', e => { e.target._own = true; }));
 document.querySelectorAll('#panel input').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
 ['ga-w', 'ga-d'].forEach(id => $(id).addEventListener('input', () => { writeHash(); if (TABS[active].id === 'fgr') notes(); }));
 $('direct').addEventListener('change', () => {

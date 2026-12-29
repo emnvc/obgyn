@@ -514,9 +514,9 @@ const T = {
     emp: 'Unesite dob, CRL i NT.',
     lim: { age: 'dob (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0,5–20 mm)', fhr: 'srčana frekvencija (100–220/min)' }, bad: s => `Provjerite unos: ${s}. Rezultat se ne prikazuje dok se vrijednost ne ispravi.`,
     t21Lbl: 'Rizik za trisomiju 21', grp: ['Nizak rizik, manji od 1:1000.', 'Srednji rizik, od 1:51 do 1:1000.', 'Visok rizik, 1:50 ili veći.'], zn: ['nizak', 'srednji', 'visok'], barAria: 'Položaj rizika prema granicama 1:1000 i 1:50',
-    th: ['Uračunato', 'T21', 'T18', 'T13'], st: { age: 'Dob i trudnoća', nt: '+ NT', fhr: '+ srčana frekvencija', nb: '+ nosna kost', dv: '+ ductus venosus', tr: '+ trikuspidalni protok' }, src: 'Svaki red uključuje sve redove iznad.',
+    th: ['Uračunato', 'T21', 'T18', 'T13'], st: { age: 'Dob i trudnoća', nt: '+ NT', fhr: '+ srčana frekvencija', nb: '+ nosna kost', dv: '+ ductus venosus', tr: '+ trikuspidalni protok' }, src: 'Svaki red uključuje sve redove iznad. Rizici za T21, T18 i T13 se računaju odvojeno, svaki za sebe, i ne smiju se sabirati.',
     fl: { hi: 'Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.', other: (n, r) => `Rizik za trisomiju ${n} je ${r}. Ponuditi genetsko savjetovanje i invazivnu dijagnostiku.`, nt35: `NT je veća od 3,5${N}mm: invazivna dijagnostika i detaljan pregled fetusa, i kad je izračunati rizik nizak (ISUOG 2023).`, nt3: `NT je 3,0${N}mm ili veća: savjetovanje i ponuda invazivne dijagnostike, i kad je izračunati rizik nizak (ACOG 226).`, left: s => `Nije u broju, a patološki je: ${s}. Stvarni rizik je vjerovatno veći od prikazanog.`, heart: 'Pregledati srce fetusa ili uputiti na fetalnu ehokardiografiju.' },
-    nx: ['Prema radu iz 2010. dalje testiranje nije potrebno. Nizak rizik ne isključuje trisomiju.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
+    nx: ['Nizak rizik ne isključuje trisomiju ni druge anomalije. Dalji postupak odredite prema cijelom nalazu i lokalnom protokolu.', 'Prema radu iz 2010. ovdje se dodaje biohemija (PAPP-A i slobodni β-hCG). Druga mogućnost je cfDNA iz krvi majke.', ''],
     mid: (n, r) => `Rizik za trisomiju ${n} je ${r}. Granice iz rada odnose se na trisomiju 21.`,
     fTitle: 'Formula', rTitle: 'Reference',
     f: 'šansa = p / (1 − p), p za dob i trudnoću\nšansa × LR(NT) × LR(FHR) × LR(marker)\nrizik = šansa / (1 + šansa)',
@@ -540,9 +540,9 @@ const T = {
     emp: 'Enter age, CRL and NT.',
     lim: { age: 'age (14–55)', crl: 'CRL (45–84 mm)', nt: 'NT (0.5–20 mm)', fhr: 'fetal heart rate (100–220/min)' }, bad: s => `Check the input: ${s}. No result is shown until the value is corrected.`,
     t21Lbl: 'Risk of trisomy 21', grp: ['Low risk, below 1:1000.', 'Intermediate risk, 1:51 to 1:1000.', 'High risk, 1:50 or more.'], zn: ['low', 'intermediate', 'high'], barAria: 'Position of the risk relative to the limits 1:1000 and 1:50',
-    th: ['Included', 'T21', 'T18', 'T13'], st: { age: 'Age and gestation', nt: '+ NT', fhr: '+ fetal heart rate', nb: '+ nasal bone', dv: '+ ductus venosus', tr: '+ tricuspid flow' }, src: 'Each row includes all rows above it.',
+    th: ['Included', 'T21', 'T18', 'T13'], st: { age: 'Age and gestation', nt: '+ NT', fhr: '+ fetal heart rate', nb: '+ nasal bone', dv: '+ ductus venosus', tr: '+ tricuspid flow' }, src: 'Each row includes all rows above it. The risks for T21, T18 and T13 are calculated separately, each on its own, and must not be added up.',
     fl: { hi: 'Offer genetic counseling and invasive testing.', other: (n, r) => `The risk of trisomy ${n} is ${r}. Offer genetic counseling and invasive testing.`, nt35: `NT is above 3.5${N}mm: invasive testing and a detailed fetal scan, even when the calculated risk is low (ISUOG 2023).`, nt3: `NT is 3.0${N}mm or more: counseling and an offer of invasive testing, even when the calculated risk is low (ACOG 226).`, left: s => `Abnormal but not in the number: ${s}. The true risk is probably higher than shown.`, heart: 'Examine the fetal heart or refer for fetal echocardiography.' },
-    nx: ['By the 2010 paper no further testing is needed. A low risk does not exclude trisomy.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
+    nx: ['A low risk does not exclude trisomy or other anomalies. Decide on further steps from all findings and the local protocol.', 'The 2010 paper adds biochemistry here (PAPP-A and free β-hCG). Another option is cfDNA from maternal blood.', ''],
     mid: (n, r) => `The risk of trisomy ${n} is ${r}. The limits in the paper apply to trisomy 21.`,
     fTitle: 'Formula', rTitle: 'References',
     f: 'odds = p / (1 − p), p for age and GA\nodds × LR(NT) × LR(FHR) × LR(marker)\nrisk = odds / (1 + odds)',
@@ -595,7 +595,7 @@ const used = () => { const m = measured(); return m.includes(S.use) ? S.use : m.
 
 /* ---------- Output ---------- */
 const MAX_N = 20000;
-const show1 = p => { const n = TR.oneIn(p); return n < 2 ? '> 1:2' : n > MAX_N ? `< 1:${MAX_N}` : `1:${n}`; };
+const show1 = p => { const n = TR.oneIn(p); return p > 0.5 ? '> 1:2' : n > MAX_N ? `< 1:${MAX_N}` : `1:${n}`; };
 /* Zone bar on a log scale: 1 in 20000 or less on the left, 1 in 2 on the right; the pin moves with transform only */
 const bar = p => {
   const L = tx(), el = $('bar'), cuts = [1 / MAX_N, 1 / 1000, 1 / 50, 1 / 2].map(Math.log10), v = Math.log10(p), w = 100 / 3;
@@ -622,7 +622,7 @@ const calc = () => {
   $('filled').hidden = !ok; $('emptyState').hidden = ok;
   const flags = [];
   /* Findings that matter by themselves are shown even before the number can be calculated */
-  if (!bad.length && q.nt !== null && q.nt >= 3) flags.push(q.nt > 3.5 ? L.fl.nt35 : L.fl.nt3);
+  if (q.nt !== null && q.nt >= 3) flags.push(q.nt > 3.5 ? L.fl.nt35 : L.fl.nt3);
   if (!ok) { show('nNext', flags.join(' ')); show('nInfo', ''); return; }
 
   const steps = TR.risk(q), p = steps[steps.length - 1].p, g = p.map(v => TR.group(TR.oneIn(v)));
@@ -636,7 +636,7 @@ const calc = () => {
   if (S.dv || S.tr) flags.push(L.fl.heart);
   $('flagTxt').innerHTML = flags.map(t => `<span>${esc(t)}</span>`).join(''); $('flag').hidden = !flags.length;
   $('tbls').innerHTML = `<table class="tbl"><thead><tr>${L.th.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${steps.map((s, i) => `<tr${i === steps.length - 1 ? ' class="main"' : ''}><td>${esc(L.st[s.id])}</td>${s.p.map(v => `<td>${esc(show1(v))}</td>`).join('')}</tr>`).join('')}</tbody></table><p class="src">${esc(L.src)}</p>`;
-  /* "No further testing" is not said next to a finding that asks for it */
+  /* The general advice is not repeated next to a finding that asks for more */
   show('nNext', g[0] === 0 && (flags.length || g[1] || g[2]) ? '' : L.nx[g[0]]);
   show('nInfo', [1, 2].filter(i => g[i] === 1 && g[0] === 0).map(i => L.mid([21, 18, 13][i], show1(p[i]))).join(' '));
 };
